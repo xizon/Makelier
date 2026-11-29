@@ -317,7 +317,7 @@ If you encounter any problems or have ideas and suggestions, feel free to reach 
 - [Tailwind CSS](https://tailwindcss.com/) **4.x.x+**
 - [Vite](https://vite.dev/) **8.x.x+**
 - [TypeScript](https://www.typescriptlang.org/) **7.x.x+**
-- [Preact](https://preactjs.com/) **11.x.x+**
+- [Preact](https://preactjs.com/) **11.x.x+** (Not included in the generated output or browser runtime.)
 
 
 ## 18. Support & Acknowledgements

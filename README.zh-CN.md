@@ -315,7 +315,7 @@ Makelier/
 - [Tailwind CSS](https://tailwindcss.com/) **4.x.x+**
 - [Vite](https://vite.dev/) **8.x.x+**
 - [TypeScript](https://www.typescriptlang.org/) **7.x.x+**
-- [Preact](https://preactjs.com/) **11.x.x+**
+- [Preact](https://preactjs.com/) **11.x.x+** （不包含在最终产物或浏览器运行时中。）
 
 
 ## 18. 支持与感谢
