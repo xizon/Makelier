@@ -16,7 +16,7 @@
 </p>
 
 
-**Build maintainable HTML websites with native web technologies. Turn components into WordPress blocks.**
+**Build AI-iteratable HTML websites with native web technologies, and turn components into shippable WordPress blocks in one click.**
 
 AI can generate a website in seconds. Keeping it maintainable is the real challenge. Makelier organizes HTML, CSS, and JavaScript into structured source files, so AI-generated sites can keep evolving without starting over.
 
