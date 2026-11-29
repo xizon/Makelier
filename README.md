@@ -21,7 +21,7 @@
 AI can generate a website in seconds. Keeping it maintainable is the real challenge. Makelier organizes HTML, CSS, and JavaScript into structured source files, so AI-generated sites can keep evolving without starting over.
 
 <!-- TODO: replace with a screenshot/GIF of the workspace + AI Agent -->
-![code cards](./docs/images/makelier_3_cards_carousel.gif)
+![code cards](./docs/images/makelier-preview.gif)
 
 ## Why Makelier
 

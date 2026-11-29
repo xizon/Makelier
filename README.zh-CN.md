@@ -22,7 +22,7 @@
 AI 可以在几秒钟内生成一个网站，但真正的挑战在于如何让它保持可维护性。Makelier 将 HTML、CSS 和 JavaScript 组织成结构清晰的源文件，让 AI 生成的网站能够持续迭代，而不必每次都从头开始。
 
 <!-- TODO: 替换为工作区和 AI Agent 的截图或 GIF -->
-![code cards](./docs/images/makelier_3_cards_carousel.gif)
+![code cards](./docs/images/makelier-preview.gif)
 
 ## 为什么选择 Makelier
 
