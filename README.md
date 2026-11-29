@@ -16,94 +16,73 @@
 </p>
 
 
+**Build maintainable HTML websites with native web technologies. Turn components into WordPress blocks.**
 
+AI can generate a website in seconds. Keeping it maintainable is the real challenge. Makelier organizes HTML, CSS, and JavaScript into structured source files, so AI-generated sites can keep evolving without starting over.
 
-**A web creation and cross-platform conversion system for developers. Build interactive websites with clean, maintainable HTML and AI Agent-assisted workflows. Easily convert components into React apps and WordPress editor plugins in one click.**
-
-One `npx` command downloads the HTML website template of any published Makelier Site — ready to run locally, customize, integrate, and deploy.
-
-```bash
-npx makelier list
-npx makelier add product-elegant
-```
-👉 **Explore templates & live previews**: [Makelier Marketplace](https://makelier.com/)
-
-## ☀️ Is it right for you?
-| Your Needs | Recommendation | Runtime Overhead | Skills Required | AI Collaboration | Template Access |
-|---|---|---|---|---|---|
-| Interactive animations, clean static HTML templates | **Makelier** | Zero-framework runtime | HTML / JS / CSS (optional: Tailwind) | Built-in Agent, simple and secure | Build and generate / One-click `npx` to pull |
-| One-off pages, quick idea validation | **Prompting an AI to write the site directly** (ChatGPT / Claude / Cursor, etc.) | Depends on whatever code the AI generates each time | Only the ability to describe what you want | Conversational | None |
-| Content-focused with minimal interaction | **[Astro](https://astro.build)** | No JS by default (Islands on demand) | Astro component syntax + basic front-end knowledge | Relies on its own conventions; no dedicated index | Official themes / Starlight |
-| Full-stack applications, real-time data | **[Next.js](https://nextjs.org)** / **[Nuxt](https://nuxt.com)** | React/Vue runtime | Full suite of frameworks | Mature ecosystem but no unified structural conventions | Extensive template marketplace |
-| Visual website building for designers | **[Framer](https://framer.com)** / **[Webflow](https://webflow.com)** | Platform-hosted | Little to no coding required | Built-in AI | Platform template library |
-| Design and publish websites using a visual design tool | **[Figma Sites](https://www.figma.com/sites)** | Platform-hosted | Basic design skills | Built-in AI | Platform template library |
-| Build websites quickly without coding | **[Wix](https://www.wix.com)** / **[Squarespace](https://www.squarespace.com)** | Platform-hosted | Little to no coding required | Built-in AI | Platform template library |
-| Minimalist websites | **[11ty](https://www.11ty.dev)** / Hand-coded | None | Almost none | Entirely based on manual conventions | None |
-
-> AI can generate websites from a prompt in seconds. However, due to the frequent changes in technology choices, maintaining them over time is challenging. Makelier organizes HTML, JS, and CSS into structured source files, making AI-generated websites easier to maintain and iterate on without starting from scratch.
-
-
-## ⚠️ When Not to Choose Me
-
-Makelier focuses on the frontend, leaving backend, authentication, and databases to your main system. Its HTML output can be easily integrated into any stack, including Next.js, WordPress, PHP, and Java.
-
-
-
-## Introduction
-
-No runtime frameworks or framework-specific APIs. Build reusable components and pages with HTML, TypeScript, Tailwind CSS, and vanilla CSS.
-
-The build outputs standalone HTML pages and assets, ready for direct deployment or integration into any tech stack, including PHP, Java, WordPress, and Next.js.
-
-The system uses a multi-site structure where **each Site works as an independent sandbox**:
-- **Create freely**: Each Site has its own pages, components, styles, and templates.
-- **Reuse on demand**: Share components and static assets across Sites.
-
+<!-- TODO: replace with a screenshot/GIF of the workspace + AI Agent -->
 ![code cards](./docs/images/makelier_3_cards_carousel.gif)
 
+## Why Makelier
 
-## Terminology
+- **Native and framework-free.** Write **Template** (TSX, HTML structure), **Controller** (TypeScript, interaction logic), and **Style** (Tailwind / native CSS). The build outputs standalone HTML pages and assets without a React or Vue runtime. TSX is used only at build time as template syntax.
+- **Built for AI-assisted iteration.** Each component has a clear structure (template, controller, style), helping the built-in AI Agent and external tools like Cursor, Codex, Antigravity, and Claude Code make focused changes and maintain existing code.
+- **Deliver beyond the website.** Export reusable components as WordPress Block Plugins or as a React app with one command.
+- **Yours to keep.** All project files stay on your machine. Build clean, maintainable HTML pages and static assets for any hosting platform or integration into PHP, Java, Next.js, or WordPress.
+
+
+## How It Works
+
+A **Project** contains one or more **Sites**. Each Site is an independent sandbox with its own pages, components, styles, and build output. Each Site builds into a standalone **Website**., and Sites can share components and static assets when needed.
 
 | Term | Description |
 |---|---|
-| **Project** | The entire workspace containing one or more Sites |
-| **Site** | An independent website project within the workspace |
-| **Page** | A specific web page inside a Site |
-| **Component** | A reusable UI or interaction unit within a Site |
-| **Website** | The final built website generated from a Site for visitors. A Site’s build output can also be downloaded with `npx` as a **website template** |
+| **Project** | The workspace containing one or more Sites |
+| **Site** | An independent website project with its own source files and configuration |
+| **Page / Component** | A page, or a reusable UI unit, inside a Site |
+| **Website** | The built output of a Site, ready to deploy |
+| **Template** | A published Site you can download with `npx makelier add` |
 
-A *Project* can contain multiple *Sites*. Each *Site* builds independently into a self-contained *Website* ready for separate deployment.
+## AI Agent
+
+Makelier includes a built-in AI Agent that reads your component and page indexes to create and modify code in your Site.
+
+### Model Support
+
+- **Cloud Models:** Connect to supported AI providers using your own API keys.
+- **Local Models:** Connect to locally hosted models through compatible inference services, such as Ollama.
+
+### Privacy & Configuration
+
+- **Bring Your Own API Key.** Configure your own API keys for cloud models.
+- **Local Execution.** The Agent runs within your local development environment.
+- **Data Transmission.** Cloud model requests send prompts and relevant project context to the configured provider. Local model requests are processed by your local inference service without sending them to a cloud model provider.
+
+
+## Who It's For
+
+**A good fit if you:**
+- build websites with AI and want code that's easy to customize, extend, and integrate into other systems
+- prefer native HTML/CSS/JS without a frontend framework runtime
+- build client websites or reusable WordPress blocks
 
 
 ## Features
 
-### 🛠️ Developer Experience
+**Development**
+- CLI commands for creating Sites, components, and pages
+- Automatic component mounting and live browser preview
+- Compatible with GSAP, Three.js, anime.js, jQuery, and other JavaScript libraries
+- Per-Site Tailwind prefixes for style isolation and cross-Site sharing of components and assets
+- Site-level and page-level SEO settings with automatic meta and Open Graph tag generation
 
-- **One Source. Multiple Ecosystems.**: Create once with native components. Export reusable React apps and WordPress editor plugins without rebuilding.
-- **Simple Development**: No need to learn frontend frameworks (such as React or Vue). Just work in the `sites/` workspace.
-- **Rapid workflow**: Built-in CLI commands quickly create Sites, components, and pages, saving repetitive setup work.
-- **Three-layer architecture (recommended, not required)**: Each component has three parts: **Template** (TSX, HTML structure), **Controller** (TypeScript, interaction logic), and **Style** (Tailwind / Vanilla CSS). Simple components can omit Controller and Style, see [Flexible Authoring](./docs/en/adding-components.md#73-flexible-authoring).
-- **Auto Mounting & Live Preview**：Automatically discover, register, and initialize components with vanilla JS and no extra APIs. Preview components live in the browser.
-- **Native interaction ecosystem**: Built on Vanilla JavaScript, making it easy to use libraries like GSAP, Three.js, anime.js, jQuery, and SVG.js.
-- **External Library Reuse**: Reuse existing libraries to avoid duplicate bundling.
-- **AI-assisted development**: Built-in AI agent for component and page development with Cursor, Codex, Antigravity, Claude Code, etc.
-- **Site-level sandboxes**: Isolated directories, configurations, and build outputs per site. Supports quick initialization via CLI
-- **Cross-Site resource sharing**: Sites can mutually reference components and static assets without central management.
-- **Agent extensions (🧭 planned)**: <del>The Agent will turn the edits you confirm into local rules and follow them in later generations. It will also support installing and sharing packs for styles, interactions, and industry-specific solutions.</del>
+**Build & Delivery**
+- Independent builds per Site with configurable image optimization
+- WordPress Block Plugin export for client projects or commercial distribution
+- React app export for component reuse in React projects
+- Standalone HTML output ready for CDNs, Nginx, or any static host
 
-### 🔍 SEO & Multi-Page Support
-
-- **SEO configuration**: Site-level and page-level settings automatically generate standard `<meta>` and Open Graph (`og:`) tags.
-- **Multi-page navigation**: Pages can link to each other using relative paths. The build also generates an `index.html` page for easy navigation and preview.
-
-### 🚀 Build & Delivery
-
-- **One-command website templates**: Download pre-built, maintainable HTML website templates with `npx` CLI, ready for integration and deployment. See [Downloading Website Templates](./docs/en/website-templates.md).
-- **Independent builds**: Build each Site separately into a complete, standalone website.
-- **Lightweight static output**: Pages and assets compile into standalone static files, with configurable lossless image optimization and no runtime framework.
-- **Maintainable HTML**: Clean, well-structured HTML that is easy to customize and deploy to a CDN, Nginx, or any static host.
-- **Style isolation**: Each Site has its own Tailwind prefix. Use `prefix:` for Tailwind utilities and `prefix-` for custom classes and IDs. See [Style Conventions](./docs/en/style-conventions.md).
-
+<!-- TODO: link a real example of an exported WordPress block -->
 
 
 ## Table of Contents
@@ -137,6 +116,15 @@ Requirements: Node.js 22.12.0+
 > After cloning the repository and installing dependencies, you can do all your daily development inside the `sites/` directory. Create components, pages, styles, and assets inside the Site you want to work on.
 
 
+Just want a ready-made template? Download any published Site:
+
+```bash
+npx makelier list
+npx makelier add product-elegant
+```
+
+Browse templates and live previews in the [Makelier Marketplace](https://makelier.com/).
+
 
 ### 1.1 Installation & Setup
 
@@ -148,8 +136,7 @@ npm run dev     # http://localhost:3000
 
 On first use, run `npm run build` to generate TypeScript configuration and component/page indexes for the Agent.
 
-> The build generates `tsconfig.json`, `component-index.json` and `page-index.json` for each Site. Therefore, you **must** run `npm run build` before using `npm run dev` on your first launch.
-
+> Run `npm run build` before your first `dev` to generate the TypeScript configuration and component/page indexes required by the AI Agent.
 
 ### 1.2 CLI Commands (Development & Build)
 
@@ -157,29 +144,15 @@ All sites are located in `sites/`, with each subdirectory representing an indepe
 
 > The project includes `product-elegant` as an example. The directory name, `name` in `site.json`, and `name` in `package.json` must match.
 
-| Command | Single Site | Multiple Sites |
-|---|---|---|
-| `dev` | Auto-start | Specify site |
-| `build` | Auto-build | Specify site |
-| `preview` | Auto-preview | Specify site |
-| `export:react` | Auto-export | Specify site |
-| `typecheck` | Check TypeScript | Check all configured source files |
-
-**Specify a Site**
-
-```bash
-npm run dev -- product-elegant
-npm run build -- product-elegant
-npm run preview -- product-elegant
-npm run export:react -- product-elegant
-```
-
-**Batch Operations**
-
-```bash
-npm run build -- all
-npm run export:react -- all
-```
+| Task | Command |
+|---|---|
+| Develop a site | `npm run dev -- my-site` |
+| Build a site | `npm run build -- my-site` |
+| Preview a site | `npm run preview -- my-site` |
+| Check TypeScript | `npm run typecheck` |
+| Export a React app | `npm run export:react -- my-site` |
+| Build all sites | `npm run build -- all` |
+| Export React apps for all sites | `npm run export:react -- all` |
 
 **Notes**
 
@@ -189,18 +162,18 @@ npm run export:react -- all
 
 ### 1.3 CLI Commands (Quick Setup)
 
-| Command | Description |
+| Task | Command |
 |---|---|
-| `npm run create:site -- my-site` | Create a site |
-| `npm run create:component -- "My Component" --site my-site` | Create a component |
-| `npm run create:page -- "My Page" --site my-site` | Create a page |
+| Create a site | `npm run create:site -- my-site` |
+| Create a component | `npm run create:component -- "Hero" --site my-site` |
+| Create a page | `npm run create:page -- "Pricing" --site my-site` |
 
 All creation commands support the optional `--prefix` flag:
 
 ```bash
 npm run create:site -- my-site --prefix myprefix
-npm run create:component -- "My Component" --site my-site --prefix myprefix
-npm run create:page -- "My Page" --site my-site --prefix myprefix
+npm run create:component -- "Hero" --site my-site --prefix myprefix
+npm run create:page -- "Pricing" --site my-site --prefix myprefix
 ```
 
 

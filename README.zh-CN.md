@@ -16,94 +16,76 @@
 </p>
 
 
-**面向创意开发者的网页创作与跨平台组件转换系统，生成结构清晰的静态 HTML，支持 AI Agent 协作开发，并可一键转换为 React 应用和 WordPress 编辑器插件。**
 
-一条 `npx` 命令，即可下载 Makelier 中任意已发布 Site 的 HTML 网站模板，本地运行、自由定制、集成与部署。
+**使用原生 Web 技术，构建易于维护的 HTML 网站。将组件转换为 WordPress 区块。**
 
-```bash
-npx makelier list
-npx makelier add product-elegant
-```
-👉 **浏览全部模板与在线预览**：[Makelier 模板市场](https://makelier.com/)
+AI 可以在几秒钟内生成一个网站，但真正的挑战在于如何让它保持可维护性。Makelier 将 HTML、CSS 和 JavaScript 组织成结构清晰的源文件，让 AI 生成的网站能够持续迭代，而不必每次都从头开始。
 
----
-
-## ☀️ 它适合你吗？
-
-| 你的需求 | 推荐 | 运行时开销 | 需要掌握 | AI 协作 | 模板获取 |
-|---|---|---|---|---|---|
-| 交互动效、干净的 HTML 静态模板 | **Makelier** | 零框架运行时 | HTML / JS / CSS (可选：Tailwind) | 内置 Agent，简单安全 | 构建生成 / `npx` 命令一键拉取 |
-| 一次性出页面、快速验证想法 | **直接用提示词让 AI 写网站**（ChatGPT / Claude / Cursor 等） | 取决于 AI 每次生成的代码 | 能描述需求即可 | 对话式 | 无 |
-| 内容为主、少量交互 | **[Astro](https://astro.build)** | 零 JS 默认（Islands 按需） | Astro 组件语法 + 前端基础 | 依赖自身约定，无专门索引 | 官方主题 / Starlight |
-| 全栈应用、实时数据 | **[Next.js](https://nextjs.org)** / **[Nuxt](https://nuxt.com)** | React/Vue 运行时 | 框架全家桶 | 生态成熟但无统一结构约定 | 模板市场丰富 |
-| 设计师可视化建站 | **[Framer](https://framer.com)** / **[Webflow](https://webflow.com)** | 平台托管 | 基本无需代码 | 平台内置 AI | 平台模板库 |
-| 使用设计工具设计并发布 | **[Figma Sites](https://www.figma.com/sites)** | 平台托管 | 设计基础 | 平台内置 AI | 平台模板库 |
-| 快速建站，无需编码 | **[Wix](https://www.wix.com)** / **[Squarespace](https://www.squarespace.com)** | 平台托管 | 基本无需代码 | 平台内置 AI | 平台模板库 |
-| 极简网站 | **[11ty](https://www.11ty.dev)** / 纯手写 | 零 | 几乎为零 | 完全靠人工约定 | 无 |
-
-> AI 能够在几秒钟内根据*提示词*生成网站，但由于技术选型多变，后续的长期维护却是一项挑战。Makelier 可将 HTML、JS 和 CSS 整理为结构化的源文件，从而让 AI 生成的网站更易于维护和迭代，无需从零开始重新构建。
-
-
-## ⚠️ 什么时候别选我
-
-Makelier 不做后端、鉴权和数据库。但它的 HTML 产物随时可以二次开发，集成进 Next.js、WordPress、PHP、Java 等任何技术栈——前端归你自由发挥，后端交给你的主系统。
-
----
-
-## 简介
-
-无需运行时框架，也无需学习额外的 API。直接使用 HTML、TypeScript、Tailwind CSS 与原生 CSS 开发组件和页面。
-
-构建后输出独立的 HTML 页面及配套资源，可直接部署，也可集成到 PHP、Java、WordPress、Next.js 等任意技术栈中。
-
-系统采用 **Site 即创作沙盒** 的独立多站点架构：
-- **自由创造**：每个 Site 拥有独立的页面、组件、样式与模板。
-- **按需复用**：支持跨 Site 一键引用组件与静态资源。
-
+<!-- TODO: 替换为工作区和 AI Agent 的截图或 GIF -->
 ![code cards](./docs/images/makelier_3_cards_carousel.gif)
 
+## 为什么选择 Makelier
 
-## 术语
+- **原生技术，无框架运行时。** 使用 **Template**（TSX，负责 HTML 结构）、**Controller**（TypeScript，负责交互逻辑）和 **Style**（Tailwind / 原生 CSS）进行开发。构建后输出独立的 HTML 页面和资源文件，无需 React 或 Vue 运行时。TSX 仅在构建阶段作为模板语法使用。
+- **专为 AI 辅助迭代而设计。** 每个组件都有清晰的结构（模板、控制器、样式），帮助内置 AI Agent 以及 Cursor、Codex、Antigravity 和 Claude Code 等外部工具进行有针对性的修改，并维护现有代码。
+- **不止于网站交付。** 通过一条命令，即可将可复用组件导出为 WordPress Block Plugin，或 React 应用。
+- **项目由你掌控。** 所有文件均保存在本地，您可以构建整洁且易于维护的 HTML 页面及静态资源，既可用于各类托管平台，也可集成到 PHP、Java、Next.js 或 WordPress 等环境中。
+
+## 工作原理
+
+一个 **Project（项目）** 包含一个或多个 **Site（站点）**。每个 Site 都是一个独立的开发沙箱，拥有自己的页面、组件、样式和构建输出。每个 Site 都可以构建为一个独立的 **Website（网站）**。在需要时，不同 Site 之间也可以共享组件和静态资源。
 
 | 术语 | 说明 |
 |---|---|
-| **Project（项目）** | 整个工作空间，可以包含一个或多个 Site |
-| **Site（站点）** | 工作空间中的一个独立网站项目 |
-| **Page（页面）** | Site 内的具体网页 |
-| **Component（组件）** | Site 内可复用的 UI 或交互功能单元 |
-| **Website（网站）** | 由 Site 最终构建生成、供访客访问的网站。也可以通过 `npx` 下载 Site 的构建成品，作为**网站模板**使用 |
+| **Project（项目）** | 包含一个或多个 Site 的工作区 |
+| **Site（站点）** | 拥有独立源文件和配置的网站项目 |
+| **Page / Component（页面 / 组件）** | Site 内的页面或可复用 UI 单元 |
+| **Website（网站）** | Site 构建生成的、可直接部署的网站 |
+| **Template（模板）** | 已发布的 Site，可通过 `npx makelier add` 下载 |
 
-一个 Project 可以包含多个 Site，每个 Site 都可以独立构建，最终生成可独立部署的 Website。
+## AI Agent
+
+Makelier 内置 AI Agent，可读取组件和页面索引，在你的 Site 中创建和修改代码。
+
+### 模型支持
+
+- **云端模型：** 使用你自己的 API Key 连接受支持的 AI 服务提供商。
+- **本地模型：** 通过兼容的本地推理服务连接本地部署的模型，例如 Ollama。
+
+### 隐私与配置
+
+- **自带 API Key（Bring Your Own API Key）：** 为云端模型配置你自己的 API Key。
+- **本地执行：** Agent 在你的本地开发环境中运行。
+- **数据传输：** 使用云端模型时，请求中的提示词和相关项目上下文会发送到所配置的模型服务提供商。使用本地模型时，请求由本地推理服务处理，不会发送给云端模型服务提供商。
+
+## 适用人群
+
+**如果你符合以下情况，Makelier 可能适合你：**
+
+- 使用 AI 构建 HTML 静态网站，并希望获得易于定制、扩展以及集成到其他系统中的代码
+- 偏好原生 HTML/CSS/JS，而不是依赖前端框架运行时
+- 为客户开发网站，或构建可复用的 WordPress 区块
+
 
 
 ## 功能特性
 
-### 🛠️ 开发体验
+**开发**
 
-- **一套组件，多平台转换**：基于原生组件构建，一次创建即可导出可复用的 React 应用和 WordPress 编辑器插件，无需重复开发。
-- **简单开发**：无需掌握主流前端框架（如 React、Vue），只需在 `sites/` 工作区开发和管理网页。
-- **快速创建工作流**：内置 CLI，支持一键创建 Site、组件和页面，减少重复的初始化工作。
-- **三层分离架构（推荐，非强制）**：每个组件由 **Template**（TSX，HTML 结构）、**Controller**（TypeScript，交互逻辑）、**Style**（Tailwind CSS / 原生 CSS）三部分组成，职责独立。对于简单组件，也可以省略 Controller 和 Style，详见[灵活写法](./docs/zh-CN/adding-components.md#73-灵活写法)。
-- **自动挂载与实时预览**：自动发现、注册和初始化组件，采用原生 JS，无需额外 API。可在浏览器中实时预览组件效果。
-- **原生交互生态**：基于原生 JavaScript，可自由集成 GSAP、Three.js、anime.js、jQuery、SVG.js 等库。
-- **外部库复用**：支持引用网站中已加载的第三方库，避免重复打包，方便集成。
-- **AI 协作开发**：内置 Agent，可用 Cursor、Codex、Antigravity、Claude Code 等高效率开发组件与页面。
-- **Site 级创作沙盒**：不同网站拥有独立的目录、配置、组件、页面和构建产物，互不干扰，支持 CLI 快速初始化。
-- **跨 Site 资源复用**：多个 Site 之间可以互相引用组件及静态资源，无需集中管理。
-- **Agent 扩展（🧭 规划中）**：<del>Agent 会把你确认过的修改沉淀为本地规则，下次生成时自动遵循。支持安装和分享风格、交互、行业方案包。</del>
+- 通过 CLI 命令创建 Site、组件和页面
+- 自动挂载组件，并在浏览器中实时预览
+- 兼容 GSAP、Three.js、anime.js、jQuery 等 JavaScript 库
+- 每个 Site 使用独立的 Tailwind 前缀实现样式隔离，同时支持跨 Site 共享组件和静态资源
+- 支持 Site 级别和页面级别的 SEO 设置，自动生成 meta 和 Open Graph 标签
 
-### 🔍 SEO 与多页面
+**构建与交付**
 
-- **SEO 配置**：支持站点级和页面级配置，自动生成规范的 `<meta>` 与 Open Graph（`og:`）标签。
-- **多页面索引**：页面之间可用相对链接互相跳转，构建时自动生成 `index.html` 导航页，方便预览。
+- 每个 Site 独立构建，并支持配置图片优化
+- 导出 WordPress Block Plugin，可用于客户项目或商业分发
+- 导出 React 应用，方便在 React 项目中复用组件
+- 输出独立 HTML，可部署到 CDN、Nginx 或任何静态托管平台
 
-### 🚀 构建与交付
-
-- **网站模板一键获取**：通过 `npx` 命令 一键下载构建后的可维护 HTML 网站模板到本地，直接用于集成和部署。详见[下载网站模板](./docs/zh-CN/website-templates.md)。
-- **独立构建**：每个 Site 都可以单独构建，生成完整、可独立运行的网站。
-- **轻量静态构建**：页面及配套资源输出为独立静态文件，图片资源无损压缩（可配置），无需运行时框架。
-- **可维护的 HTML**：输出结构清晰，便于二次开发，可通过 CDN、Nginx 或静态托管部署。
-- **降低样式冲突**：每个 Site 独立配置 Tailwind 前缀。`前缀:` 用于 Tailwind 工具类，`前缀-` 用于自定义 class 和 ID。详见[样式规范速查](./docs/zh-CN/style-conventions.md)。
+<!-- TODO: 添加一个真实的 WordPress 区块导出示例 -->
 
 
 
@@ -137,7 +119,16 @@ Makelier 不做后端、鉴权和数据库。但它的 HTML 产物随时可以�
 > 克隆项目并安装依赖后，日常开发只发生在 `sites/` 目录：在自己的 Site 里编写组件、页面、样式和静态资源即可。
 
 
-### 1.1 安装与启动
+如果你只想使用现成的网站模板，也可以下载已发布的 Site：
+
+```bash
+npx makelier list
+npx makelier add product-elegant
+```
+
+在 [Makelier 模板市场](https://makelier.com/) 浏览模板和在线预览。
+
+### 1.1 安装与配置
 
 ```bash
 npm install
@@ -145,62 +136,48 @@ npm run build
 npm run dev     # http://localhost:3000
 ```
 
-首次使用必须先运行 `npm run build`，生成 TypeScript 配置及 Agent 所需的组件、页面索引文件。
+首次使用时，运行 `npm run build`，生成 TypeScript 配置以及 AI Agent 所需的组件和页面索引。
 
-> 构建会为每个 Site 生成 `tsconfig.json`, `component-index.json` 和 `page-index.json`。因此首次使用，必须先运行 `npm run build`，再运行 `npm run dev`。
+> 首次运行 `dev` 之前，请先执行 `npm run build`，以生成 AI Agent 所需的 TypeScript 配置和组件、页面索引。
 
+### 1.2 CLI 命令（开发与构建）
 
-### 1.2 CLI 命令（调试与构建）
+所有 Site 都位于 `sites/` 目录中，每个子目录代表一个独立的网站项目。
 
-所有 Site 均位于 `sites/` 目录，每个子目录代表一个独立网站。
+> 项目包含一个名为 `product-elegant` 的示例。目录名称、`site.json` 中的 `name` 和 `package.json` 中的 `name` 必须保持一致。
 
-> 项目自带 `product-elegant` 示例。目录名、`site.json` 中的 `name` 和 `package.json` 中的 `name` 必须保持一致。
-
-| 命令 | 单站点 | 多站点 |
-|---|---|---|
-| `dev` | 自动启动 | 指定 Site |
-| `build` | 自动构建 | 指定 Site |
-| `preview` | 自动预览 | 指定 Site |
-| `export:react` | 自动导出 | 指定 Site |
-| `typecheck` | 检查 TypeScript | 检查所有配置源码 |
-
-**指定 Site**
-
-```bash
-npm run dev -- product-elegant
-npm run build -- product-elegant
-npm run preview -- product-elegant
-npm run export:react -- product-elegant
-```
-
-**批量操作**
-
-```bash
-npm run build -- all
-npm run export:react -- all
-```
+| 任务 | 命令 |
+|---|---|
+| 开发指定 Site | `npm run dev -- my-site` |
+| 构建指定 Site | `npm run build -- my-site` |
+| 预览指定 Site | `npm run preview -- my-site` |
+| 检查 TypeScript | `npm run typecheck` |
+| 导出 React 应用 | `npm run export:react -- my-site` |
+| 构建所有 Site | `npm run build -- all` |
+| 为所有 Site 导出 React 应用 | `npm run export:react -- all` |
 
 **注意事项**
 
-- 每个 Site 独立输出到自己的 `dist/` 目录。
-- `dev` 和 `preview` 每次只能运行一个 Site，不支持 `all`。
-- 两者默认使用 3000 端口，请勿同时运行。
+- 每个 Site 的构建产物都会输出到各自的 `dist/` 目录。
+- `dev` 和 `preview` 每次仅支持运行一个 Site，不支持 `all`。
+- 两者默认使用 3000 端口，不要同时运行。
 
 ### 1.3 CLI 命令（快速创建）
 
-| 命令 | 说明 |
+| 任务 | 命令 |
 |---|---|
-| `npm run create:site -- my-site` | 创建 Site |
-| `npm run create:component -- "My Component" --site my-site` | 创建组件 |
-| `npm run create:page -- "My Page" --site my-site` | 创建页面 |
+| 创建 Site | `npm run create:site -- my-site` |
+| 创建组件 | `npm run create:component -- "Hero" --site my-site` |
+| 创建页面 | `npm run create:page -- "Pricing" --site my-site` |
 
-创建命令均支持可选的 `--prefix`：
+所有创建命令均支持可选的 `--prefix` 参数：
 
 ```bash
 npm run create:site -- my-site --prefix myprefix
-npm run create:component -- "My Component" --site my-site --prefix myprefix
-npm run create:page -- "My Page" --site my-site --prefix myprefix
+npm run create:component -- "Hero" --site my-site --prefix myprefix
+npm run create:page -- "Pricing" --site my-site --prefix myprefix
 ```
+
 
 
 ### 1.4 工作流
