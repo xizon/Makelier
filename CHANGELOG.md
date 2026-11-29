@@ -6,6 +6,10 @@
 
 * core: Enhance WordPress Editor Styles.
 * core: Enhance command precision for Agent.
+* feat: support image controls in WordPress block generation.
+    - Add `@control image` JSDoc annotation for image props
+    - Map image attributes to WordPress MediaUpload
+    - Support image selection, replacement, and removal
 
 
 #### = 1.1.92-alpha (November 27, 2026) =

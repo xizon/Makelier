@@ -118,6 +118,8 @@ export function Template({
 
 > `mkl-pricing-cards` is a custom class name using the Site prefix. If the Site uses another prefix, replace `mkl` accordingly. See [Style Conventions](./style-conventions.md).
 
+> Exporting to WordPress? A `string` prop (an image URL, a color) can pick its editor control with a `/** @makelier image */` comment. See [13.3 Props and Editor Controls](./wp-integration.md#133-props-and-editor-controls).
+
 **4. Write the interaction `controller.ts`**
 
 Only handle interaction inside the component's root node, and return a cleanup function that undoes every listener, animation, and observer you created:

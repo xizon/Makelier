@@ -44,6 +44,36 @@ For complete styling, prefix, naming, escaping, and isolation rules, see **[styl
 - No browser APIs. No side effects.
 - Do not write `data-component` or any mount/registration script: the server injects them.
 
+### WordPress block controls (prop annotations)
+
+When a Site is exported with `export:wp`, each `Template` prop becomes a Block attribute, and a `string` prop is a plain text field by default. To get a different sidebar control, annotate the prop in the props type with a `@makelier` JSDoc tag:
+
+```tsx
+type Props = {
+    /** @makelier image */
+    image?: string;
+    imageAlt?: string;
+};
+```
+
+| Tag | Control |
+|---|---|
+| *(none)* | text field |
+| `@makelier string` | plain text field; only needed when the prop name accidentally ends in `image`, `src` or `color` but the value is not one |
+| `@makelier image` | media library upload with preview (stores the URL) |
+| `@makelier color` | color picker |
+| `@makelier textarea` | multi-line text |
+| `@makelier html` | rich text editor (the template must output it with `dangerouslySetInnerHTML`) |
+
+- Annotate a `string` prop only when it clearly holds an image URL, a CSS color, long text, or HTML. Alt text, captions, labels and ids stay unannotated.
+- On a `string[]` the tag applies to every item. It also works on props inside object / array-item types.
+- **`@makelier textarea` needs a CSS rule.** The value keeps its line breaks, but HTML collapses them. The element that outputs the value must have `white-space: pre-line`: a custom class in `style.css` (e.g. `.mkl-parallax__body { white-space: pre-line; }`) or the Tailwind utility with the Site prefix (e.g. `mkl:whitespace-pre-line`; read the real prefix per `style-rules.md`). Do not convert the text with `split('\n')` / `<br>` unless the user asks.
+- Never annotate `number`, `boolean`, literal unions, arrays of objects or `children`: they are inferred from the TypeScript type.
+- Write the tag explicitly. Do not rely on the prop name (`heroImage`, `bg`) to get an upload control.
+- The tag is only a comment: it does not change how the component renders in a page. Only the tag names above are valid; an unknown tag is ignored and the export prints a warning.
+- When modifying a component, keep the tags that are already there.
+- Mirrored in the product docs: `docs/*/wp-integration.md` (13.3).
+
 ## controller.ts (Browser)
 
 ```ts
@@ -185,6 +215,8 @@ This example shows the basic usage.
 ### Template & Controller
 - [ ] `template.tsx` has a root element, imports `./style.css` (if the component has one), and contains no browser APIs or side effects (it is server-rendered).
 - [ ] `controller.ts` (if present) exports `mount` and scopes all DOM queries/mutations to `element` and returns a complete cleanup function (safe for mount → cleanup → mount).
+- [ ] Props that hold an image URL, a color, long text or HTML carry the matching `@makelier` tag; no other props are annotated (see WordPress block controls).
+- [ ] Every `@makelier textarea` prop is output by an element with `white-space: pre-line` (CSS class or Site-prefixed Tailwind utility).
 
 ### Styling
 - [ ] Follows all rules and checklist items in **[style-rules.md](./style-rules.md)** (Tailwind first, Site prefix verified, component namespace on custom classes, `prefix:` only for Tailwind utilities and `prefix-` for custom classes and IDs (any colon-style custom name escaped), no mixing prefixed/unprefixed custom classes, inline styles only as allowed in section 8).

@@ -3,6 +3,8 @@ import type {
     ExternalGlobals
 } from './types.ts';
 
+
+export const CONTROL_TAG_NAME = 'makelier'; /* JSDoc tag that selects the editor control of a prop: @makelier image */ 
 export const DEFAULT_PREFIX = 'mkl';
 export const DEFAULT_SITE = 'product-elegant';
 export const DEFAULT_GSAP_VERSION = '^3.15.1';

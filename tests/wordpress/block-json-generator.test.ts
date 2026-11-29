@@ -113,6 +113,24 @@ describe('generateBlockJson', () => {
         expect(parsed.title).toBe('Product Elegant Pricing Table');
     });
 
+    it('should store editor-only string types as plain strings', () => {
+        const parsed = JSON.parse(
+            generateBlockJson(metadata, {
+                image: { type: 'image' },
+                accent: { type: 'color' },
+                bio: { type: 'textarea' },
+                body: { type: 'html' },
+            } as Record<string, BlockAttributeConfig>),
+        );
+
+        expect(parsed.attributes).toEqual({
+            image: { type: 'string' },
+            accent: { type: 'string' },
+            bio: { type: 'string' },
+            body: { type: 'string' },
+        });
+    });
+
     it('should convert attributes into WordPress schema', () => {
         const result = generateBlockJson(
             metadata,

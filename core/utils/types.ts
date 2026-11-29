@@ -681,8 +681,21 @@ export type BlockAttributeType =
     | 'boolean'
     | 'textarea'
     | 'html'
+    | 'image'
+    | 'color'
     | 'array'
     | 'object';
+
+/**
+ * String-based attribute types that can be selected with a
+ * `@makelier <tag>` JSDoc tag on a Template prop.
+ */
+export type BlockControlTag =
+    | 'string'
+    | 'image'
+    | 'color'
+    | 'textarea'
+    | 'html';
 
 export interface BlockAttributeConfig {
     type: BlockAttributeType | BlockAttributeType[];
@@ -691,6 +704,11 @@ export interface BlockAttributeConfig {
     items?: BlockAttributeConfig;
     default?: unknown;
     properties?: Record<string, BlockAttributeConfig>;
+    /**
+     * Set by `@makelier string`: always render a plain text field,
+     * even when the prop name looks like an image or a color.
+     */
+    plain?: boolean;
 }
 
 export interface BlockConfig {
@@ -809,6 +827,17 @@ export interface ExportComponentOptions {
  */
 
 export type WordPressBlockMetadata = Record<string, unknown>;
+
+export type BlockMetadata = {
+    apiVersion: number;
+    name: string;
+    title: string;
+    category: string;
+    description?: string;
+    editorScript: string;
+    viewScript: string;
+    style: string;
+};
 
 
 /**

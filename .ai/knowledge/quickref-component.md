@@ -39,6 +39,20 @@ export function Template({ title = 'Gallery', children }: ProductGalleryProps) {
 - No `window` / `document`, no side effects, no `<script>`, no mount/registration code, no `h` import.
 - Tailwind utilities: `mkl:` (colon). Custom classes/IDs: `mkl-` (hyphen), namespaced by component name.
 
+### WordPress block controls
+
+For a prop that holds an image URL (or a color, long text, HTML), add a `@makelier` JSDoc tag so `export:wp` gives an upload control instead of a text field:
+
+```tsx
+interface HeroProps {
+    /** @makelier image */
+    image?: string;      // media upload
+    imageAlt?: string;   // alt text: no tag
+}
+```
+Tags: `image` · `color` · `textarea` · `html` (and `string`, only to force a plain text field for a prop whose name looks like an image/color but is not). Only on `string` props (or `string[]`). Everything else is inferred from the type. A `textarea` value keeps its line breaks: the element that outputs it needs `white-space: pre-line` (`.mkl-x__body { white-space: pre-line; }` or `mkl:whitespace-pre-line`).
+Rules: `component-rules.md`.
+
 ### ❌ Wrong template (seen in practice)
 
 ```tsx
@@ -141,4 +155,6 @@ Each ```tsx block is ONE bare JSX expression: no `import`, no `export`, no `retu
 - [ ] `index.ts` is the exact one-liner
 - [ ] template has no browser APIs; controller exports `mount` with full cleanup
 - [ ] `examples.md` matches the implementation
+- [ ] image-URL / color / long-text / HTML string props carry a `@makelier` tag; nothing else does
+- [ ] each `@makelier textarea` prop is output with `white-space: pre-line`
 - [ ] `node tools/ai/check-ai.mjs <site>` prints no ERROR

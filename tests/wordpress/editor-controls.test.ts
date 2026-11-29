@@ -135,6 +135,137 @@ describe('basic controls', () => {
         expect(container.textContent).toContain('Replace image');
     });
 
+    it('renders an image control for a type "image" prop, whatever its name', () => {
+        mount(
+            'cover',
+            { type: 'image' },
+            'https://example.com/a.png',
+        );
+
+        expect(
+            container.querySelector(`.${DEFAULT_PREFIX}-wp-image__preview`),
+        ).not.toBeNull();
+
+        expect(container.textContent).toContain('Replace image');
+    });
+
+    it('does not render an image control for an untagged plain string', () => {
+        mount('cover', { type: 'string' }, '');
+
+        expect(
+            container.querySelector(`.${DEFAULT_PREFIX}-wp-image__actions`),
+        ).toBeNull();
+    });
+
+    it('skips the name-based guess for a "plain" string prop', () => {
+        mount(
+            'iframeSrc',
+            { type: 'string', plain: true },
+            'https://example.com/embed',
+        );
+
+        expect(
+            container.querySelector(`.${DEFAULT_PREFIX}-wp-image__actions`),
+        ).toBeNull();
+        expect(container.textContent).not.toContain('Replace image');
+
+        mount('accentColor', { type: 'string', plain: true }, 'primary');
+
+        expect(
+            container.querySelector(`.${DEFAULT_PREFIX}-wp-color__input`),
+        ).toBeNull();
+    });
+
+    it('renders a color control for a type "color" prop, whatever its name', () => {
+        mount('accent', { type: 'color' }, '#ff0000');
+
+        expect(
+            container.querySelector(`.${DEFAULT_PREFIX}-wp-color__input`),
+        ).not.toBeNull();
+    });
+
+    describe('color control', () => {
+        const swatchSelector = `.${DEFAULT_PREFIX}-wp-color__swatch`;
+        const fillSelector = `.${DEFAULT_PREFIX}-wp-color__fill`;
+        const clearSelector = `.${DEFAULT_PREFIX}-wp-color__clear`;
+
+        it('shows a round swatch filled with the current color', () => {
+            mount('accent', { type: 'color' }, '#cd0e0e');
+
+            const swatch = container.querySelector(swatchSelector);
+            const fill = container.querySelector(fillSelector) as HTMLElement;
+
+            expect(swatch).not.toBeNull();
+            expect(swatch?.classList.contains('is-empty')).toBe(false);
+            expect(fill.style.backgroundColor).not.toBe('');
+        });
+
+        it('marks the swatch as empty when there is no color', () => {
+            mount('accent', { type: 'color' }, '');
+
+            const swatch = container.querySelector(swatchSelector);
+            const fill = container.querySelector(fillSelector) as HTMLElement;
+
+            expect(swatch?.classList.contains('is-empty')).toBe(true);
+            expect(fill.style.backgroundColor).toBe('');
+            expect(container.querySelector(clearSelector)).toBeNull();
+        });
+
+        it('keeps a text field for values the picker cannot express', () => {
+            mount('accent', { type: 'color' }, 'var(--accent)');
+
+            const input = container.querySelector(
+                `.${DEFAULT_PREFIX}-wp-color__input input`,
+            ) as HTMLInputElement;
+
+            expect(input.value).toBe('var(--accent)');
+        });
+
+        it('clears the color with the clear button', () => {
+            const { changes } = mount('accent', { type: 'color' }, '#cd0e0e');
+
+            click(container.querySelector(clearSelector));
+
+            expect(changes).toEqual([{ accent: '' }]);
+            expect(container.querySelector(clearSelector)).toBeNull();
+        });
+
+        it('applies to every item of a color array', () => {
+            mount(
+                'palette',
+                { type: 'array', items: { type: 'color' } },
+                ['#cd0e0e'],
+            );
+
+            click(
+                container.querySelector(
+                    `.${DEFAULT_PREFIX}-wp-array-item__toggle`,
+                ),
+            );
+
+            expect(container.querySelector(swatchSelector)).not.toBeNull();
+        });
+    });
+
+    it('renders image controls for the items of an image array', () => {
+        mount(
+            'gallery',
+            { type: 'array', items: { type: 'image' } },
+            ['https://example.com/a.png'],
+        );
+
+        // Items of this kind are collapsible cards; open the first one.
+        click(
+            container.querySelector(
+                `.${DEFAULT_PREFIX}-wp-array-item__toggle`,
+            ),
+        );
+
+        expect(
+            container.querySelector(`.${DEFAULT_PREFIX}-wp-image__preview`),
+        ).not.toBeNull();
+    });
+
     it('renders a color control for color-like names', () => {
         mount('accentColor', { type: 'string' }, '#ff0000');
 

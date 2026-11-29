@@ -107,6 +107,8 @@ function createDefaultValue(
         case 'string':
         case 'textarea':
         case 'html':
+        case 'image':
+        case 'color':
             return '';
 
         case 'number':
@@ -632,12 +634,32 @@ function renderValueControl({
         }));
     }
 
+    // Controls selected explicitly with `@makelier image|color`
+    // =========================
+    if (types.includes('image')) {
+        return wrap(createElement(ImageControl, {
+            label,
+            value: typeof value === 'string' ? value : '',
+            onChange,
+        }));
+    }
+
+    if (types.includes('color')) {
+        return wrap(createElement(ColorControl, {
+            label,
+            value: typeof value === 'string' ? value : '',
+            onChange,
+        }));
+    }
+
     // String
     // =========================
     if (types.includes('string')) {
         const text = typeof value === 'string' ? value : '';
 
-        if (isImageName(name)) {
+        // Name-based guess, kept for components that carry no
+        // `@makelier` tag (`@makelier string` switches it off).
+        if (!config.plain && isImageName(name)) {
             return wrap(createElement(ImageControl, {
                 label,
                 value: text,
@@ -645,7 +667,7 @@ function renderValueControl({
             }));
         }
 
-        if (isColorName(name)) {
+        if (!config.plain && isColorName(name)) {
             return wrap(createElement(ColorControl, {
                 label,
                 value: text,
@@ -793,7 +815,10 @@ function getAttributeGroup(config: BlockAttributeConfig): AttributeGroup {
         return 'complex';
     }
 
-    if (['string', 'textarea', 'html'].includes(types[0])) {
+    if (
+        ['string', 'textarea', 'html', 'image', 'color']
+            .includes(types[0])
+    ) {
         return 'content';
     }
 

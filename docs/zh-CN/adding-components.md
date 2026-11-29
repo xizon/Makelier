@@ -118,6 +118,8 @@ export function Template({
 
 > `mkl-pricing-cards` 是使用 Site 前缀的自定义类名。如果 Site 使用其他前缀，请相应替换 `mkl`。详见[样式规范速查](./style-conventions.md)。
 
+> 需要导出到 WordPress？`string` 类型的 prop（图片地址、颜色等）可以用 `/** @makelier image */` 注释指定编辑器控件，详见 [13.3 属性与编辑器控件](./wp-integration.md#133-属性与编辑器控件)。
+
 **4. 编写交互 `controller.ts`**
 
 只处理该组件根节点内的交互，并返回清理函数，撤销所有创建的监听器、动画和观察者：

@@ -453,4 +453,254 @@ describe('analyzeBlockConfig', () => {
             },
         });
     });
+
+    describe('@makelier control tags', () => {
+        function analyzeWithWarnings(source: string) {
+            const warnings: string[] = [];
+
+            const project = new Project({
+                useInMemoryFileSystem: true,
+                compilerOptions: { strict: true, jsx: 4 },
+            });
+
+            const sourceFile = project.createSourceFile(
+                '/template.tsx',
+                source,
+            );
+
+            const result = analyzeBlockConfig(
+                sourceFile,
+                'test-component',
+                (message) => warnings.push(message),
+            );
+
+            return { result, warnings };
+        }
+
+        it('maps tagged string props to dedicated types', () => {
+            const { result, warnings } = analyzeWithWarnings(`
+                type Props = {
+                    /** @makelier image */
+                    image?: string;
+                    imageAlt?: string;
+                    /** @makelier color */
+                    accent: string;
+                    /** @makelier textarea */
+                    bio: string;
+                    /** @makelier html */
+                    body: string;
+                };
+
+                export function Template(props: Props) {
+                    return <div />;
+                }
+            `);
+
+            expect(result.attributes).toEqual({
+                image: { type: 'image', optional: true },
+                imageAlt: { type: 'string', optional: true },
+                accent: { type: 'color' },
+                bio: { type: 'textarea' },
+                body: { type: 'html' },
+            });
+
+            expect(warnings).toEqual([]);
+        });
+
+        it('works with interfaces and destructured parameters', () => {
+            const { result } = analyzeWithWarnings(`
+                interface Props {
+                    /**
+                     * Hero picture.
+                     * @makelier image
+                     */
+                    image?: string;
+                }
+
+                export function Template({ image = '' }: Props) {
+                    return <div />;
+                }
+            `);
+
+            expect(result.attributes.image).toEqual({
+                type: 'image',
+                optional: true,
+            });
+        });
+
+        it('applies a tag on a string array to every item', () => {
+            const { result } = analyzeWithWarnings(`
+                interface Props {
+                    /** @makelier image */
+                    gallery: string[];
+                }
+
+                export function Template(props: Props) {
+                    return <div />;
+                }
+            `);
+
+            expect(result.attributes.gallery).toEqual({
+                type: 'array',
+                items: { type: 'image' },
+            });
+        });
+
+        it('applies tags inside nested objects and array items', () => {
+            const { result } = analyzeWithWarnings(`
+                interface Slide {
+                    /** @makelier image */
+                    picture: string;
+                    caption: string;
+                }
+
+                interface Props {
+                    slides: Slide[];
+                }
+
+                export function Template(props: Props) {
+                    return <div />;
+                }
+            `);
+
+            expect(result.attributes.slides).toEqual({
+                type: 'array',
+                items: {
+                    type: 'object',
+                    properties: {
+                        picture: { type: 'image' },
+                        caption: { type: 'string' },
+                    },
+                },
+            });
+        });
+
+        it('marks @makelier string props as plain text', () => {
+            const { result, warnings } = analyzeWithWarnings(`
+                interface Props {
+                    /** @makelier string */
+                    iframeSrc: string;
+                    /** @makelier string */
+                    labels: string[];
+                }
+
+                export function Template(props: Props) {
+                    return <div />;
+                }
+            `);
+
+            expect(result.attributes).toEqual({
+                iframeSrc: { type: 'string', plain: true },
+                labels: {
+                    type: 'array',
+                    items: { type: 'string', plain: true },
+                },
+            });
+
+            expect(warnings).toEqual([]);
+        });
+
+        it('keeps untagged string props as plain strings', () => {
+            const { result } = analyzeWithWarnings(`
+                interface Props {
+                    heroImage?: string;
+                    cover: string;
+                }
+
+                export function Template(props: Props) {
+                    return <div />;
+                }
+            `);
+
+            expect(result.attributes).toEqual({
+                heroImage: { type: 'string', optional: true },
+                cover: { type: 'string' },
+            });
+        });
+
+        it('warns about unknown tags and keeps the plain type', () => {
+            const { result, warnings } = analyzeWithWarnings(`
+                interface Props {
+                    /** @makelier imgae */
+                    image: string;
+                    /** @makelier */
+                    other: string;
+                }
+
+                export function Template(props: Props) {
+                    return <div />;
+                }
+            `);
+
+            expect(result.attributes).toEqual({
+                image: { type: 'string' },
+                other: { type: 'string' },
+            });
+
+            expect(warnings).toHaveLength(2);
+            expect(warnings[0]).toContain('"image"');
+            expect(warnings[0]).toContain('imgae');
+        });
+
+        it('warns when a tag is used on a non-string prop', () => {
+            const { result, warnings } = analyzeWithWarnings(`
+                interface Props {
+                    /** @makelier image */
+                    count: number;
+                    /** @makelier color */
+                    size: 'sm' | 'lg';
+                }
+
+                export function Template(props: Props) {
+                    return <div />;
+                }
+            `);
+
+            expect(result.attributes).toEqual({
+                count: { type: 'number' },
+                size: { type: 'string', enum: ['sm', 'lg'] },
+            });
+
+            expect(warnings).toHaveLength(2);
+        });
+
+        it('keeps children as html and warns when it is tagged', () => {
+            const { result, warnings } = analyzeWithWarnings(`
+                declare namespace JSX {
+                    interface Element { type: string }
+                }
+
+                interface Props {
+                    /** @makelier textarea */
+                    children?: JSX.Element;
+                }
+
+                export function Template(props: Props) {
+                    return <div />;
+                }
+            `);
+
+            expect(result.attributes.children).toEqual({
+                type: 'html',
+                optional: true,
+            });
+
+            expect(warnings).toHaveLength(1);
+        });
+
+        it('does not fail without a warn callback', () => {
+            const result = analyze(`
+                interface Props {
+                    /** @makelier nope */
+                    image: string;
+                }
+
+                export function Template(props: Props) {
+                    return <div />;
+                }
+            `);
+
+            expect(result.attributes.image).toEqual({ type: 'string' });
+        });
+    });
 });

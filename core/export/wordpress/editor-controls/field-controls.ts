@@ -10,7 +10,8 @@ import {
 import {
     BaseControl,
     Button,
-    ColorPalette,
+    ColorPicker,
+    Dropdown,
     TextControl,
 } from '@wordpress/components';
 
@@ -138,7 +139,19 @@ export function ImageControl({
 }
 
 /**
- * CSS color field: free text (hex, rgb(), var(--x) ...) plus a color picker.
+ * Only values the picker can parse are passed to it; anything else
+ * (`var(--accent)`, `currentColor` ...) leaves the picker on its default.
+ */
+function toPickerColor(value: string): string | undefined {
+    return /^(#[0-9a-f]{3,8}|(rgb|hsl)a?\(.*\))$/i.test(value.trim())
+        ? value.trim()
+        : undefined;
+}
+
+/**
+ * CSS color field: a round swatch that opens the color picker, a text
+ * field for anything the picker cannot express (`var(--x)`, rgb() ...)
+ * and a clear button.
  */
 export function ColorControl({
     label,
@@ -154,22 +167,60 @@ export function ColorControl({
         },
         createElement(
             'div',
-            { className: DEFAULT_PREFIX + '-wp-color__input' },
-            createElement(TextControl, {
-                label,
-                hideLabelFromVision: true,
-                placeholder: '#000000',
-                value,
-                onChange,
-                ...CONTROL_DEFAULTS,
+            { className: DEFAULT_PREFIX + '-wp-color' },
+            createElement(Dropdown, {
+                popoverProps: { placement: 'bottom-start' },
+                renderToggle: ({
+                    isOpen,
+                    onToggle,
+                }: {
+                    isOpen: boolean;
+                    onToggle: () => void;
+                }) => createElement(
+                    'button',
+                    {
+                        type: 'button',
+                        className: DEFAULT_PREFIX + '-wp-color__swatch'
+                            + (value ? '' : ' is-empty'),
+                        'aria-label': 'Pick color',
+                        'aria-expanded': isOpen,
+                        onClick: onToggle,
+                    },
+                    createElement('span', {
+                        className: DEFAULT_PREFIX + '-wp-color__fill',
+                        style: value ? { backgroundColor: value } : undefined,
+                    }),
+                ),
+                renderContent: () => createElement(ColorPicker, {
+                    color: toPickerColor(value),
+                    enableAlpha: true,
+                    onChange: (next: string) => onChange(next),
+                }),
             }),
+            createElement(
+                'div',
+                { className: DEFAULT_PREFIX + '-wp-color__input' },
+                createElement(TextControl, {
+                    label,
+                    hideLabelFromVision: true,
+                    placeholder: '#000000',
+                    value,
+                    onChange,
+                    ...CONTROL_DEFAULTS,
+                }),
+            ),
+            value
+                ? createElement(
+                    Button,
+                    {
+                        className: DEFAULT_PREFIX + '-wp-color__clear',
+                        size: 'compact',
+                        label: 'Clear color',
+                        onClick: () => onChange(''),
+                    },
+                    '✕',
+                )
+                : null,
         ),
-        createElement(ColorPalette, {
-            colors: [],
-            value: value || undefined,
-            enableAlpha: true,
-            clearable: true,
-            onChange: (next?: string) => onChange(next ?? ''),
-        }),
     );
 }

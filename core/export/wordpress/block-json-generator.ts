@@ -14,6 +14,11 @@ import {
 
 
 /**
+ * Editor-only types that WordPress stores as a plain string.
+ */
+const STRING_BASED_TYPES = ['textarea', 'html', 'image', 'color'];
+
+/**
  * Convert attribute configuration
  * into a WordPress-compatible attribute definition.
  */
@@ -22,7 +27,7 @@ function convertAttributeConfig(
 ) {
     const type = Array.isArray(config.type)
         ? 'string'
-        : ['textarea', 'html'].includes(config.type)
+        : STRING_BASED_TYPES.includes(config.type)
             ? 'string'
             : config.type;
 

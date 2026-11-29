@@ -6,6 +6,8 @@ import path from 'node:path';
 import type {
     SiteContext,
     ComponentManifest,
+    PluginInfo,
+    BlockMetadata
 } from '../utils/types.ts';
 
 import { readJson } from '../utils/helper.ts';
@@ -35,9 +37,6 @@ import {
     resolvePluginInfo,
 } from '../export/wordpress/plugin-info.ts';
 
-import type {
-    PluginInfo,
-} from '../export/wordpress/plugin-info.ts';
 
 import { CONSOLE_COLORS } from '../utils/const.ts';
 
@@ -47,16 +46,6 @@ const {
     RESET,
 } = CONSOLE_COLORS;
 
-type BlockMetadata = {
-    apiVersion: number;
-    name: string;
-    title: string;
-    category: string;
-    description?: string;
-    editorScript: string;
-    viewScript: string;
-    style: string;
-};
 
 /**
  * Convert a component directory name into a readable title.
@@ -173,6 +162,9 @@ export function generateBlockConfigs(site: SiteContext): void {
             const config = analyzeBlockConfig(
                 sourceFile,
                 componentName,
+                (message) => console.warn(
+                    `${YELLOW}[Makelier] ${componentName}: ${message}${RESET}`,
+                ),
             );
 
             const metadata = createBlockMetadata(

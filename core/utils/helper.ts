@@ -3,6 +3,10 @@ import fs, { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { PageDefinition, AstNode } from '../utils/types.ts';
 import { createHash } from 'node:crypto';
+import { Node } from 'ts-morph';
+import {
+    CONTROL_TAG_NAME
+} from '../utils/const.ts';
 
 /**
  * Check whether a value is a valid AST node.
@@ -344,4 +348,30 @@ export function clean(value: string): string {
         .replace(/\*\//g, '')
         .replace(/[\r\n]+/g, ' ')
         .trim();
+}
+
+
+
+/**
+ * Read the `@makelier <tag>` JSDoc value of a property declaration.
+ *
+ * Returns the raw tag value (not validated), or null when the
+ * property has no such tag.
+ */
+export function readControlTag(declaration: Node): string | null {
+    if (!Node.isJSDocable(declaration)) return null;
+
+    for (const doc of declaration.getJsDocs()) {
+        for (const tag of doc.getTags()) {
+            if (tag.getTagName() !== CONTROL_TAG_NAME) continue;
+
+            const value = (tag.getCommentText() ?? '')
+                .trim()
+                .split(/\s+/)[0];
+
+            return value || '';
+        }
+    }
+
+    return null;
 }

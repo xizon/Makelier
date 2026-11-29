@@ -9,9 +9,83 @@ import {
 import type {
     BlockAttributeConfig,
     BlockConfig,
+    BlockControlTag,
 } from '../../utils/types.ts';
 
+import {
+    readControlTag
+} from '../../utils/helper.ts';
+
 const MAX_DEPTH = 5;
+
+export const CONTROL_TAGS: readonly BlockControlTag[] = [
+    'string',
+    'image',
+    'color',
+    'textarea',
+    'html',
+];
+
+export type AnalyzerWarn = (message: string) => void;
+
+/**
+ * Apply a `@makelier <tag>` annotation to an analyzed attribute.
+ *
+ * Only plain string props (or arrays of plain strings) can be
+ * annotated. Anything else is left untouched and reported.
+ */
+function applyControlTag(
+    config: BlockAttributeConfig,
+    tag: string | null,
+    propName: string,
+    warn?: AnalyzerWarn,
+): BlockAttributeConfig {
+    if (tag === null) return config;
+
+    if (!(CONTROL_TAGS as readonly string[]).includes(tag)) {
+        warn?.(
+            `Prop "${propName}": unknown @makelier tag "${tag}". ` +
+            `Use one of: ${CONTROL_TAGS.join(', ')}.`,
+        );
+        return config;
+    }
+
+    const controlType = tag as BlockControlTag;
+
+    const isPlainString = (item: BlockAttributeConfig | undefined) => (
+        item !== undefined &&
+        item.type === 'string' &&
+        !item.enum
+    );
+
+    // `string` keeps the type and only switches off the name-based guess.
+    const apply = (item: BlockAttributeConfig): BlockAttributeConfig => (
+        controlType === 'string'
+            ? { ...item, plain: true }
+            : { ...item, type: controlType }
+    );
+
+    if (isPlainString(config)) {
+        return apply(config);
+    }
+
+    if (
+        config.type === 'array' &&
+        isPlainString(config.items)
+    ) {
+        return {
+            ...config,
+            items: apply(config.items as BlockAttributeConfig),
+        };
+    }
+
+    warn?.(
+        `Prop "${propName}": @makelier ${tag} only applies to string ` +
+        `props (or string arrays). The tag was ignored.`,
+    );
+
+    return config;
+}
 
 /**
  * Get Boolean Literal Union
@@ -172,6 +246,7 @@ function resolveUnion(
     type: Type,
     depth: number,
     visited: Set<Type>,
+    warn?: AnalyzerWarn,
 ): BlockAttributeConfig | null {
 
     const members = type.getUnionTypes()
@@ -230,6 +305,7 @@ function resolveUnion(
             member,
             depth,
             visited,
+            warn,
         ))
         .filter(
             (item): item is BlockAttributeConfig => item !== null,
@@ -294,6 +370,7 @@ function resolveObjectType(
     type: Type,
     depth: number,
     visited: Set<Type>,
+    warn?: AnalyzerWarn,
 ): BlockAttributeConfig | null {
     if (depth >= MAX_DEPTH || visited.has(type)) {
         return null;
@@ -330,7 +407,7 @@ function resolveObjectType(
         // 
         const booleanEnum = getBooleanLiteralUnion(declaration);
 
-        const config = booleanEnum
+        const resolved = booleanEnum
             ? {
                 type: 'boolean' as const,
                 enum: booleanEnum,
@@ -339,9 +416,17 @@ function resolveObjectType(
                 propertyType,
                 depth + 1,
                 nextVisited,
+                warn,
             );
 
-        if (!config) continue;
+        if (!resolved) continue;
+
+        const config = applyControlTag(
+            resolved,
+            readControlTag(declaration),
+            name,
+            warn,
+        );
 
         if (property.isOptional()) {
             config.optional = true;
@@ -367,13 +452,14 @@ function resolveAttributeType(
     type: Type,
     depth = 0,
     visited = new Set<Type>(),
+    warn?: AnalyzerWarn,
 ): BlockAttributeConfig | null {
     if (isUnsupportedType(type)) {
         return null;
     }
 
     if (type.isUnion()) {
-        return resolveUnion(type, depth, visited);
+        return resolveUnion(type, depth, visited, warn);
     }
 
     const primitiveType = getPrimitiveType(type);
@@ -393,6 +479,7 @@ function resolveAttributeType(
             elementType,
             depth + 1,
             visited,
+            warn,
         );
 
         if (!itemConfig) return null;
@@ -404,7 +491,7 @@ function resolveAttributeType(
     }
 
     if (type.isObject()) {
-        return resolveObjectType(type, depth, visited);
+        return resolveObjectType(type, depth, visited, warn);
     }
 
     return null;
@@ -416,6 +503,7 @@ function resolveAttributeType(
 export function analyzeBlockConfig(
     sourceFile: SourceFile,
     componentName: string,
+    warn?: AnalyzerWarn,
 ): BlockConfig {
     const declaration = findTemplateDeclaration(sourceFile);
     const parameter = getTemplateParameter(declaration);
@@ -436,6 +524,18 @@ export function analyzeBlockConfig(
 
         // HTML content
         if (name === 'children') {
+            const childrenDeclaration = property.getDeclarations()[0];
+
+            if (
+                childrenDeclaration &&
+                readControlTag(childrenDeclaration) !== null
+            ) {
+                warn?.(
+                    'Prop "children" is always an HTML field; ' +
+                    'its @makelier tag was ignored.',
+                );
+            }
+
             attributes.children = {
                 type: 'html',
                 ...(property.isOptional() && {
@@ -465,16 +565,27 @@ export function analyzeBlockConfig(
         //
         const booleanEnum = getBooleanLiteralUnion(propertyDeclaration);
 
-        const config = booleanEnum
+        const resolved = booleanEnum
             ? {
                 type: 'boolean' as const,
                 enum: booleanEnum,
             }
             : resolveAttributeType(
                 property.getTypeAtLocation(propertyDeclaration),
+                0,
+                new Set<Type>(),
+                warn,
             );
 
-        if (!config) continue;
+        if (!resolved) continue;
+
+        // `@makelier <tag>` picks a dedicated editor control.
+        const config = applyControlTag(
+            resolved,
+            readControlTag(propertyDeclaration),
+            name,
+            warn,
+        );
 
         if (property.isOptional()) {
             config.optional = true;
