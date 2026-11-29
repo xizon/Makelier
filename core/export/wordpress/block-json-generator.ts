@@ -20,18 +20,27 @@ import {
 function convertAttributeConfig(
     config: BlockAttributeConfig,
 ) {
-
     const type = Array.isArray(config.type)
         ? 'string'
         : ['textarea', 'html'].includes(config.type)
             ? 'string'
             : config.type;
 
-            
+    const defaultValue = config.default !== undefined
+        ? config.default
+        : type === 'array'
+            ? []
+            : undefined;
+
     return {
         type,
+
         ...(config.enum && {
             enum: config.enum,
+        }),
+
+        ...(defaultValue !== undefined && {
+            default: defaultValue,
         }),
     };
 }
@@ -56,6 +65,7 @@ function convertAttributes(
 export function generateBlockJson(
     metadata: WordPressBlockMetadata,
     attributes: Record<string, BlockAttributeConfig>,
+    titlePrefix: string = PLUGIN_BLOCK_TITLE_PREFIX,
 ): string {
     const {
         _meta: _ignoredMeta,
@@ -67,7 +77,7 @@ export function generateBlockJson(
         _meta: GENERATED_META,
 
         ...blockMetadata,
-        title: `${PLUGIN_BLOCK_TITLE_PREFIX}${metadata.title}`,
+        title: `${titlePrefix}${metadata.title}`,
 
         attributes: convertAttributes(attributes),
     };
@@ -82,6 +92,7 @@ export function writeBlockJson(
     metadata: WordPressBlockMetadata,
     attributes: Record<string, BlockAttributeConfig>,
     outputPath: string,
+    titlePrefix: string = PLUGIN_BLOCK_TITLE_PREFIX,
 ): void {
     const outputDir = path.dirname(outputPath);
 
@@ -91,7 +102,7 @@ export function writeBlockJson(
 
     fs.writeFileSync(
         outputPath,
-        generateBlockJson(metadata, attributes),
+        generateBlockJson(metadata, attributes, titlePrefix),
         'utf8',
     );
 }

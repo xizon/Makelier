@@ -1,6 +1,13 @@
 # Changelog
 
 
+
+#### = 1.2.02-alpha (November 29, 2026) =
+
+* core: Enhance WordPress Editor Styles.
+* core: Enhance command precision for Agent.
+
+
 #### = 1.1.92-alpha (November 27, 2026) =
 
 * core: Tailwind CSS adaptation for the WordPress editor, compatible with older browsers.

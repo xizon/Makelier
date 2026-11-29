@@ -31,6 +31,14 @@ import {
 } from '../export/wordpress/view-entry-generator.ts';
 
 
+import {
+    resolvePluginInfo,
+} from '../export/wordpress/plugin-info.ts';
+
+import type {
+    PluginInfo,
+} from '../export/wordpress/plugin-info.ts';
+
 import { CONSOLE_COLORS } from '../utils/const.ts';
 
 const {
@@ -65,14 +73,17 @@ function toTitle(name: string): string {
 function createBlockMetadata(
     componentName: string,
     manifest: ComponentManifest,
+    plugin: PluginInfo,
 ): BlockMetadata {
     const name = manifest.name?.trim() || componentName;
 
     const metadata: BlockMetadata = {
         apiVersion: 3,
-        name: `makelier/${name}`,
+        name: `${plugin.blockNamespace}/${name}`,
         title: toTitle(name),
-        category: 'widgets',
+        // Registered by the plugin (see block_categories_all filter),
+        // so all blocks of a site are grouped together in the inserter.
+        category: plugin.slug,
         editorScript: 'file:./edit.js',
         viewScript: 'file:./view.js',
         style: 'file:./component-pure.css',
@@ -97,6 +108,8 @@ export function generateBlockConfigs(site: SiteContext): void {
         );
         return;
     }
+
+    const plugin = resolvePluginInfo(site);
 
     const outputRoot = path.join(
         site.root,
@@ -165,6 +178,7 @@ export function generateBlockConfigs(site: SiteContext): void {
             const metadata = createBlockMetadata(
                 componentName,
                 manifest,
+                plugin,
             );
 
             const outputDir = path.join(
@@ -177,7 +191,12 @@ export function generateBlockConfigs(site: SiteContext): void {
                 'block.json',
             );
 
-            writeBlockJson(metadata, config.attributes, outputPath);
+            writeBlockJson(
+                metadata,
+                config.attributes,
+                outputPath,
+                plugin.blockTitlePrefix,
+            );
 
             const configPath = path.join(outputDir, 'config.json');
             writeBlockConfig(config, configPath);
@@ -192,9 +211,6 @@ export function generateBlockConfigs(site: SiteContext): void {
                 componentName,
                 site.root,
             );
-
-console.log('[DEBUG] View entry path:', viewEntryPath);
-console.log('[DEBUG] View entry exists:', fs.existsSync(viewEntryPath));
 
 
             // console.log(`${GREEN}[Makelier] Generated WordPress editor entry: ${path.relative(site.root, editorEntryPath)}${RESET}`);

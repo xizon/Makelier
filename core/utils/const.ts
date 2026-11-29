@@ -41,8 +41,6 @@ export const CONSOLE_COLORS = {
     DIM: '\x1b[2m',
 } 
 
-export const PLUGIN_NAME = 'makelier-blocks';
-export const PLUGIN_TITLE = 'Makelier Blocks';
 export const PLUGIN_TESTED_UP_TO = '7.1.5';
 export const PLUGIN_BLOCK_TITLE_PREFIX = 'Makelier ';
 
@@ -106,7 +104,7 @@ export const EXTERNAL_LIB: ExternalLibrary = {
     'react-dom/client': {fileName: 'react-dom.production.min.js', ver: '19.3.1'},
 
     // Vue
-    'vue': {fileName: 'vue.global.prod.js', ver: '19.3.1'},
+    'vue': {fileName: 'vue.global.prod.js', ver: '3.5.46'},
 
     // Animation
     'gsap': {fileName: 'gsap.min.js', ver: '3.15.1'},

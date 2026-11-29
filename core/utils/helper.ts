@@ -1,9 +1,15 @@
+
 import fs, { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import type { PageDefinition, AstNode } from '../utils/types.ts';
+import { createHash } from 'node:crypto';
 
-
-
+/**
+ * Check whether a value is a valid AST node.
+ *
+ * @param value - The value to check.
+ * @returns True if the value contains the required AST node properties.
+ */
 export function isNode(value: unknown): value is AstNode {
     return (
         typeof value === 'object' &&
@@ -14,7 +20,12 @@ export function isNode(value: unknown): value is AstNode {
     );
 }
 
-
+/**
+ * Escape all non-ASCII characters using Unicode escape sequences.
+ *
+ * @param source - The source string to process.
+ * @returns A string containing only ASCII characters.
+ */
 export function escapeNonAscii(source: string): string {
     return source.replace(/[^\x00-\x7F]/g, (char) => {
         return char
@@ -24,15 +35,14 @@ export function escapeNonAscii(source: string): string {
     });
 }
 
-
-export function slugify(value: string): string {
-    return value
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-+|-+$/g, '');
-}
-
+/**
+ * Read and parse a JSON file.
+ *
+ * Returns null if the file does not exist or contains invalid JSON.
+ *
+ * @param file - Absolute or relative path to the JSON file.
+ * @returns The parsed JSON value, or null if reading or parsing fails.
+ */
 export function readJson<T>(file: string): T | null {
     if (!existsSync(file)) {
         return null;
@@ -45,6 +55,15 @@ export function readJson<T>(file: string): T | null {
     }
 }
 
+/**
+ * Find the first existing file from a list of candidate filenames.
+ *
+ * Candidates are checked in the order they are provided.
+ *
+ * @param dir - Directory in which to search.
+ * @param names - Candidate filenames to check.
+ * @returns The full path of the first existing file, or null if none exists.
+ */
 export function firstExisting(dir: string, names: string[]): string | null {
     for (const name of names) {
         const file = path.join(dir, name);
@@ -56,6 +75,12 @@ export function firstExisting(dir: string, names: string[]): string | null {
     return null;
 }
 
+/**
+ * Escape special HTML characters to prevent HTML injection.
+ *
+ * @param value - The text to escape.
+ * @returns The HTML-safe string.
+ */
 export function escapeHtml(value: string): string {
     return value
         .replaceAll('&', '&amp;')
@@ -65,11 +90,25 @@ export function escapeHtml(value: string): string {
         .replaceAll("'", '&#39;');
 }
 
+/**
+ * Generate a relative URL for a page definition.
+ *
+ * @param page - The page definition containing the HTML filename.
+ * @returns A relative URL beginning with "./".
+ */
 export function pageHref(page: PageDefinition): string {
     return `./${page.htmlFileName}`;
 }
 
-
+/**
+ * Check whether a file path is located inside a directory.
+ *
+ * The directory itself is also considered to be inside the directory.
+ *
+ * @param file - The file path to check.
+ * @param directory - The directory used as the boundary.
+ * @returns True if the file is inside the directory.
+ */
 export function isInsideDirectory(file: string, directory: string): boolean {
     const relative = path.relative(directory, file);
 
@@ -81,7 +120,18 @@ export function isInsideDirectory(file: string, directory: string): boolean {
     );
 }
 
-
+/**
+ * Parse CLI arguments into command name and option values.
+ *
+ * Supports --site and --prefix in both separated and equals forms.
+ * Unknown options and unexpected positional arguments throw errors.
+ *
+ * @param args - CLI arguments to parse.
+ * @param options - Parsing options.
+ * @param options.requireName - Whether a positional command name is required.
+ * @returns Parsed command name, site name, and prefix override.
+ * @throws Error if an argument is invalid or a required name is missing.
+ */
 export function parseArgs(
     args: string[],
     options: { requireName?: boolean } = {},
@@ -122,6 +172,15 @@ export function parseArgs(
     return { name, siteName, prefixOverride };
 }
 
+/**
+ * Convert a string into kebab-case.
+ *
+ * Handles spaces, underscores, special characters, and PascalCase
+ * or camelCase word boundaries.
+ *
+ * @param value - The input string.
+ * @returns The normalized kebab-case string.
+ */
 export function toKebabCase(value: string): string {
     return value
         .trim()
@@ -132,6 +191,12 @@ export function toKebabCase(value: string): string {
         .toLowerCase();
 }
 
+/**
+ * Convert a kebab-case string into PascalCase.
+ *
+ * @param value - The kebab-case input string.
+ * @returns The PascalCase string.
+ */
 export function toPascalCase(value: string): string {
     return value
         .split('-')
@@ -140,6 +205,12 @@ export function toPascalCase(value: string): string {
         .join('');
 }
 
+/**
+ * Convert a kebab-case string into a human-readable title.
+ *
+ * @param value - The kebab-case input string.
+ * @returns A title with each word capitalized and separated by spaces.
+ */
 export function toTitleCase(value: string): string {
     return value
         .split('-')
@@ -148,6 +219,15 @@ export function toTitleCase(value: string): string {
         .join(' ');
 }
 
+/**
+ * Extract the Tailwind CSS prefix from a CSS entry file.
+ *
+ * Expects a Tailwind import declaration using the prefix() syntax.
+ *
+ * @param cssPath - Path to the CSS entry file.
+ * @returns The configured Tailwind CSS prefix.
+ * @throws Error if the file does not exist or the prefix cannot be found.
+ */
 export function readTailwindPrefix(cssPath: string): string {
     if (!fs.existsSync(cssPath)) {
         throw new Error(`Tailwind CSS entry not found: ${cssPath}`);
@@ -167,13 +247,101 @@ export function readTailwindPrefix(cssPath: string): string {
     return match[1];
 }
 
+/**
+ * Write content to a file, creating its parent directories if necessary.
+ *
+ * @param filePath - Destination file path.
+ * @param content - UTF-8 content to write.
+ */
 export function writeFile(filePath: string, content: string) {
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
     fs.writeFileSync(filePath, content, 'utf8');
 }
 
-
+/**
+ * Check whether a string represents a CSS custom property name.
+ *
+ * @param value - The value to validate.
+ * @returns True if the trimmed value starts with "--" and contains valid characters.
+ */
 export function isCssVariable(value: string): boolean {
     return /^--[\w-]+$/.test(value.trim());
 }
 
+/**
+ * Convert any string into a WordPress-safe ASCII slug.
+ *
+ * Removes diacritics, converts the result to lowercase, and replaces
+ * non-alphanumeric characters with hyphens.
+ *
+ * Returns an empty string when nothing usable remains
+ * (for example, a purely non-Latin name).
+ *
+ * @param input - The original string.
+ * @returns A normalized ASCII slug, or an empty string.
+ */
+export function slugify(input: string): string {
+    return input
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+
+/**
+ * Generate a non-empty site slug that always starts with a letter.
+ *
+ * Uses a stable SHA-1 hash as a fallback when the input contains
+ * no usable ASCII characters, ensuring different inputs produce
+ * different fallback identifiers.
+ *
+ * @param input - The original site name.
+ * @returns A safe slug prefixed with "site-" when necessary.
+ */
+export function safeSlug(input: string): string {
+    const slug = slugify(input);
+
+    if (!slug) {
+        const hash = createHash('sha1')
+            .update(input)
+            .digest('hex')
+            .slice(0, 6);
+
+        return `site-${hash}`;
+    }
+
+    return /^[a-z]/.test(slug) ? slug : `site-${slug}`;
+}
+
+/**
+ * Convert a site identifier into a human-readable label.
+ *
+ * Replaces hyphens and underscores with spaces, normalizes whitespace,
+ * and capitalizes the first letter of each word.
+ *
+ * @param name - The original site identifier.
+ * @returns A formatted human-readable label.
+ */
+export function toLabel(name: string): string {
+    return name
+        .replace(/[-_]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/\b[a-z]/g, (char) => char.toUpperCase());
+}
+
+/**
+ * Sanitize a string for safe use in PHP comments and single-quoted strings.
+ *
+ * Removes PHP comment terminators and replaces line breaks with spaces.
+ *
+ * @param value - The original string.
+ * @returns A sanitized, single-line string.
+ */
+export function clean(value: string): string {
+    return value
+        .replace(/\*\//g, '')
+        .replace(/[\r\n]+/g, ' ')
+        .trim();
+}

@@ -12,7 +12,6 @@ import {
     generateBlockConfigs,
 } from '../../processors/generate-block-configs.ts';
 
-import { PLUGIN_NAME } from '../../utils/const.ts';
 
 /*
 The Tailwind build process must be executed after `exportWordPressPlugin()`; otherwise, 
@@ -50,14 +49,14 @@ export async function runExportWP(sites: DiscoveredSite[]): Promise<void> {
         await runBuildWordPressView(site.root);
 
         // STEP 4] Plugin files
-        exportWordPressPlugin(site.root);
+        const plugin = exportWordPressPlugin(site);
 
 
         // STEP 5] Shared Tailwind CSS
         const pluginDir = path.join(
             site.root,
             'dist-wp',
-            PLUGIN_NAME,
+            plugin.slug,
         );
 
         await runBuildWordPressTailwind(

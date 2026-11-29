@@ -105,6 +105,14 @@ afterEach(() => {
 
 describe('generateBlockJson', () => {
 
+    it('should use a custom title prefix when provided', () => {
+        const parsed = JSON.parse(
+            generateBlockJson(metadata, attributes, 'Product Elegant '),
+        );
+
+        expect(parsed.title).toBe('Product Elegant Pricing Table');
+    });
+
     it('should convert attributes into WordPress schema', () => {
         const result = generateBlockJson(
             metadata,
@@ -126,6 +134,7 @@ describe('generateBlockJson', () => {
             },
             rows: {
                 type: 'array',
+                default: [],
             },
             settings: {
                 type: 'object',
@@ -165,6 +174,7 @@ describe('generateBlockJson', () => {
             },
             rows: {
                 type: 'array',
+                default: [],
             },
         });
 
@@ -222,6 +232,7 @@ describe('generateBlockJson', () => {
             },
             rows: {
                 type: 'array',
+                default: [],
             },
         });
     });
@@ -261,6 +272,7 @@ describe('writeBlockJson', () => {
             },
             rows: {
                 type: 'array',
+                default: [],
             },
         });
         expect(parsed._meta.generated).toBe(true);

@@ -2,16 +2,17 @@ import {
     createElement,
     useState,
     useEffect,
+    RawHTML,
 } from '@wordpress/element';
 
 import {
     InspectorControls,
+    useBlockProps,
 } from '@wordpress/block-editor';
 
 import {
     registerBlockType,
 } from '@wordpress/blocks';
-
 
 import {
     PanelBody,
@@ -27,25 +28,32 @@ import type {
     ArrayControlProps,
     AttributeValues,
     RenderAttributeControlOptions,
+    ValueControlOptions,
     JsonControlProps,
     ObjectControlProps,
     BlockConfig,
     EditorBlockSettings
 } from '../../utils/types.ts';
 
+import {
+    CONTROL_DEFAULTS,
+    ColorControl,
+    ImageControl,
+    humanizeLabel,
+    isColorName,
+    isImageName,
+} from './editor-controls/field-controls.ts';
 
 import {
-    RawHTML,
-} from '@wordpress/element';
-
-import {
-    useBlockProps,
-} from '@wordpress/block-editor';
+    MiniHtmlEditor,
+} from './editor-controls/html-editor.ts';
 
 import { h } from 'preact';
 import renderToString from 'preact-render-to-string';
 
 import type { ComponentType } from 'preact';
+
+import { DEFAULT_PREFIX } from '../../utils/const.ts';
 
 /**
  * Render Template To String
@@ -81,17 +89,19 @@ function renderTemplateToString(
     );
 }
 
+function getTypes(config: BlockAttributeConfig): string[] {
+    return Array.isArray(config.type)
+        ? config.type
+        : [config.type];
+}
+
 /**
  * Create a default value from an attribute config.
  */
 function createDefaultValue(
     config: BlockAttributeConfig,
 ): unknown {
-    const types = Array.isArray(config.type)
-        ? config.type
-        : [config.type];
-
-    const type = types[0];
+    const type = getTypes(config)[0];
 
     switch (type) {
         case 'string':
@@ -109,110 +119,96 @@ function createDefaultValue(
             return [];
 
         case 'object':
-            return {};
+            // Seed known properties so that every control has a value.
+            return Object.fromEntries(
+                Object.entries(config.properties ?? {}).map(
+                    ([key, propertyConfig]) => [
+                        key,
+                        createDefaultValue(propertyConfig),
+                    ],
+                ),
+            );
 
         default:
             return null;
     }
 }
 
+/* ------------------------------------------------------------------ */
+/* Small helpers                                                       */
+/* ------------------------------------------------------------------ */
+
+function stripTags(value: string): string {
+    return value
+        .replace(/<[^>]*>/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
 /**
- * Render recursive controls for an array attribute.
+ * One-line description of an array item, shown in its collapsed header.
  */
-function ArrayControl({
-    name,
-    config,
-    value,
-    onChange,
-}: ArrayControlProps) {
-    const arrayValue = Array.isArray(value) ? value : [];
+function summarizeItem(
+    item: unknown,
+    itemConfig: BlockAttributeConfig,
+): string {
+    let text = '';
 
-    const itemConfig: BlockAttributeConfig = config.items ?? {
-        type: 'string',
-    };
+    if (typeof item === 'string' || typeof item === 'number') {
+        text = String(item);
+    } else if (item && typeof item === 'object' && !Array.isArray(item)) {
+        const record = item as Record<string, unknown>;
 
-    function updateItem(index: number, nextValue: unknown) {
-        const nextArray = [...arrayValue];
+        const keys = itemConfig.properties
+            ? Object.keys(itemConfig.properties)
+            : Object.keys(record);
 
-        nextArray[index] = nextValue;
+        for (const key of keys) {
+            const candidate = record[key];
 
-        onChange(nextArray);
+            if (typeof candidate === 'string' && stripTags(candidate)) {
+                text = candidate;
+                break;
+            }
+        }
     }
 
-    function removeItem(index: number) {
-        onChange(
-            arrayValue.filter((_, itemIndex) => itemIndex !== index),
-        );
+    text = stripTags(text);
+
+    return text.length > 40 ? `${text.slice(0, 40)}…` : text;
+}
+
+/**
+ * Items that fit on one line are edited inline; everything else
+ * (objects, arrays, long text) gets a collapsible card.
+ */
+function isInlineItem(config: BlockAttributeConfig): boolean {
+    const types = getTypes(config);
+
+    if (config.enum?.length) {
+        return true;
     }
 
-    function addItem() {
-        onChange([
-            ...arrayValue,
-            createDefaultValue(itemConfig),
-        ]);
-    }
+    return types.length === 1 &&
+        ['string', 'number', 'boolean'].includes(types[0]);
+}
 
+function wrapField(control: ReturnType<typeof createElement>) {
     return createElement(
         'div',
-        {
-            className: 'makelier-wp-array-control',
-        },
-        createElement(
-            'strong',
-            null,
-            name,
-        ),
-        ...arrayValue.map((item, index) => {
-            const itemName = `Item ${index + 1}`;
-
-            return createElement(
-                'div',
-                {
-                    key: index,
-                    className: 'makelier-wp-array-item',
-                },
-                renderAttributeControl({
-                    name: itemName,
-                    config: itemConfig,
-                    attributes: {
-                        [itemName]: item,
-                    },
-                    setAttributes: (nextAttributes: AttributeValues) => {
-                        updateItem(index, nextAttributes[itemName]);
-                    },
-                }),
-                createElement(
-                    Button,
-                    {
-                        variant: 'secondary',
-                        isDestructive: true,
-                        onClick: () => removeItem(index),
-                    },
-                    'Remove',
-                ),
-            );
-        }),
-        createElement(
-            Button,
-            {
-                variant: 'secondary',
-                onClick: addItem,
-            },
-            'Add Item',
-        ),
+        { className: DEFAULT_PREFIX + '-wp-field' },
+        control,
     );
 }
 
-
 /**
- * Render a Gutenberg control for a basic attribute.
+ * Optional attributes get a small "Reset" link next to their label.
  */
 function wrapOptionalControl(
     control: ReturnType<typeof createElement>,
-    name: string,
     config: BlockAttributeConfig,
     value: unknown,
-    setAttributes: (attributes: AttributeValues) => void,
+    onChange: (value: unknown) => void,
 ) {
     if (!config.optional) {
         return control;
@@ -220,335 +216,251 @@ function wrapOptionalControl(
 
     return createElement(
         'div',
-        {
-            className: 'makelier-wp-optional-control',
-        },
+        { className: DEFAULT_PREFIX + '-wp-optional' },
         control,
+        value !== undefined
+            ? createElement(
+                Button,
+                {
+                    className: DEFAULT_PREFIX + '-wp-optional__reset',
+                    variant: 'link',
+                    onClick: () => onChange(undefined),
+                },
+                'Reset',
+            )
+            : null,
+    );
+}
+
+/* ------------------------------------------------------------------ */
+/* Array                                                               */
+/* ------------------------------------------------------------------ */
+
+function ArrayControl({
+    label,
+    config,
+    value,
+    onChange,
+    context,
+}: ArrayControlProps) {
+    const items = Array.isArray(value) ? value : [];
+
+    const itemConfig: BlockAttributeConfig = config.items ?? {
+        type: 'string',
+    };
+
+    const inline = isInlineItem(itemConfig);
+
+    const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+    function updateItem(index: number, nextValue: unknown) {
+        const nextItems = [...items];
+
+        nextItems[index] = nextValue;
+
+        onChange(nextItems);
+    }
+
+    function removeItem(index: number) {
+        onChange(items.filter((_, itemIndex) => itemIndex !== index));
+        setOpenIndex(null);
+    }
+
+    function moveItem(index: number, direction: -1 | 1) {
+        const target = index + direction;
+
+        if (target < 0 || target >= items.length) {
+            return;
+        }
+
+        const nextItems = [...items];
+
+        [nextItems[index], nextItems[target]] =
+            [nextItems[target], nextItems[index]];
+
+        onChange(nextItems);
+
+        // Keep the same card open after it moved.
+        setOpenIndex((current: number | null) => {
+            if (current === index) return target;
+            if (current === target) return index;
+            return current;
+        });
+    }
+
+    function addItem() {
+        onChange([...items, createDefaultValue(itemConfig)]);
+
+        if (!inline) {
+            setOpenIndex(items.length);
+        }
+    }
+
+    function actionButton(
+        text: string,
+        title: string,
+        onClick: () => void,
+        disabled = false,
+        destructive = false,
+    ) {
+        return createElement(
+            Button,
+            {
+                className: `${DEFAULT_PREFIX}-wp-array-item__action${destructive ? ' is-destructive' : ''}`,
+                size: 'compact',
+                label: title,
+                disabled,
+                onClick,
+            },
+            text,
+        );
+    }
+
+    function renderActions(index: number) {
+        return [
+            actionButton(
+                '↑',
+                'Move up',
+                () => moveItem(index, -1),
+                index === 0,
+            ),
+            actionButton(
+                '↓',
+                'Move down',
+                () => moveItem(index, 1),
+                index === items.length - 1,
+            ),
+            actionButton(
+                '✕',
+                'Remove',
+                () => removeItem(index),
+                false,
+                true,
+            ),
+        ];
+    }
+
+    function renderItem(item: unknown, index: number) {
+        // Short values: one row with the field and its actions.
+        if (inline) {
+            return createElement(
+                'div',
+                {
+                    key: index,
+                    className: DEFAULT_PREFIX + '-wp-array-row',
+                },
+                renderValueControl({
+                    name: `item-${index}`,
+                    label: `Item ${index + 1}`,
+                    hideLabel: true,
+                    config: itemConfig,
+                    value: item,
+                    onChange: (next) => updateItem(index, next),
+                    context: 'item',
+                }),
+                ...renderActions(index),
+            );
+        }
+
+        const open = openIndex === index;
+        const summary = summarizeItem(item, itemConfig);
+
+        return createElement(
+            'div',
+            {
+                key: index,
+                className: `${DEFAULT_PREFIX}-wp-array-item${open ? ' is-open' : ''}`,
+            },
+            createElement(
+                'div',
+                { className: DEFAULT_PREFIX + '-wp-array-item__header' },
+                createElement(
+                    Button,
+                    {
+                        className: DEFAULT_PREFIX + '-wp-array-item__toggle',
+                        'aria-expanded': open,
+                        onClick: () => setOpenIndex(open ? null : index),
+                    },
+                    createElement(
+                        'span',
+                        { className: DEFAULT_PREFIX + '-wp-array-item__caret' },
+                        open ? '▾' : '▸',
+                    ),
+                    createElement(
+                        'span',
+                        { className: DEFAULT_PREFIX + '-wp-array-item__index' },
+                        String(index + 1),
+                    ),
+                    createElement(
+                        'span',
+                        { className: DEFAULT_PREFIX + '-wp-array-item__summary' },
+                        summary || `Item ${index + 1}`,
+                    ),
+                ),
+                ...renderActions(index),
+            ),
+            open
+                ? createElement(
+                    'div',
+                    { className: DEFAULT_PREFIX + '-wp-array-item__body' },
+                    renderValueControl({
+                        name: `item-${index}`,
+                        label: `Item ${index + 1}`,
+                        config: itemConfig,
+                        value: item,
+                        onChange: (next) => updateItem(index, next),
+                        context: 'item',
+                    }),
+                )
+                : null,
+        );
+    }
+
+    return createElement(
+        'div',
+        { className:  `${DEFAULT_PREFIX}-wp-field ${DEFAULT_PREFIX}-wp-array` },
+        context === 'panel'
+            ? null
+            : createElement(
+                'div',
+                { className: DEFAULT_PREFIX + '-wp-array__title' },
+                label,
+                createElement(
+                    'span',
+                    { className: DEFAULT_PREFIX + '-wp-array__count' },
+                    String(items.length),
+                ),
+            ),
+        items.length === 0
+            ? createElement(
+                'p',
+                { className: DEFAULT_PREFIX + '-wp-array__empty' },
+                'No items yet.',
+            )
+            : null,
+        ...items.map(renderItem),
         createElement(
             Button,
             {
-                variant: 'tertiary',
-                onClick: () => {
-                    setAttributes({
-                        [name]: undefined,
-                    });
-                },
+                className: DEFAULT_PREFIX + '-wp-array__add',
+                variant: 'secondary',
+                onClick: addItem,
             },
-            'Clear',
+            '+ Add item',
         ),
     );
 }
 
-export function renderAttributeControl({
-    name,
-    config,
-    attributes,
-    setAttributes,
-}: RenderAttributeControlOptions) {
-    const value = attributes[name];
-    const types = Array.isArray(config.type)
-        ? config.type
-        : [config.type];
+/* ------------------------------------------------------------------ */
+/* Object                                                              */
+/* ------------------------------------------------------------------ */
 
-
-
-    // Enum
-    // =========================
-    if (config.enum?.length) {
-        return wrapOptionalControl(
-            createElement(SelectControl, {
-                label: name,
-                value: value === undefined ? '' : String(value),
-                options: [
-                    {
-                        label: 'Select an option',
-                        value: '',
-                    },
-                    ...config.enum.map((item) => ({
-                        label: String(item),
-                        value: String(item),
-                    })),
-                ],
-                onChange: (nextValue: string) => {
-                    const selectedValue = config.enum?.find(
-                        (item) => String(item) === nextValue,
-                    );
-
-                    setAttributes({
-                        [name]: selectedValue,
-                    });
-                },
-            }),
-            name,
-            config,
-            value,
-            setAttributes,
-        );
-    }
-
-    // String
-    // =========================
-    if (types.includes('string')) {
-        if (types.length > 1) {
-            return wrapOptionalControl(
-                renderJsonControl({
-                    name,
-                    value,
-                    setAttributes,
-                }),
-                name,
-                config,
-                value,
-                setAttributes,
-            );
-        }
-
-        return wrapOptionalControl(
-            createElement(TextControl, {
-                label: name,
-                value: typeof value === 'string' ? value : '',
-                onChange: (nextValue: string) => {
-                    setAttributes({
-                        [name]: nextValue,
-                    });
-                },
-            }),
-            name,
-            config,
-            value,
-            setAttributes,
-        );
-    }
-
-
-    // HTML
-    // =========================
-    if (types.includes('html')) {
-        return wrapOptionalControl(
-            createElement(TextareaControl, {
-                label: `${name} (HTML)`,
-                value: typeof value === 'string' ? value : '',
-                onChange: (nextValue: string) => {
-                    setAttributes({
-                        [name]: nextValue,
-                    });
-                },
-                rows: 10,
-            }),
-            name,
-            config,
-            value,
-            setAttributes,
-        );
-    }
-
-    // Textarea
-    // =========================
-    if (types.includes('textarea')) {
-        return wrapOptionalControl(
-            createElement(TextareaControl, {
-                label: name,
-                value: typeof value === 'string' ? value : '',
-                onChange: (nextValue: string) => {
-                    setAttributes({
-                        [name]: nextValue,
-                    });
-                },
-            }),
-            name,
-            config,
-            value,
-            setAttributes,
-        );
-    }
-
-    // Number
-    // =========================
-    if (types.includes('number')) {
-        if (types.length > 1) {
-            return wrapOptionalControl(
-                renderJsonControl({
-                    name,
-                    value,
-                    setAttributes,
-                }),
-                name,
-                config,
-                value,
-                setAttributes,
-            );
-        }
-
-        return wrapOptionalControl(
-            createElement(TextControl, {
-                label: name,
-                type: 'number',
-                value: typeof value === 'number' ? String(value) : '',
-                onChange: (nextValue: string) => {
-                    const parsed = Number(nextValue);
-
-                    setAttributes({
-                        [name]: nextValue.trim() === '' ? undefined : parsed,
-                    });
-                },
-            }),
-            name,
-            config,
-            value,
-            setAttributes,
-        );
-    }
-
-
-
-    // Boolean
-    // =========================
-    if (types.includes('boolean')) {
-        if (types.length > 1) {
-            return wrapOptionalControl(
-                renderJsonControl({
-                    name,
-                    value,
-                    setAttributes,
-                }),
-                name,
-                config,
-                value,
-                setAttributes,
-            );
-        }
-
-        return wrapOptionalControl(
-            createElement(ToggleControl, {
-                label: name,
-                checked: Boolean(value),
-                onChange: (nextValue: boolean) => {
-                    setAttributes({
-                        [name]: nextValue,
-                    });
-                },
-            }),
-            name,
-            config,
-            value,
-            setAttributes,
-        );
-    }
-
-    // Array and Object will be handled by recursive controls.
-    // =========================
-    if (types.includes('object')) {
-        return wrapOptionalControl(
-            createElement(ObjectControl, {
-                name,
-                config,
-                value,
-                onChange: (nextValue: Record<string, unknown>) => {
-                    setAttributes({
-                        [name]: nextValue,
-                    });
-                },
-            }),
-            name,
-            config,
-            value,
-            setAttributes,
-        );
-    }
-
-    if (types.includes('array')) {
-        return wrapOptionalControl(
-            createElement(ArrayControl, {
-                name,
-                config,
-                value,
-                onChange: (nextValue: unknown[]) => {
-                    setAttributes({
-                        [name]: nextValue,
-                    });
-                },
-            }),
-            name,
-            config,
-            value,
-            setAttributes,
-        );
-    }
-
-    return null;
-}
-
-
-
-
-/**
- * Render a JSON editor with local draft state.
- */
-function JsonControl({
-    name,
-    value,
-    setAttributes,
-}: JsonControlProps) {
-    const serializedValue = JSON.stringify(
-        value ?? null,
-        null,
-        4,
-    );
-
-    const [draft, setDraft] = useState(serializedValue);
-
-    // Sync the editor when the external attribute changes.
-    useEffect(() => {
-        setDraft(serializedValue);
-    }, [serializedValue]);
-
-    function handleChange(nextValue: string) {
-        setDraft(nextValue);
-
-        try {
-            const parsedValue = JSON.parse(nextValue);
-
-            setAttributes({
-                [name]: parsedValue,
-            });
-        } catch {
-            // Keep the draft while the JSON is invalid.
-        }
-    }
-
-    return createElement(TextareaControl, {
-        label: `${name} (JSON)`,
-        value: draft,
-        rows: 10,
-        onChange: handleChange,
-    });
-}
-
-/**
- * Create a JSON editor element.
- */
-function renderJsonControl({
-    name,
-    value,
-    setAttributes,
-}: JsonControlProps) {
-    return createElement(JsonControl, {
-        name,
-        value,
-        setAttributes,
-    });
-}
-
-
-
-/**
- * Render recursive controls for an object attribute.
- */
 function ObjectControl({
-    name,
+    label,
     config,
     value,
     onChange,
+    context,
 }: ObjectControlProps) {
     const objectValue = (
         value &&
@@ -560,29 +472,431 @@ function ObjectControl({
 
     const properties = config.properties ?? {};
 
+    // Inside a panel or an array card the surrounding UI already
+    // provides the title and the border.
+    const flat = context === 'panel' || context === 'item';
+
     return createElement(
         'div',
         {
-            className: 'makelier-wp-object-control',
+            className: `${DEFAULT_PREFIX}-wp-field ${DEFAULT_PREFIX}-wp-object${flat ? ' is-flat' : ''}`,
         },
-        createElement(
-            'strong',
-            null,
-            name,
-        ),
+        flat
+            ? null
+            : createElement(
+                'div',
+                { className: DEFAULT_PREFIX + '-wp-object__title' },
+                label,
+            ),
         ...Object.entries(properties).map(([key, propertyConfig]) => {
-            return renderAttributeControl({
+            return renderValueControl({
                 name: key,
                 config: propertyConfig,
-                attributes: objectValue,
-                setAttributes: (nextValue) => {
+                value: objectValue[key],
+                onChange: (next) => {
                     onChange({
                         ...objectValue,
-                        ...nextValue,
+                        [key]: next,
                     });
                 },
+                context: 'field',
             });
         }),
+    );
+}
+
+/* ------------------------------------------------------------------ */
+/* JSON                                                                */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Render a JSON editor with local draft state.
+ */
+function JsonControl({
+    label,
+    value,
+    onChange,
+}: JsonControlProps) {
+    const serializedValue = JSON.stringify(
+        value ?? null,
+        null,
+        4,
+    );
+
+    const [draft, setDraft] = useState(serializedValue);
+    const [invalid, setInvalid] = useState(false);
+
+    // Sync the editor when the external attribute changes.
+    useEffect(() => {
+        setDraft(serializedValue);
+        setInvalid(false);
+    }, [serializedValue]);
+
+    function handleChange(nextValue: string) {
+        setDraft(nextValue);
+
+        try {
+            onChange(JSON.parse(nextValue));
+            setInvalid(false);
+        } catch {
+            // Keep the draft while the JSON is invalid.
+            setInvalid(true);
+        }
+    }
+
+    return wrapField(
+        createElement(TextareaControl, {
+            className: DEFAULT_PREFIX + '-wp-json',
+            label: `${label} (JSON)`,
+            value: draft,
+            rows: 8,
+            spellCheck: false,
+            help: invalid ? 'Invalid JSON: changes are not applied yet.' : undefined,
+            onChange: handleChange,
+            __nextHasNoMarginBottom: true,
+        }),
+    );
+}
+
+/* ------------------------------------------------------------------ */
+/* Generic control                                                     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Render the right Gutenberg control for a value described by `config`.
+ */
+function renderValueControl({
+    name,
+    label: labelOverride,
+    hideLabel = false,
+    config,
+    value,
+    onChange,
+    context = 'field',
+}: ValueControlOptions) {
+    const label = labelOverride ?? (
+        name === 'children' && getTypes(config).includes('html')
+            ? 'Content'
+            : humanizeLabel(name)
+    );
+
+    const types = getTypes(config);
+
+    // Optional "Reset" would overlap a hidden label.
+    const wrap = (control: ReturnType<typeof createElement>) => {
+        return hideLabel
+            ? control
+            : wrapOptionalControl(control, config, value, onChange);
+    };
+
+    // Enum
+    // =========================
+    if (config.enum?.length) {
+        const options = config.enum;
+
+        return wrap(wrapField(
+            createElement(SelectControl, {
+                label,
+                hideLabelFromVision: hideLabel,
+                value: value === undefined ? '' : String(value),
+                options: [
+                    {
+                        label: 'Select an option',
+                        value: '',
+                    },
+                    ...options.map((item) => ({
+                        label: String(item),
+                        value: String(item),
+                    })),
+                ],
+                onChange: (nextValue: string) => {
+                    onChange(
+                        options.find((item) => String(item) === nextValue),
+                    );
+                },
+                ...CONTROL_DEFAULTS,
+            }),
+        ));
+    }
+
+    // Union types (e.g. string | number) can only be edited as JSON.
+    // =========================
+    if (
+        types.length > 1 &&
+        types.some((type) => ['string', 'number', 'boolean'].includes(type))
+    ) {
+        return wrap(createElement(JsonControl, {
+            label,
+            value,
+            onChange,
+        }));
+    }
+
+    // String
+    // =========================
+    if (types.includes('string')) {
+        const text = typeof value === 'string' ? value : '';
+
+        if (isImageName(name)) {
+            return wrap(createElement(ImageControl, {
+                label,
+                value: text,
+                onChange,
+            }));
+        }
+
+        if (isColorName(name)) {
+            return wrap(createElement(ColorControl, {
+                label,
+                value: text,
+                onChange,
+            }));
+        }
+
+        return wrap(wrapField(
+            createElement(TextControl, {
+                label,
+                hideLabelFromVision: hideLabel,
+                value: text,
+                onChange,
+                ...CONTROL_DEFAULTS,
+            }),
+        ));
+    }
+
+    // HTML: mini editor
+    // =========================
+    if (types.includes('html')) {
+        return wrap(createElement(MiniHtmlEditor, {
+            label,
+            value: typeof value === 'string' ? value : '',
+            onChange,
+        }));
+    }
+
+    // Textarea
+    // =========================
+    if (types.includes('textarea')) {
+        return wrap(wrapField(
+            createElement(TextareaControl, {
+                label,
+                hideLabelFromVision: hideLabel,
+                value: typeof value === 'string' ? value : '',
+                rows: 4,
+                onChange,
+                __nextHasNoMarginBottom: true,
+            }),
+        ));
+    }
+
+    // Number
+    // =========================
+    if (types.includes('number')) {
+        return wrap(wrapField(
+            createElement(TextControl, {
+                label,
+                hideLabelFromVision: hideLabel,
+                type: 'number',
+                value: typeof value === 'number' ? String(value) : '',
+                onChange: (nextValue: string) => {
+                    onChange(
+                        nextValue.trim() === ''
+                            ? undefined
+                            : Number(nextValue),
+                    );
+                },
+                ...CONTROL_DEFAULTS,
+            }),
+        ));
+    }
+
+    // Boolean
+    // =========================
+    if (types.includes('boolean')) {
+        return wrap(wrapField(
+            createElement(ToggleControl, {
+                label,
+                checked: Boolean(value),
+                onChange,
+                __nextHasNoMarginBottom: true,
+            }),
+        ));
+    }
+
+    // Object / Array: recursive controls
+    // =========================
+    if (types.includes('object')) {
+        return wrap(createElement(ObjectControl, {
+            label,
+            config,
+            value,
+            onChange: onChange as (value: Record<string, unknown>) => void,
+            context,
+        }));
+    }
+
+    if (types.includes('array')) {
+        return wrap(createElement(ArrayControl, {
+            label,
+            config,
+            value,
+            onChange: onChange as (value: unknown[]) => void,
+            context,
+        }));
+    }
+
+    return null;
+}
+
+/**
+ * Render a Gutenberg control for one block attribute.
+ */
+export function renderAttributeControl({
+    name,
+    config,
+    attributes,
+    setAttributes,
+}: RenderAttributeControlOptions) {
+    return renderValueControl({
+        name,
+        config,
+        value: attributes[name],
+        onChange: (next) => {
+            setAttributes({
+                [name]: next,
+            });
+        },
+    });
+}
+
+/* ------------------------------------------------------------------ */
+/* Sidebar layout                                                      */
+/* ------------------------------------------------------------------ */
+
+type AttributeGroup = 'content' | 'settings' | 'advanced' | 'complex';
+
+/**
+ * Decide which sidebar panel an attribute belongs to.
+ */
+function getAttributeGroup(config: BlockAttributeConfig): AttributeGroup {
+    const types = getTypes(config);
+
+    if (config.enum?.length) {
+        return 'settings';
+    }
+
+    if (types.length > 1) {
+        return 'advanced';
+    }
+
+    if (types[0] === 'array' || types[0] === 'object') {
+        return 'complex';
+    }
+
+    if (['string', 'textarea', 'html'].includes(types[0])) {
+        return 'content';
+    }
+
+    return 'settings';
+}
+
+function renderInspector(
+    config: BlockConfig,
+    attributes: AttributeValues,
+    setAttributes: (attributes: AttributeValues) => void,
+) {
+    const groups: Record<AttributeGroup, [string, BlockAttributeConfig][]> = {
+        content: [],
+        settings: [],
+        advanced: [],
+        complex: [],
+    };
+
+    for (const entry of Object.entries(config.attributes)) {
+        groups[getAttributeGroup(entry[1])].push(entry);
+    }
+
+    const renderEntry = (
+        [name, attributeConfig]: [string, BlockAttributeConfig],
+        context: 'field' | 'panel' = 'field',
+    ) => {
+        return renderValueControl({
+            name,
+            config: attributeConfig,
+            value: attributes[name],
+            onChange: (next) => setAttributes({ [name]: next }),
+            context,
+        });
+    };
+
+    const panels: ReturnType<typeof createElement>[] = [];
+
+    if (groups.content.length) {
+        panels.push(createElement(
+            PanelBody,
+            {
+                key: 'content',
+                title: 'Content',
+                initialOpen: true,
+                className: DEFAULT_PREFIX + '-wp-panel',
+            },
+            ...groups.content.map((entry) => renderEntry(entry)),
+        ));
+    }
+
+    if (groups.settings.length) {
+        panels.push(createElement(
+            PanelBody,
+            {
+                key: 'settings',
+                title: 'Settings',
+                initialOpen: true,
+                className: DEFAULT_PREFIX + '-wp-panel',
+            },
+            ...groups.settings.map((entry) => renderEntry(entry)),
+        ));
+    }
+
+    // Arrays and objects get their own, initially collapsed, panel.
+    const openFirstComplex = panels.length === 0;
+
+    groups.complex.forEach((entry, index) => {
+        const [name] = entry;
+        const value = attributes[name];
+
+        const count = Array.isArray(value)
+            ? ` (${value.length})`
+            : '';
+
+        panels.push(createElement(
+            PanelBody,
+            {
+                key: `complex-${name}`,
+                title: `${humanizeLabel(name)}${count}`,
+                initialOpen: openFirstComplex && index === 0,
+                className: DEFAULT_PREFIX + '-wp-panel',
+            },
+            renderEntry(entry, 'panel'),
+        ));
+    });
+
+    if (groups.advanced.length) {
+        panels.push(createElement(
+            PanelBody,
+            {
+                key: 'advanced',
+                title: 'Advanced',
+                initialOpen: false,
+                className: DEFAULT_PREFIX + '-wp-panel',
+            },
+            ...groups.advanced.map((entry) => renderEntry(entry)),
+        ));
+    }
+
+    return createElement(
+        InspectorControls,
+        null,
+        ...panels,
     );
 }
 
@@ -616,27 +930,7 @@ export function createBlockEdit(
                 null,
                 html,
             ),
-            createElement(
-                InspectorControls,
-                null,
-                createElement(
-                    PanelBody,
-                    {
-                        title: 'Settings',
-                        initialOpen: true,
-                    },
-                    ...Object.entries(config.attributes).map(
-                        ([name, attributeConfig]) => {
-                            return renderAttributeControl({
-                                name,
-                                config: attributeConfig,
-                                attributes,
-                                setAttributes,
-                            });
-                        },
-                    ),
-                ),
-            ),
+            renderInspector(config, attributes, setAttributes),
         );
     };
 }
@@ -690,3 +984,4 @@ export function registerEditorBlock(
 
     registerBlockType(name, settings);
 }
+

@@ -96,6 +96,15 @@ export type SiteConfig = {
         components?: string;
         styles?: string;
     };
+    /**
+     * Optional overrides for the exported WordPress plugin.
+     * Defaults are derived from the site name ("<Site Name> Blocks").
+     */
+    wordpress?: {
+        pluginName?: string;
+        pluginSlug?: string;
+        namespace?: string;
+    };
 };
 
 /**
@@ -680,6 +689,7 @@ export interface BlockAttributeConfig {
     optional?: boolean;
     enum?: (string | number | boolean)[];
     items?: BlockAttributeConfig;
+    default?: unknown;
     properties?: Record<string, BlockAttributeConfig>;
 }
 
@@ -699,27 +709,45 @@ export interface RenderAttributeControlOptions {
 }
 
 
-export interface JsonControlProps {
+/**
+ * Where a control is rendered, which decides whether it draws its own
+ * title/border:
+ * - panel: top level of a sidebar panel (the panel title is the heading)
+ * - item:  inside an array item (the item card is the container)
+ * - field: nested inside another object/array
+ */
+export type ControlContext = 'panel' | 'item' | 'field';
+
+export interface ValueControlOptions {
     name: string;
+    label?: string;
+    hideLabel?: boolean;
+    config: BlockAttributeConfig;
     value: unknown;
-    setAttributes: (attributes: AttributeValues) => void;
+    onChange: (value: unknown) => void;
+    context?: ControlContext;
 }
 
+export interface JsonControlProps {
+    label: string;
+    value: unknown;
+    onChange: (value: unknown) => void;
+}
 
 export interface ObjectControlProps {
-    name: string;
+    label: string;
     config: BlockAttributeConfig;
     value: unknown;
     onChange: (value: Record<string, unknown>) => void;
+    context: ControlContext;
 }
 
-
-
 export interface ArrayControlProps {
-    name: string;
+    label: string;
     config: BlockAttributeConfig;
     value: unknown;
     onChange: (value: unknown[]) => void;
+    context: ControlContext;
 }
 
 
@@ -784,13 +812,47 @@ export type WordPressBlockMetadata = Record<string, unknown>;
 
 
 /**
+ * Everything that makes an exported plugin unique to one site.
+ *
+ * All identifiers that WordPress requires to be ASCII / unique
+ * (folder name, text domain, PHP function prefix, block namespace,
+ * script handles) are derived from the site, so two sites exported
+ * into the same WordPress install never collide.
+ */
+export interface PluginInfo {
+    /** Plugin folder, main file name (without .php), text domain, category slug. */
+    slug: string;
+
+    /** Human readable plugin name, e.g. "Product Elegant Blocks". */
+    title: string;
+
+    /** Human readable site label, e.g. "Product Elegant". */
+    siteLabel: string;
+
+    /** Prefix for PHP functions, e.g. "product_elegant_blocks". */
+    phpPrefix: string;
+
+    /** Block namespace, e.g. "product-elegant" -> "product-elegant/hero". */
+    blockNamespace: string;
+
+    /** Prefix added to every block title in the inserter. */
+    blockTitlePrefix: string;
+
+    version: string;
+    description: string;
+    author: string;
+    authorUri?: string;
+}
+
+
+
+/**
  * ------------------------------------
  * For React App
  * ------------------------------------
  * 
  * 
  */
-
 
 export interface ExternalLibConfig {
     fileName: string;
