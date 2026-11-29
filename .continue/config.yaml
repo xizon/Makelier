@@ -1,0 +1,19 @@
+name: Local Agent Config
+version: 0.0.2
+schema: v1
+
+models:
+  - name: GPT-OSS 20B (Local)
+    provider: ollama
+    model: gpt-oss:20b
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+      - edit
+      - apply
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 32768
+      temperature: 0.2
+      maxTokens: 6000

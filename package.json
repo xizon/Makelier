@@ -22,7 +22,8 @@
         "create:site": "tsx core/auto-cli/create/site.ts",
         "tmpl:build": "tsx tools/template-releases/scripts/build.ts",
         "tmpl:publish": "tsx tools/template-releases/scripts/publish.ts",
-        "build:wp-editor": "tsx core/export/wordpress/build-editor.ts"
+        "build:wp-editor": "tsx core/export/wordpress/build-editor.ts",
+        "check:ai": "node tools/ai/check-ai.mjs"
         
     },
     "devDependencies": {
