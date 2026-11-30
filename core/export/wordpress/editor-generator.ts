@@ -19,6 +19,9 @@ import {
     TextControl,
     TextareaControl,
     ToggleControl,
+    CheckboxControl,
+    RadioControl,
+    RangeControl,
     SelectControl,
     Button,
 } from '@wordpress/components';
@@ -39,6 +42,8 @@ import {
     CONTROL_DEFAULTS,
     ColorControl,
     ImageControl,
+    VideoControl,
+    IconControl,
     humanizeLabel,
     isColorName,
     isImageName,
@@ -108,11 +113,13 @@ function createDefaultValue(
         case 'textarea':
         case 'html':
         case 'image':
+        case 'video':
+        case 'icon':
         case 'color':
             return '';
 
         case 'number':
-            return 0;
+            return config.min ?? 0;
 
         case 'boolean':
             return false;
@@ -187,12 +194,44 @@ function summarizeItem(
 function isInlineItem(config: BlockAttributeConfig): boolean {
     const types = getTypes(config);
 
+    // Sliders, radios and checkboxes need the room of a card.
+    if (config.control) {
+        return false;
+    }
+
     if (config.enum?.length) {
         return true;
     }
 
     return types.length === 1 &&
         ['string', 'number', 'boolean'].includes(types[0]);
+}
+
+/**
+ * Show a prop's `@help` text with its control: below a field, above an
+ * array or object (so it reads as an introduction to the list).
+ */
+function withHelp(
+    control: ReturnType<typeof createElement>,
+    config: BlockAttributeConfig,
+) {
+    if (!config.help) {
+        return control;
+    }
+
+    const help = createElement(
+        'p',
+        { className: DEFAULT_PREFIX + '-wp-help' },
+        config.help,
+    );
+
+    const isComplex = ['array', 'object'].includes(getTypes(config)[0]);
+
+    return createElement(
+        'div',
+        { className: DEFAULT_PREFIX + '-wp-helped' },
+        ...(isComplex ? [help, control] : [control, help]),
+    );
 }
 
 function wrapField(control: ReturnType<typeof createElement>) {
@@ -576,7 +615,8 @@ function renderValueControl({
     onChange,
     context = 'field',
 }: ValueControlOptions) {
-    const label = labelOverride ?? (
+    // `@label` replaces the label made from the prop name.
+    const label = labelOverride ?? config.label ?? (
         name === 'children' && getTypes(config).includes('html')
             ? 'Content'
             : humanizeLabel(name)
@@ -584,17 +624,42 @@ function renderValueControl({
 
     const types = getTypes(config);
 
-    // Optional "Reset" would overlap a hidden label.
+    // Optional "Reset" would overlap a hidden label; so would help text.
     const wrap = (control: ReturnType<typeof createElement>) => {
         return hideLabel
             ? control
-            : wrapOptionalControl(control, config, value, onChange);
+            : withHelp(
+                wrapOptionalControl(control, config, value, onChange),
+                config,
+            );
     };
 
     // Enum
     // =========================
     if (config.enum?.length) {
         const options = config.enum;
+
+        if (config.control === 'radio') {
+            return wrap(wrapField(
+                createElement(RadioControl, {
+                    label,
+                    hideLabelFromVision: hideLabel,
+                    selected: value === undefined ? '' : String(value),
+                    options: options.map((item) => ({
+                        label: String(item),
+                        value: String(item),
+                    })),
+                    onChange: (nextValue: string) => {
+                        onChange(
+                            options.find(
+                                (item) => String(item) === nextValue,
+                            ),
+                        );
+                    },
+                    __nextHasNoMarginBottom: true,
+                }),
+            ));
+        }
 
         return wrap(wrapField(
             createElement(SelectControl, {
@@ -634,10 +699,26 @@ function renderValueControl({
         }));
     }
 
-    // Controls selected explicitly with `@makelier image|color`
+    // Controls selected explicitly with `@type image|video|icon|color`
     // =========================
     if (types.includes('image')) {
         return wrap(createElement(ImageControl, {
+            label,
+            value: typeof value === 'string' ? value : '',
+            onChange,
+        }));
+    }
+
+    if (types.includes('video')) {
+        return wrap(createElement(VideoControl, {
+            label,
+            value: typeof value === 'string' ? value : '',
+            onChange,
+        }));
+    }
+
+    if (types.includes('icon')) {
+        return wrap(createElement(IconControl, {
             label,
             value: typeof value === 'string' ? value : '',
             onChange,
@@ -658,7 +739,7 @@ function renderValueControl({
         const text = typeof value === 'string' ? value : '';
 
         // Name-based guess, kept for components that carry no
-        // `@makelier` tag (`@makelier string` switches it off).
+        // `@type` tag (`@type string` switches it off).
         if (!config.plain && isImageName(name)) {
             return wrap(createElement(ImageControl, {
                 label,
@@ -714,11 +795,39 @@ function renderValueControl({
     // Number
     // =========================
     if (types.includes('number')) {
+        const { min, max, step } = config;
+
+        // Slider (`@type range min= max= step=`)
+        if (config.control === 'range' && min !== undefined && max !== undefined) {
+            return wrap(wrapField(
+                createElement(RangeControl, {
+                    label,
+                    hideLabelFromVision: hideLabel,
+                    value: typeof value === 'number' ? value : undefined,
+                    min,
+                    max,
+                    step,
+                    withInputField: true,
+                    onChange: (nextValue?: number) => onChange(nextValue),
+                    ...CONTROL_DEFAULTS,
+                }),
+            ));
+        }
+
+        // Number field; `@type number min= max= step=` adds bounds.
+        const clamp = (input: number) => Math.min(
+            max ?? Infinity,
+            Math.max(min ?? -Infinity, input),
+        );
+
         return wrap(wrapField(
             createElement(TextControl, {
                 label,
                 hideLabelFromVision: hideLabel,
                 type: 'number',
+                min,
+                max,
+                step,
                 value: typeof value === 'number' ? String(value) : '',
                 onChange: (nextValue: string) => {
                     onChange(
@@ -726,6 +835,12 @@ function renderValueControl({
                             ? undefined
                             : Number(nextValue),
                     );
+                },
+                // Clamp once typing is done, not on every keystroke.
+                onBlur: () => {
+                    if (typeof value === 'number' && clamp(value) !== value) {
+                        onChange(clamp(value));
+                    }
                 },
                 ...CONTROL_DEFAULTS,
             }),
@@ -735,6 +850,17 @@ function renderValueControl({
     // Boolean
     // =========================
     if (types.includes('boolean')) {
+        if (config.control === 'checkbox') {
+            return wrap(wrapField(
+                createElement(CheckboxControl, {
+                    label,
+                    checked: Boolean(value),
+                    onChange,
+                    __nextHasNoMarginBottom: true,
+                }),
+            ));
+        }
+
         return wrap(wrapField(
             createElement(ToggleControl, {
                 label,
@@ -816,7 +942,7 @@ function getAttributeGroup(config: BlockAttributeConfig): AttributeGroup {
     }
 
     if (
-        ['string', 'textarea', 'html', 'image', 'color']
+        ['string', 'textarea', 'html', 'image', 'video', 'icon', 'color']
             .includes(types[0])
     ) {
         return 'content';
@@ -886,7 +1012,7 @@ function renderInspector(
     const openFirstComplex = panels.length === 0;
 
     groups.complex.forEach((entry, index) => {
-        const [name] = entry;
+        const [name, entryConfig] = entry;
         const value = attributes[name];
 
         const count = Array.isArray(value)
@@ -897,7 +1023,7 @@ function renderInspector(
             PanelBody,
             {
                 key: `complex-${name}`,
-                title: `${humanizeLabel(name)}${count}`,
+                title: `${entryConfig.label ?? humanizeLabel(name)}${count}`,
                 initialOpen: openFirstComplex && index === 0,
                 className: DEFAULT_PREFIX + '-wp-panel',
             },

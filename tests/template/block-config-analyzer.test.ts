@@ -454,7 +454,7 @@ describe('analyzeBlockConfig', () => {
         });
     });
 
-    describe('@makelier control tags', () => {
+    describe('@type control tags', () => {
         function analyzeWithWarnings(source: string) {
             const warnings: string[] = [];
 
@@ -480,14 +480,14 @@ describe('analyzeBlockConfig', () => {
         it('maps tagged string props to dedicated types', () => {
             const { result, warnings } = analyzeWithWarnings(`
                 type Props = {
-                    /** @makelier image */
+                    /** @type image */
                     image?: string;
                     imageAlt?: string;
-                    /** @makelier color */
+                    /** @type color */
                     accent: string;
-                    /** @makelier textarea */
+                    /** @type textarea */
                     bio: string;
-                    /** @makelier html */
+                    /** @type html */
                     body: string;
                 };
 
@@ -512,7 +512,7 @@ describe('analyzeBlockConfig', () => {
                 interface Props {
                     /**
                      * Hero picture.
-                     * @makelier image
+                     * @type image
                      */
                     image?: string;
                 }
@@ -531,7 +531,7 @@ describe('analyzeBlockConfig', () => {
         it('applies a tag on a string array to every item', () => {
             const { result } = analyzeWithWarnings(`
                 interface Props {
-                    /** @makelier image */
+                    /** @type image */
                     gallery: string[];
                 }
 
@@ -549,7 +549,7 @@ describe('analyzeBlockConfig', () => {
         it('applies tags inside nested objects and array items', () => {
             const { result } = analyzeWithWarnings(`
                 interface Slide {
-                    /** @makelier image */
+                    /** @type image */
                     picture: string;
                     caption: string;
                 }
@@ -575,12 +575,12 @@ describe('analyzeBlockConfig', () => {
             });
         });
 
-        it('marks @makelier string props as plain text', () => {
+        it('marks @type string props as plain text', () => {
             const { result, warnings } = analyzeWithWarnings(`
                 interface Props {
-                    /** @makelier string */
+                    /** @type string */
                     iframeSrc: string;
-                    /** @makelier string */
+                    /** @type string */
                     labels: string[];
                 }
 
@@ -621,9 +621,9 @@ describe('analyzeBlockConfig', () => {
         it('warns about unknown tags and keeps the plain type', () => {
             const { result, warnings } = analyzeWithWarnings(`
                 interface Props {
-                    /** @makelier imgae */
+                    /** @type imgae */
                     image: string;
-                    /** @makelier */
+                    /** @type */
                     other: string;
                 }
 
@@ -645,9 +645,9 @@ describe('analyzeBlockConfig', () => {
         it('warns when a tag is used on a non-string prop', () => {
             const { result, warnings } = analyzeWithWarnings(`
                 interface Props {
-                    /** @makelier image */
+                    /** @type image */
                     count: number;
-                    /** @makelier color */
+                    /** @type color */
                     size: 'sm' | 'lg';
                 }
 
@@ -671,7 +671,7 @@ describe('analyzeBlockConfig', () => {
                 }
 
                 interface Props {
-                    /** @makelier textarea */
+                    /** @type textarea */
                     children?: JSX.Element;
                 }
 
@@ -691,7 +691,7 @@ describe('analyzeBlockConfig', () => {
         it('does not fail without a warn callback', () => {
             const result = analyze(`
                 interface Props {
-                    /** @makelier nope */
+                    /** @type nope */
                     image: string;
                 }
 

@@ -195,7 +195,7 @@ External dependencies are not bundled into the component JS, so the HTML page mu
 
 The CDN addresses above are for illustration only. Replace them with real, available resources.
 
-> Three.js r161 and later have no official global build file. See the threejs-dist-builder notes in [Custom HTML Template](#10-custom-html-template).
+> Three.js r161 and later have no official global build file. See the umd-three notes in [Custom HTML Template](#10-custom-html-template).
 
 </details>
 

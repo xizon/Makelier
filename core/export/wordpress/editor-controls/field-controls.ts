@@ -13,6 +13,7 @@ import {
     ColorPicker,
     Dropdown,
     TextControl,
+    TextareaControl,
 } from '@wordpress/components';
 
 import { DEFAULT_PREFIX } from '../../../utils/const.ts';
@@ -67,13 +68,30 @@ export interface StringFieldProps {
 }
 
 /**
- * Image URL field with preview and Media Library picker.
+ * URL field with preview and Media Library picker, for images
+ * and videos.
  */
-export function ImageControl({
+function MediaControl({
+    kind,
     label,
     value,
     onChange,
-}: StringFieldProps) {
+}: StringFieldProps & { kind: 'image' | 'video' }) {
+    const preview = kind === 'video'
+        ? createElement('video', {
+            className: DEFAULT_PREFIX + '-wp-video__preview',
+            src: value,
+            controls: true,
+            muted: true,
+            preload: 'metadata',
+            playsInline: true,
+        })
+        : createElement('img', {
+            className: DEFAULT_PREFIX + '-wp-image__preview',
+            src: value,
+            alt: '',
+        });
+
     return createElement(
         BaseControl,
         {
@@ -81,13 +99,7 @@ export function ImageControl({
             className: DEFAULT_PREFIX + '-wp-field',
             __nextHasNoMarginBottom: true,
         },
-        value
-            ? createElement('img', {
-                className: DEFAULT_PREFIX + '-wp-image__preview',
-                src: value,
-                alt: '',
-            })
-            : null,
+        value ? preview : null,
         createElement(TextControl, {
             label,
             hideLabelFromVision: true,
@@ -103,7 +115,7 @@ export function ImageControl({
                 MediaUploadCheck,
                 null,
                 createElement(MediaUpload, {
-                    allowedTypes: ['image'],
+                    allowedTypes: [kind],
                     onSelect: (media: { url?: string }) => {
                         if (media?.url) {
                             onChange(media.url);
@@ -117,7 +129,7 @@ export function ImageControl({
                                 size: 'compact',
                                 onClick: open,
                             },
-                            value ? 'Replace image' : 'Select image',
+                            (value ? 'Replace ' : 'Select ') + kind,
                         );
                     },
                 }),
@@ -136,6 +148,20 @@ export function ImageControl({
                 : null,
         ),
     );
+}
+
+/**
+ * Image URL field with preview and Media Library picker.
+ */
+export function ImageControl(props: StringFieldProps) {
+    return createElement(MediaControl, { kind: 'image', ...props });
+}
+
+/**
+ * Video URL field with preview and Media Library picker.
+ */
+export function VideoControl(props: StringFieldProps) {
+    return createElement(MediaControl, { kind: 'video', ...props });
 }
 
 /**
@@ -216,6 +242,94 @@ export function ColorControl({
                         className: DEFAULT_PREFIX + '-wp-color__clear',
                         size: 'compact',
                         label: 'Clear color',
+                        onClick: () => onChange(''),
+                    },
+                    '✕',
+                )
+                : null,
+        ),
+    );
+}
+
+/**
+ * Turn pasted SVG markup into a data URI for the preview image.
+ *
+ * Returns null unless the value is a complete `<svg>…</svg>` element.
+ * An <img> never runs scripts, so a pasted SVG cannot execute inside
+ * the editor. Inline SVG usually has no `xmlns`, which a standalone
+ * image needs, so it is added when missing.
+ */
+export function toSvgPreviewSrc(markup: string): string | null {
+    const svg = markup.trim();
+    const open = /^<svg\b[^>]*>/i.exec(svg);
+
+    if (!open || !/<\/svg\s*>$/i.test(svg)) {
+        return null;
+    }
+
+    const withNamespace = /\sxmlns\s*=/.test(open[0])
+        ? svg
+        : svg.replace(/^<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+
+    return 'data:image/svg+xml;charset=utf-8,'
+        + encodeURIComponent(withNamespace);
+}
+
+/**
+ * Icon field for pasted SVG markup.
+ *
+ * SVG code is long, so it is a one-line textarea (it scrolls sideways
+ * and can be dragged taller) rather than an input, next to a preview
+ * tile and a clear button.
+ */
+export function IconControl({
+    label,
+    value,
+    onChange,
+}: StringFieldProps) {
+    const src = toSvgPreviewSrc(value);
+
+    return createElement(
+        BaseControl,
+        {
+            label,
+            className: DEFAULT_PREFIX + '-wp-field',
+            __nextHasNoMarginBottom: true,
+        },
+        createElement(
+            'div',
+            { className: DEFAULT_PREFIX + '-wp-icon' },
+            createElement(
+                'span',
+                {
+                    className: DEFAULT_PREFIX + '-wp-icon__preview'
+                        + (src ? '' : ' is-empty'),
+                    'aria-hidden': 'true',
+                },
+                src ? createElement('img', { src, alt: '' }) : null,
+            ),
+            createElement(
+                'div',
+                { className: DEFAULT_PREFIX + '-wp-icon__input' },
+                createElement(TextareaControl, {
+                    label,
+                    hideLabelFromVision: true,
+                    placeholder: '<svg …>…</svg>',
+                    value,
+                    rows: 1,
+                    wrap: 'off',
+                    spellCheck: false,
+                    onChange,
+                    __nextHasNoMarginBottom: true,
+                }),
+            ),
+            value
+                ? createElement(
+                    Button,
+                    {
+                        className: DEFAULT_PREFIX + '-wp-icon__clear',
+                        size: 'compact',
+                        label: 'Clear icon',
                         onClick: () => onChange(''),
                     },
                     '✕',

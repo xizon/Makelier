@@ -16,7 +16,7 @@ import {
 /**
  * Editor-only types that WordPress stores as a plain string.
  */
-const STRING_BASED_TYPES = ['textarea', 'html', 'image', 'color'];
+const STRING_BASED_TYPES = ['textarea', 'html', 'image', 'video', 'icon', 'color'];
 
 /**
  * Convert attribute configuration

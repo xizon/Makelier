@@ -120,6 +120,8 @@ describe('generateBlockJson', () => {
                 accent: { type: 'color' },
                 bio: { type: 'textarea' },
                 body: { type: 'html' },
+                clip: { type: 'video' },
+                glyph: { type: 'icon' },
             } as Record<string, BlockAttributeConfig>),
         );
 
@@ -128,6 +130,36 @@ describe('generateBlockJson', () => {
             accent: { type: 'string' },
             bio: { type: 'string' },
             body: { type: 'string' },
+            clip: { type: 'string' },
+            glyph: { type: 'string' },
+        });
+    });
+
+    it('should keep the real type of range, radio and checkbox props', () => {
+        const parsed = JSON.parse(
+            generateBlockJson(metadata, {
+                overlay: {
+                    type: 'number',
+                    control: 'range',
+                    min: 0,
+                    max: 1,
+                    step: 0.1,
+                },
+                columns: { type: 'number', min: 1, max: 12 },
+                align: {
+                    type: 'string',
+                    enum: ['left', 'right'],
+                    control: 'radio',
+                },
+                agree: { type: 'boolean', control: 'checkbox' },
+            } as Record<string, BlockAttributeConfig>),
+        );
+
+        expect(parsed.attributes).toEqual({
+            overlay: { type: 'number' },
+            columns: { type: 'number' },
+            align: { type: 'string', enum: ['left', 'right'] },
+            agree: { type: 'boolean' },
         });
     });
 

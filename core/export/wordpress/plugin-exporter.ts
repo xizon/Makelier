@@ -77,7 +77,7 @@ function copyExternalScripts(
         return;
     }
 
-    // Makelier bundled external libraries.
+    // bundled external libraries.
     const sourceDir = path.resolve(
         process.cwd(),
         'tools/externals-lib/js',

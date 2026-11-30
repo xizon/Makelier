@@ -77,7 +77,7 @@ Add `build.externals` to `package.json` to prevent loaded script libraries from 
 > **Notes**
 > - Put the `<script>` tags before `<!--app-scripts-->`, so the global variables are available before the component scripts run.
 > - The gsap CDN address and version are for illustration only. Replace them with real, available resources, and keep them compatible with the dependency versions declared in `package.json`.
-> - Since r161, Three.js no longer provides an official global `three.min.js` build, so newer versions cannot be loaded directly from a CDN. Please build it yourself with [threejs-dist-builder](https://github.com/xizon/threejs-dist-builder).
+> - Since r161, Three.js no longer provides an official global `three.min.js` build, so newer versions cannot be loaded directly from a CDN. Please build it yourself with [umd-three](https://github.com/xizon/umd-three).
 > - For details about `externals`, see the External configuration under "Option 2" in [Creating a Site](#6-creating-a-site).
 
 

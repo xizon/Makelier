@@ -46,31 +46,49 @@ For complete styling, prefix, naming, escaping, and isolation rules, see **[styl
 
 ### WordPress block controls (prop annotations)
 
-When a Site is exported with `export:wp`, each `Template` prop becomes a Block attribute, and a `string` prop is a plain text field by default. To get a different sidebar control, annotate the prop in the props type with a `@makelier` JSDoc tag:
+When a Site is exported with `export:wp`, each `Template` prop becomes a Block attribute, and its sidebar control comes from the TypeScript type (`string` → text field, `number` → number field, `boolean` → toggle, literal union → select). A type cannot say everything, so the prop can carry a `@type` JSDoc tag: `/** @type <tag> [key=value ...] */`.
 
 ```tsx
 type Props = {
-    /** @makelier image */
+    /** @type image */
     image?: string;
     imageAlt?: string;
+    /** @type range min=0 max=1 step=0.1 */
+    overlay?: number;
 };
 ```
 
-| Tag | Control |
-|---|---|
-| *(none)* | text field |
-| `@makelier string` | plain text field; only needed when the prop name accidentally ends in `image`, `src` or `color` but the value is not one |
-| `@makelier image` | media library upload with preview (stores the URL) |
-| `@makelier color` | color picker |
-| `@makelier textarea` | multi-line text |
-| `@makelier html` | rich text editor (the template must output it with `dangerouslySetInnerHTML`) |
+| Tag | Applies to | Control |
+|---|---|---|
+| *(none)* | any | default control of the type |
+| `@type string` | `string` | plain text field; only needed when the prop name accidentally ends in `image`, `src` or `color` but the value is not one |
+| `@type image` | `string` | media library upload with preview (stores the URL) |
+| `@type video` | `string` | media library upload for videos (stores the URL) |
+| `@type icon` | `string` | pasted SVG code in a one-line text area, with a preview tile |
+| `@type color` | `string` | round swatch + color picker |
+| `@type textarea` | `string` | multi-line text |
+| `@type html` | `string` | rich text editor (the template must output it with `dangerouslySetInnerHTML`) |
+| `@type number` | `number` | number field; optional `min` `max` `step` |
+| `@type range` | `number` | slider; `min` and `max` required, `step` optional |
+| `@type radio` | literal union | radio buttons instead of a select |
+| `@type checkbox` | `boolean` | checkbox instead of a toggle |
 
-- Annotate a `string` prop only when it clearly holds an image URL, a CSS color, long text, or HTML. Alt text, captions, labels and ids stay unannotated.
-- On a `string[]` the tag applies to every item. It also works on props inside object / array-item types.
-- **`@makelier textarea` needs a CSS rule.** The value keeps its line breaks, but HTML collapses them. The element that outputs the value must have `white-space: pre-line`: a custom class in `style.css` (e.g. `.mkl-parallax__body { white-space: pre-line; }`) or the Tailwind utility with the Site prefix (e.g. `mkl:whitespace-pre-line`; read the real prefix per `style-rules.md`). Do not convert the text with `split('\n')` / `<br>` unless the user asks.
-- Never annotate `number`, `boolean`, literal unions, arrays of objects or `children`: they are inferred from the TypeScript type.
+When to use which (annotate only when it clearly applies; untagged is the normal case):
+- `icon`: the prop holds inline SVG markup. The template must output it with `dangerouslySetInnerHTML`, wrapped in an element with `aria-hidden="true"` when the icon is decorative, and the SVG should use `currentColor` to follow the text color. Do not use `icon` for an icon name or an image URL.
+- `image` / `video`: the prop holds a media URL. `color`: a CSS color value. `textarea`: long text. `html`: markup. Alt text, captions, labels and ids stay unannotated.
+- `range`: a number with a natural fixed span that is adjusted by feel (overlay opacity `min=0 max=1 step=0.01`, a speed, a 1 to 5 count). `number` with bounds: a number that must stay in range but a slider would be silly (a column count). A free-form number (price, year) stays untagged.
+- `radio`: at most 4 short options (alignment, layout). More options stay a select. Never add `radio` just because a union exists.
+- `checkbox`: rare. Keep the default toggle for on/off settings; use `checkbox` only when the label reads as a choice.
+- `step` defaults to 1: a decimal range without `step` is unusable.
+- Write `@type`. `@makelier` is an older spelling that still works; never write it in new code. Never write `@type {…}` with braces: that is a TypeScript type annotation and is ignored.
+- `@label Text` and `@help Text` work on any prop, with or without `@type`. Add `@label` only when the label made from the prop name would be unclear or misleading (`bg` → `@label Background image`); do not add it to every prop. Add `@help` for a constraint the user cannot see (size, format, what 0 or 1 means), in one short sentence. Do not copy the developer description into either tag. `@label` is one line; `@help` may wrap.
+- Write the comment on its own line directly above the prop. A comment on the same line as a previous `{` or `;` is not picked up, so do not compress a props type into one line.
+- On an array (`string[]`, `number[]`) the tag applies to every item. It also works on props inside object / array-item types.
+- Parameters are `key=value` separated by spaces. Only `number` and `range` take any (`min`, `max`, `step`). Other words after the tag are ignored.
+- **`@type textarea` needs a CSS rule.** The value keeps its line breaks, but HTML collapses them. The element that outputs the value must have `white-space: pre-line`: a custom class in `style.css` (e.g. `.mkl-parallax__body { white-space: pre-line; }`) or the Tailwind utility with the Site prefix (e.g. `mkl:whitespace-pre-line`; read the real prefix per `style-rules.md`). Do not convert the text with `split('\n')` / `<br>` unless the user asks.
+- Never annotate arrays of objects or `children`: they are inferred from the TypeScript type.
 - Write the tag explicitly. Do not rely on the prop name (`heroImage`, `bg`) to get an upload control.
-- The tag is only a comment: it does not change how the component renders in a page. Only the tag names above are valid; an unknown tag is ignored and the export prints a warning.
+- The tag is only a comment: it does not change how the component renders in a page. Only the tag names above are valid. An unknown tag, a tag on the wrong kind of prop or a bad parameter is ignored and the export prints a warning.
 - When modifying a component, keep the tags that are already there.
 - Mirrored in the product docs: `docs/*/wp-integration.md` (13.3).
 
@@ -215,8 +233,9 @@ This example shows the basic usage.
 ### Template & Controller
 - [ ] `template.tsx` has a root element, imports `./style.css` (if the component has one), and contains no browser APIs or side effects (it is server-rendered).
 - [ ] `controller.ts` (if present) exports `mount` and scopes all DOM queries/mutations to `element` and returns a complete cleanup function (safe for mount → cleanup → mount).
-- [ ] Props that hold an image URL, a color, long text or HTML carry the matching `@makelier` tag; no other props are annotated (see WordPress block controls).
-- [ ] Every `@makelier textarea` prop is output by an element with `white-space: pre-line` (CSS class or Site-prefixed Tailwind utility).
+- [ ] Props that hold an image/video URL, a color, long text or HTML carry the matching `@type` tag; `range` / `number` / `radio` / `checkbox` only where the rules in WordPress block controls say so; no other props are annotated.
+- [ ] `@label` / `@help` appear only where the prop name alone would not be clear, never on every prop.
+- [ ] Every `@type textarea` prop is output by an element with `white-space: pre-line` (CSS class or Site-prefixed Tailwind utility).
 
 ### Styling
 - [ ] Follows all rules and checklist items in **[style-rules.md](./style-rules.md)** (Tailwind first, Site prefix verified, component namespace on custom classes, `prefix:` only for Tailwind utilities and `prefix-` for custom classes and IDs (any colon-style custom name escaped), no mixing prefixed/unprefixed custom classes, inline styles only as allowed in section 8).

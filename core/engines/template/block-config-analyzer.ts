@@ -8,83 +8,290 @@ import {
 
 import type {
     BlockAttributeConfig,
+    BlockAttributeType,
     BlockConfig,
     BlockControlTag,
+    ControlTagInfo,
+    AnalyzerWarn
 } from '../../utils/types.ts';
 
 import {
-    readControlTag
+    readControlTag,
+    readTextTag,
 } from '../../utils/helper.ts';
+
+import {
+    HELP_TAG_NAME,
+    LABEL_TAG_NAME,
+} from '../../utils/const.ts';
 
 const MAX_DEPTH = 5;
 
 export const CONTROL_TAGS: readonly BlockControlTag[] = [
     'string',
+    'number',
     'image',
+    'video',
+    'icon',
+    'color',
+    'textarea',
+    'html',
+    'range',
+    'radio',
+    'checkbox',
+];
+
+/** Tags that turn a plain string into a dedicated string-based type. */
+const STRING_TYPE_TAGS = [
+    'image',
+    'video',
+    'icon',
     'color',
     'textarea',
     'html',
 ];
 
-export type AnalyzerWarn = (message: string) => void;
+/** `key=value` parameters each tag accepts. */
+const TAG_PARAMS: Partial<Record<BlockControlTag, readonly string[]>> = {
+    number: ['min', 'max', 'step'],
+    range: ['min', 'max', 'step'],
+};
+
+/** What a tag can be written on, for the warning message. */
+const TAG_TARGETS: Record<BlockControlTag, string> = {
+    string: 'string props',
+    number: 'number props',
+    image: 'string props',
+    video: 'string props',
+    icon: 'string props',
+    color: 'string props',
+    textarea: 'string props',
+    html: 'string props',
+    range: 'number props',
+    radio: 'props with a fixed set of values (a literal union)',
+    checkbox: 'boolean props',
+};
+
+
+const isPlainString = (item: BlockAttributeConfig) => (
+    item.type === 'string' && !item.enum
+);
+
+const isPlainNumber = (item: BlockAttributeConfig) => (
+    item.type === 'number' && !item.enum
+);
 
 /**
- * Apply a `@makelier <tag>` annotation to an analyzed attribute.
+ * Read the `min` / `max` / `step` parameters of `number` and `range`.
  *
- * Only plain string props (or arrays of plain strings) can be
- * annotated. Anything else is left untouched and reported.
+ * `problems` counts the parameters that were present but unusable,
+ * each of which has already been reported.
+ */
+function readNumberParams(
+    params: Record<string, string>,
+    warnProp: (message: string) => void,
+): {
+    values: Pick<BlockAttributeConfig, 'min' | 'max' | 'step'>;
+    problems: number;
+} {
+    const values: Pick<BlockAttributeConfig, 'min' | 'max' | 'step'> = {};
+    let problems = 0;
+
+    for (const key of ['min', 'max', 'step'] as const) {
+        if (params[key] === undefined) continue;
+
+        const value = Number(params[key]);
+
+        if (!Number.isFinite(value) || (key === 'step' && value <= 0)) {
+            warnProp(
+                `parameter "${key}" must be ` +
+                `${key === 'step' ? 'a positive ' : 'a '}number ` +
+                `(got "${params[key]}"). It was ignored.`,
+            );
+            problems++;
+            continue;
+        }
+
+        values[key] = value;
+    }
+
+    if (
+        values.min !== undefined &&
+        values.max !== undefined &&
+        values.min > values.max
+    ) {
+        warnProp('"min" is greater than "max". Both were ignored.');
+        delete values.min;
+        delete values.max;
+        problems++;
+    }
+
+    return { values, problems };
+}
+
+/**
+ * Apply a tag to one attribute. Returns null when the tag does not
+ * fit that attribute's type.
+ */
+function applyToAttribute(
+    config: BlockAttributeConfig,
+    name: BlockControlTag,
+    params: Record<string, string>,
+    warnProp: (message: string) => void,
+): BlockAttributeConfig | null {
+    if (name === 'string') {
+        // Keeps the type; only switches off the name-based guess.
+        return isPlainString(config)
+            ? { ...config, plain: true }
+            : null;
+    }
+
+    if (STRING_TYPE_TAGS.includes(name)) {
+        return isPlainString(config)
+            ? { ...config, type: name as BlockAttributeType }
+            : null;
+    }
+
+    if (name === 'number') {
+        if (!isPlainNumber(config)) return null;
+
+        return { ...config, ...readNumberParams(params, warnProp).values };
+    }
+
+    if (name === 'range') {
+        if (!isPlainNumber(config)) return null;
+
+        const { values, problems } = readNumberParams(params, warnProp);
+
+        if (values.min === undefined || values.max === undefined) {
+            if (problems === 0) {
+                warnProp(
+                    '@type range needs min and max, for example ' +
+                    '`@type range min=0 max=100`. The tag was ignored.',
+                );
+            }
+
+            return config;
+        }
+
+        return { ...config, ...values, control: 'range' };
+    }
+
+    if (name === 'radio') {
+        return config.enum?.length && config.type !== 'boolean'
+            ? { ...config, control: 'radio' }
+            : null;
+    }
+
+    // checkbox
+    return config.type === 'boolean' && !config.enum
+        ? { ...config, control: 'checkbox' }
+        : null;
+}
+
+/**
+ * Apply a `@type <tag> [key=value ...]` annotation to an
+ * analyzed attribute.
+ *
+ * The tag applies to the prop itself or, for an array, to every item.
+ * A tag that does not fit the prop's type, an unknown tag and unknown
+ * parameters are reported and ignored.
  */
 function applyControlTag(
     config: BlockAttributeConfig,
-    tag: string | null,
+    tag: ControlTagInfo | null,
     propName: string,
     warn?: AnalyzerWarn,
 ): BlockAttributeConfig {
     if (tag === null) return config;
 
-    if (!(CONTROL_TAGS as readonly string[]).includes(tag)) {
-        warn?.(
-            `Prop "${propName}": unknown @makelier tag "${tag}". ` +
+    const warnProp = (message: string) => {
+        warn?.(`Prop "${propName}": ${message}`);
+    };
+
+    if (!(CONTROL_TAGS as readonly string[]).includes(tag.name)) {
+        warnProp(
+            `unknown @type "${tag.name}". ` +
             `Use one of: ${CONTROL_TAGS.join(', ')}.`,
         );
         return config;
     }
 
-    const controlType = tag as BlockControlTag;
+    const name = tag.name as BlockControlTag;
+    const allowed = TAG_PARAMS[name] ?? [];
 
-    const isPlainString = (item: BlockAttributeConfig | undefined) => (
-        item !== undefined &&
-        item.type === 'string' &&
-        !item.enum
-    );
+    const unknownKeys = Object.keys(tag.params)
+        .filter((key) => !allowed.includes(key));
 
-    // `string` keeps the type and only switches off the name-based guess.
-    const apply = (item: BlockAttributeConfig): BlockAttributeConfig => (
-        controlType === 'string'
-            ? { ...item, plain: true }
-            : { ...item, type: controlType }
-    );
-
-    if (isPlainString(config)) {
-        return apply(config);
+    if (unknownKeys.length) {
+        warnProp(
+            allowed.length
+                ? `@type ${name} accepts ${allowed.join(', ')}, ` +
+                  `not ${unknownKeys.join(', ')}. They were ignored.`
+                : `@type ${name} takes no parameters ` +
+                  `(${unknownKeys.join(', ')} ignored).`,
+        );
     }
 
-    if (
-        config.type === 'array' &&
-        isPlainString(config.items)
-    ) {
-        return {
-            ...config,
-            items: apply(config.items as BlockAttributeConfig),
-        };
+    const direct = applyToAttribute(config, name, tag.params, warnProp);
+
+    if (direct) return direct;
+
+    if (config.type === 'array' && config.items) {
+        const items = applyToAttribute(
+            config.items,
+            name,
+            tag.params,
+            warnProp,
+        );
+
+        if (items) return { ...config, items };
     }
 
-    warn?.(
-        `Prop "${propName}": @makelier ${tag} only applies to string ` +
-        `props (or string arrays). The tag was ignored.`,
+    warnProp(
+        `@type ${name} only applies to ${TAG_TARGETS[name]} ` +
+        `(or arrays of them). The tag was ignored.`,
     );
 
     return config;
+}
+
+/**
+ * Apply the `@label` and `@help` tags of a prop.
+ *
+ * They are independent of `@type` and work on any prop. A tag
+ * without text is reported and ignored.
+ */
+function applyTextTags(
+    config: BlockAttributeConfig,
+    declaration: Node,
+    propName: string,
+    warn?: AnalyzerWarn,
+): BlockAttributeConfig {
+    const tags = [
+        { tag: LABEL_TAG_NAME, key: 'label', firstLineOnly: true },
+        { tag: HELP_TAG_NAME, key: 'help', firstLineOnly: false },
+    ] as const;
+
+    let next = config;
+
+    for (const { tag, key, firstLineOnly } of tags) {
+        const text = readTextTag(declaration, tag, firstLineOnly);
+
+        if (text === null) continue;
+
+        if (!text) {
+            warn?.(
+                `Prop "${propName}": @${tag} needs some text. ` +
+                `The tag was ignored.`,
+            );
+            continue;
+        }
+
+        next = { ...next, [key]: text };
+    }
+
+    return next;
 }
 
 /**
@@ -421,9 +628,14 @@ function resolveObjectType(
 
         if (!resolved) continue;
 
-        const config = applyControlTag(
-            resolved,
-            readControlTag(declaration),
+        const config = applyTextTags(
+            applyControlTag(
+                resolved,
+                readControlTag(declaration),
+                name,
+                warn,
+            ),
+            declaration,
             name,
             warn,
         );
@@ -532,16 +744,26 @@ export function analyzeBlockConfig(
             ) {
                 warn?.(
                     'Prop "children" is always an HTML field; ' +
-                    'its @makelier tag was ignored.',
+                    'its @type tag was ignored.',
                 );
             }
 
-            attributes.children = {
+            const childrenConfig: BlockAttributeConfig = {
                 type: 'html',
                 ...(property.isOptional() && {
                     optional: true,
                 }),
             };
+
+            // `@label` / `@help` still apply to the content field.
+            attributes.children = childrenDeclaration
+                ? applyTextTags(
+                    childrenConfig,
+                    childrenDeclaration,
+                    'children',
+                    warn,
+                )
+                : childrenConfig;
 
             continue;
         }
@@ -579,10 +801,15 @@ export function analyzeBlockConfig(
 
         if (!resolved) continue;
 
-        // `@makelier <tag>` picks a dedicated editor control.
-        const config = applyControlTag(
-            resolved,
-            readControlTag(propertyDeclaration),
+        // `@type <tag>` picks a dedicated editor control.
+        const config = applyTextTags(
+            applyControlTag(
+                resolved,
+                readControlTag(propertyDeclaration),
+                name,
+                warn,
+            ),
+            propertyDeclaration,
             name,
             warn,
         );

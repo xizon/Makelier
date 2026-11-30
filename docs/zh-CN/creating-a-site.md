@@ -193,7 +193,7 @@ gsap.to('.demo', {
 
 以上 CDN 地址仅为示意，请替换为实际可用的资源地址。
 
-> Three.js r161 及以上版本没有官方的全局构建文件，请参考[自定义 HTML 页面模板](#10-自定义-html-页面模板)中的 threejs-dist-builder 说明。
+> Three.js r161 及以上版本没有官方的全局构建文件，请参考[自定义 HTML 页面模板](#10-自定义-html-页面模板)中的 umd-three 说明。
 
 </details>
 

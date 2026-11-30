@@ -8,7 +8,7 @@
 
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.2.02 alpha-green?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-v1.2.05 alpha-green?style=flat-square" alt="Version" />
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 </p>
 
 
-**Build AI-iteratable HTML websites with native web technologies, and turn components into shippable WordPress blocks in one click.**
+**Build AI-iterable HTML websites with native web tech. Turn components into production-ready WordPress blocks in one click.**
 
 AI can generate a website in seconds. Keeping it maintainable is the real challenge. Makelier organizes HTML, CSS, and JavaScript into structured source files, so AI-generated sites can keep evolving without starting over.
 

@@ -2,6 +2,12 @@
 
 
 
+
+#### = 1.2.05-alpha (November 30, 2026) =
+
+* core: Enhance block control type conversion via extended JSDoc fields.
+
+
 #### = 1.2.02-alpha (November 29, 2026) =
 
 * core: Enhance WordPress Editor Styles.

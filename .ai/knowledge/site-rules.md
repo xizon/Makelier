@@ -28,7 +28,7 @@ Page SEO lives in each page's `manifest.json` (`seo`), falling back to Site defa
 - Placeholders: `${lang}` `${title}` `${description}` `${keywords}` `${bodyClass}` `${siteTitle}`.
 - Markers: `<!--app-meta-->` `<!--app-canonical-->` `<!--app-styles-->` `<!--app-container-->` `<!--app-scripts-->`.
 - Third-party `<script>` tags go **before** `<!--app-scripts-->`.
-- Three.js r161+ has no official global build; do not point to a CDN `three.min.js`. Suggest threejs-dist-builder.
+- Three.js r161+ has no official global build; do not point to a CDN `three.min.js`. Suggest umd-three.
 - CDN URLs must be real and version-compatible with `package.json`.
 
 ## Dependencies and Externals

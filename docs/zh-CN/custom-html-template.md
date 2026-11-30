@@ -77,7 +77,7 @@ sites/{your_site_name}/
 > **注意**
 > - `<script>` 必须放在 `<!--app-scripts-->` 之前，保证全局变量先于组件脚本可用。
 > - gsap 的 CDN 地址和版本仅为示意，请替换为实际可用的资源，并与 `package.json` 中声明的依赖版本保持兼容。
-> - Three.js 自 r161 起官方不再提供 `three.min.js` 全局构建，无法直接从 CDN 加载新版本。请使用 [threejs-dist-builder](https://github.com/xizon/threejs-dist-builder) 自行构建，见下方说明。
+> - Three.js 自 r161 起官方不再提供 `three.min.js` 全局构建，无法直接从 CDN 加载新版本。请使用 [umd-three](https://github.com/xizon/umd-three) 自行构建，见下方说明。
 > - `externals` 的详细说明见[新建 Site](#6-新建-site) 中「方式二」的 External 配置。
 
 

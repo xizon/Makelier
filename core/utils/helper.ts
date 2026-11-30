@@ -1,11 +1,12 @@
 
 import fs, { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
-import type { PageDefinition, AstNode } from '../utils/types.ts';
+import type { PageDefinition, AstNode, ControlTagInfo } from '../utils/types.ts';
 import { createHash } from 'node:crypto';
 import { Node } from 'ts-morph';
 import {
-    CONTROL_TAG_NAME
+    CONTROL_TAG_NAME,
+    LEGACY_CONTROL_TAG_NAME,
 } from '../utils/const.ts';
 
 /**
@@ -353,23 +354,83 @@ export function clean(value: string): string {
 
 
 /**
- * Read the `@makelier <tag>` JSDoc value of a property declaration.
+ * Read the `@type <tag> [key=value ...]` JSDoc tag of a property
+ * declaration (`@makelier` is accepted as an older spelling).
  *
- * Returns the raw tag value (not validated), or null when the
- * property has no such tag.
+ * Returns the raw tag name and its `key=value` parameters (not
+ * validated), or null when the property has no such tag. Words that
+ * are not `key=value` are treated as description and ignored.
+ *
+ * `@type` is also TypeScript's own type tag: it parses the word after
+ * it as a type and drops it from the comment text, so its raw text is
+ * read instead. A real type annotation such as `@type {string}` is not
+ * ours and is ignored.
  */
-export function readControlTag(declaration: Node): string | null {
+export function readControlTag(
+    declaration: Node,
+): ControlTagInfo | null {
     if (!Node.isJSDocable(declaration)) return null;
 
     for (const doc of declaration.getJsDocs()) {
         for (const tag of doc.getTags()) {
-            if (tag.getTagName() !== CONTROL_TAG_NAME) continue;
+            const tagName = tag.getTagName();
 
-            const value = (tag.getCommentText() ?? '')
-                .trim()
-                .split(/\s+/)[0];
+            if (
+                tagName !== CONTROL_TAG_NAME &&
+                tagName !== LEGACY_CONTROL_TAG_NAME
+            ) {
+                continue;
+            }
 
-            return value || '';
+            // Raw text: `@type image min=0`. Only the first line counts.
+            const text = tag.getText()
+                .replace(/^@\S+/, '')
+                .split(/\r?\n/)[0]
+                .trim();
+
+            const [name = '', ...rest] = text.split(/\s+/);
+
+            if (name.startsWith('{')) continue;
+
+            const params: Record<string, string> = {};
+
+            for (const token of rest) {
+                const match = /^([A-Za-z]+)=(.+)$/.exec(token);
+
+                if (match) params[match[1]] = match[2];
+            }
+
+            return { name, params };
+        }
+    }
+
+    return null;
+}
+
+/**
+ * Read the text of a JSDoc tag such as `@label` or `@help`.
+ *
+ * Returns null when the property has no such tag, and an empty string
+ * when the tag has no text. The text runs to the end of the tag, so it
+ * may wrap onto several lines; line breaks collapse into single spaces.
+ * With `firstLineOnly`, only the first line is used.
+ */
+export function readTextTag(
+    declaration: Node,
+    tagName: string,
+    firstLineOnly = false,
+): string | null {
+    if (!Node.isJSDocable(declaration)) return null;
+
+    for (const doc of declaration.getJsDocs()) {
+        for (const tag of doc.getTags()) {
+            if (tag.getTagName() !== tagName) continue;
+
+            const text = tag.getCommentText() ?? '';
+
+            return (firstLineOnly ? text.split(/\r?\n/)[0] : text)
+                .replace(/\s+/g, ' ')
+                .trim();
         }
     }
 

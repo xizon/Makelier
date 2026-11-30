@@ -675,6 +675,9 @@ export interface ParsedTemplate {
 
 // for Editor
 // --------
+export type AnalyzerWarn = (message: string) => void;
+
+
 export type BlockAttributeType =
     | 'string'
     | 'number'
@@ -682,20 +685,42 @@ export type BlockAttributeType =
     | 'textarea'
     | 'html'
     | 'image'
+    | 'video'
+    | 'icon'
     | 'color'
     | 'array'
     | 'object';
 
 /**
  * String-based attribute types that can be selected with a
- * `@makelier <tag>` JSDoc tag on a Template prop.
+ * `@type <tag>` JSDoc tag on a Template prop.
  */
 export type BlockControlTag =
     | 'string'
+    | 'number'
     | 'image'
+    | 'video'
+    | 'icon'
     | 'color'
     | 'textarea'
-    | 'html';
+    | 'html'
+    | 'range'
+    | 'radio'
+    | 'checkbox';
+
+/**
+ * A parsed `@type <tag> [key=value ...]` JSDoc tag.
+ */
+export interface ControlTagInfo {
+    name: string;
+    params: Record<string, string>;
+}
+
+/**
+ * Presentation variants that keep the attribute's real type
+ * (number / enum / boolean) and only change the editor control.
+ */
+export type BlockControlVariant = 'range' | 'radio' | 'checkbox';
 
 export interface BlockAttributeConfig {
     type: BlockAttributeType | BlockAttributeType[];
@@ -705,10 +730,20 @@ export interface BlockAttributeConfig {
     default?: unknown;
     properties?: Record<string, BlockAttributeConfig>;
     /**
-     * Set by `@makelier string`: always render a plain text field,
+     * Set by `@type string`: always render a plain text field,
      * even when the prop name looks like an image or a color.
      */
     plain?: boolean;
+    /** Editor control variant selected by a `@type` tag. */
+    control?: BlockControlVariant;
+    /** Editor label set with `@label`; replaces the one made from the prop name. */
+    label?: string;
+    /** Help text set with `@help`; shown with the control. */
+    help?: string;
+    /** Bounds for `@type number` / `@type range`. */
+    min?: number;
+    max?: number;
+    step?: number;
 }
 
 export interface BlockConfig {

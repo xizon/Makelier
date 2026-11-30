@@ -41,17 +41,22 @@ export function Template({ title = 'Gallery', children }: ProductGalleryProps) {
 
 ### WordPress block controls
 
-For a prop that holds an image URL (or a color, long text, HTML), add a `@makelier` JSDoc tag so `export:wp` gives an upload control instead of a text field:
+Add a `@type` JSDoc tag when a prop needs more than the default control of its type, so `export:wp` gives the right sidebar control:
 
 ```tsx
 interface HeroProps {
-    /** @makelier image */
+    /** @type image */
     image?: string;      // media upload
     imageAlt?: string;   // alt text: no tag
+    /** @type range min=0 max=1 step=0.1 */
+    overlay?: number;    // slider
+    /** @type radio */
+    align?: 'left' | 'center' | 'right';   // radio buttons
 }
 ```
-Tags: `image` · `color` · `textarea` · `html` (and `string`, only to force a plain text field for a prop whose name looks like an image/color but is not). Only on `string` props (or `string[]`). Everything else is inferred from the type. A `textarea` value keeps its line breaks: the element that outputs it needs `white-space: pre-line` (`.mkl-x__body { white-space: pre-line; }` or `mkl:whitespace-pre-line`).
-Rules: `component-rules.md`.
+Tags: `image` · `video` · `icon` (inline SVG) · `color` · `textarea` · `html` (string) · `number` · `range` (number, `min= max= step=`) · `radio` (union) · `checkbox` (boolean) · `string` (only to force a plain text field for a prop whose name looks like an image/color but is not). `range` needs `min` and `max`; decimal ranges need `step`.
+A `textarea` value keeps its line breaks: the element that outputs it needs `white-space: pre-line` (`.mkl-x__body { white-space: pre-line; }` or `mkl:whitespace-pre-line`).
+The comment goes on its own line above the prop. `@label Text` renames a field and `@help Text` adds a hint under it; only when the prop name alone is unclear. Rules and when to use which: `component-rules.md`.
 
 ### ❌ Wrong template (seen in practice)
 
@@ -155,6 +160,6 @@ Each ```tsx block is ONE bare JSX expression: no `import`, no `export`, no `retu
 - [ ] `index.ts` is the exact one-liner
 - [ ] template has no browser APIs; controller exports `mount` with full cleanup
 - [ ] `examples.md` matches the implementation
-- [ ] image-URL / color / long-text / HTML string props carry a `@makelier` tag; nothing else does
-- [ ] each `@makelier textarea` prop is output with `white-space: pre-line`
+- [ ] media-URL / color / long-text / HTML string props carry a `@type` tag; `range` / `number` / `radio` / `checkbox` only where `component-rules.md` says so
+- [ ] each `@type textarea` prop is output with `white-space: pre-line`
 - [ ] `node tools/ai/check-ai.mjs <site>` prints no ERROR

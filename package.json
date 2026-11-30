@@ -1,6 +1,6 @@
 {
     "name": "makelier",
-    "version": "1.2.02",
+    "version": "1.2.05",
     "type": "module",
     "engines": {
         "node": ">=22.12.0"

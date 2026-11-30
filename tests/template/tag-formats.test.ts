@@ -1,8 +1,8 @@
 
 /*
-Which JSDoc comment formats are recognized as a `@makelier` tag.
+Which JSDoc comment formats are recognized as a `@type` tag.
 
-npx vitest run tests/template/makelier-tag-formats.test.ts
+npx vitest run tests/template/tag-formats.test.ts
 */
 
 import { describe, expect, it } from 'vitest';
@@ -50,20 +50,20 @@ function withProps(props: string) {
     `;
 }
 
-describe('@makelier tag comment formats', () => {
+describe('@type tag comment formats', () => {
     it('recognizes the formats used in real components', () => {
         const { attributes, warnings } = analyze(withProps(`
             /** Notice title. */
-            /** @makelier image */
+            /** @type image */
             title?: string;
 
-            /** @makelier textarea */
+            /** @type textarea */
             tags?: string;
 
-            /** Tagline Here.   @makelier textarea */
+            /** Tagline Here.   @type textarea */
             tagline?: string;
 
-            /**   @makelier color */
+            /**   @type color */
             color?: string;
         `));
 
@@ -82,7 +82,7 @@ describe('@makelier tag comment formats', () => {
             /**
              * Hero picture.
              *
-             * @makelier image
+             * @type image
              */
             image: string;
         `));
@@ -93,7 +93,7 @@ describe('@makelier tag comment formats', () => {
 
     it('recognizes a tag followed by more description text', () => {
         const { attributes, warnings } = analyze(withProps(`
-            /** @makelier textarea Long intro paragraph. */
+            /** @type textarea Long intro paragraph. */
             intro: string;
         `));
 
@@ -101,11 +101,11 @@ describe('@makelier tag comment formats', () => {
         expect(warnings).toEqual([]);
     });
 
-    it('uses the first @makelier tag when several are written', () => {
+    it('uses the first @type tag when several are written', () => {
         const { attributes } = analyze(withProps(`
             /**
-             * @makelier image
-             * @makelier color
+             * @type image
+             * @type color
              */
             value: string;
         `));
@@ -115,10 +115,10 @@ describe('@makelier tag comment formats', () => {
 
     it('ignores non-JSDoc comments', () => {
         const { attributes, warnings } = analyze(withProps(`
-            // @makelier image
+            // @type image
             a: string;
 
-            /* @makelier image */
+            /* @type image */
             b: string;
         `));
 
@@ -128,6 +128,36 @@ describe('@makelier tag comment formats', () => {
         });
 
         // They are not tags at all, so there is nothing to warn about.
+        expect(warnings).toEqual([]);
+    });
+
+    it('needs the comment on its own line, above the prop', () => {
+        // TypeScript treats a comment that shares a line with the previous
+        // token (`{` or `;`) as that token's trailing comment, so it is
+        // never attached to the prop that follows it.
+        const { attributes, warnings } = analyze(`
+            export interface Slide { /** @type image */ cover: string; label: string }
+
+            export interface Props {
+                slides: Slide[];
+            }
+
+            export function Template(props: Props) {
+                return <div />;
+            }
+        `);
+
+        expect(attributes.slides).toEqual({
+            type: 'array',
+            items: {
+                type: 'object',
+                properties: {
+                    cover: { type: 'string' },
+                    label: { type: 'string' },
+                },
+            },
+        });
+
         expect(warnings).toEqual([]);
     });
 
@@ -146,7 +176,7 @@ describe('@makelier tag comment formats', () => {
 
     it('treats a tag without a value as an unknown tag', () => {
         const { attributes, warnings } = analyze(withProps(`
-            /** @makelier */
+            /** @type */
             image: string;
         `));
 
@@ -157,9 +187,9 @@ describe('@makelier tag comment formats', () => {
     it('works on a type alias as well as an interface', () => {
         const { attributes } = analyze(`
             type Props = {
-                /** @makelier image */
+                /** @type image */
                 image?: string;
-                /**   @makelier color */
+                /**   @type color */
                 accent?: string;
             };
 
