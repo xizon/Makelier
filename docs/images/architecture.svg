@@ -238,7 +238,7 @@
   <text x="890" y="1075" class="small">CLI Generates Source</text>
 
   <path d="M1090 1070 H1135" class="exportArrow"/>
-  <text x="1150" y="1075" class="small">React Component Export</text>
+  <text x="1150" y="1075" class="small">Export</text>
 
     <!-- Agent invokes built-in CLI -->
     <path d="M1300 515 V495 V485" class="agentArrow" transform="translate(-570 0)"/>

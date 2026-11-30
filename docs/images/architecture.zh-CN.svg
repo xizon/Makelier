@@ -236,7 +236,7 @@
   <text x="890" y="1075" class="small">CLI 生成源码</text>
 
   <path d="M1090 1070 H1135" class="exportArrow"/>
-  <text x="1150" y="1075" class="small">React 组件导出</text>
+  <text x="1150" y="1075" class="small">一键导出</text>
 
     <!-- Agent invokes built-in CLI -->
     <path d="M1300 515 V495 V485" class="agentArrow" transform="translate(-570 0)"/>
