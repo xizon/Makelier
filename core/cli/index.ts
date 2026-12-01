@@ -4,8 +4,10 @@ import { runBuild } from "./commands/build.ts";
 import { runPreview } from "./commands/preview.ts";
 import { runExportReact } from "./commands/export-react.ts";
 import { runExportWP } from './commands/export-wp.ts';
+import { runExportHtmlEd } from './commands/export-html-ed.ts';
 import { discoverSites } from "./discover-sites.ts";
 import { resolveSites } from "./resolve-site.ts";
+
 import type {
     CliCommand
 } from '../utils/types.ts';
@@ -20,6 +22,7 @@ Usage:
     npm run preview -- [site-name]
     npm run export:react -- [site-name|all]
     npm run export:wp -- [site-name]
+    npm run export:html-ed -- [site-name|all]
 
 
 Rules:
@@ -43,6 +46,7 @@ async function main() {
         "preview",
         "export:react",
         "export:wp",
+        'export:html-ed',
     ];
 
     if (!supported.includes(command)) {
@@ -75,6 +79,9 @@ async function main() {
         case 'export:wp':
             await runExportWP(selected);
             break;
+        case 'export:html-ed':
+            await runExportHtmlEd(selected);
+            break;    
 
             
     }

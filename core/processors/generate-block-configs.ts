@@ -1,20 +1,14 @@
 
-import { Project } from 'ts-morph';
 import fs from 'node:fs';
 import path from 'node:path';
 
 import type {
     SiteContext,
-    ComponentManifest,
     PluginInfo,
-    BlockMetadata
+    BlockMetadata,
+    ComponentManifest
 } from '../utils/types.ts';
 
-import { readJson } from '../utils/helper.ts';
-
-import {
-    analyzeBlockConfig,
-} from '../engines/template/block-config-analyzer.ts';
 
 import {
     writeBlockJson,
@@ -39,6 +33,10 @@ import {
 
 
 import { CONSOLE_COLORS } from '../utils/const.ts';
+
+import {
+    discoverBlockDefinitions,
+} from '../export/shared/block-editor/index.ts';
 
 const {
     GREEN,
@@ -106,67 +104,30 @@ export function generateBlockConfigs(site: SiteContext): void {
         'wp',
     );
 
-    const directories = fs.readdirSync(componentsDir, {
-        withFileTypes: true,
-    }).filter((entry) => entry.isDirectory());
-
-    const project = new Project({
-        useInMemoryFileSystem: true,
-    });
+    
+    const blocks = discoverBlockDefinitions(
+        componentsDir,
+        {
+            onWarning: (message) => console.warn(
+                `${YELLOW}[Makelier] ${message}${RESET}`,
+            ),
+            onError: (componentName, error) => console.error(
+                `[Makelier] Failed to analyze block "${componentName}":`,
+                error,
+            ),
+        },
+    );
 
     let generatedCount = 0;
 
-    for (const entry of directories) {
-        const componentName = entry.name;
-
-        const componentDir = path.join(
-            componentsDir,
+    for (const block of blocks) {
+        const {
             componentName,
-        );
-
-        const manifestPath = path.join(
-            componentDir,
-            'manifest.json',
-        );
-
-        const templatePath = path.join(
-            componentDir,
-            'template.tsx',
-        );
-
-        if (
-            !fs.existsSync(manifestPath) ||
-            !fs.existsSync(templatePath)
-        ) {
-            continue;
-        }
-
-        const manifest = readJson<ComponentManifest>(manifestPath);
-
-        if (!manifest || typeof manifest !== 'object') {
-            console.warn(
-                `${YELLOW}[Makelier] Skipping "${componentName}": invalid manifest.json${RESET}`,
-            );
-            continue;
-        }
+            manifest,
+            config,
+        } = block;
 
         try {
-            const sourceFile = project.createSourceFile(
-                templatePath,
-                fs.readFileSync(templatePath, 'utf8'),
-                {
-                    overwrite: true,
-                },
-            );
-
-            const config = analyzeBlockConfig(
-                sourceFile,
-                componentName,
-                (message) => console.warn(
-                    `${YELLOW}[Makelier] ${componentName}: ${message}${RESET}`,
-                ),
-            );
-
             const metadata = createBlockMetadata(
                 componentName,
                 manifest,
@@ -190,25 +151,23 @@ export function generateBlockConfigs(site: SiteContext): void {
                 plugin.blockTitlePrefix,
             );
 
-            const configPath = path.join(outputDir, 'config.json');
+            const configPath = path.join(
+                outputDir,
+                'config.json',
+            );
+
             writeBlockConfig(config, configPath);
 
-
-            const editorEntryPath = writeEditorEntry(
+            writeEditorEntry(
                 componentName,
                 site.root,
             );
 
-            const viewEntryPath = writeViewEntry(
+            writeViewEntry(
                 componentName,
                 site.root,
             );
 
-
-            // console.log(`${GREEN}[Makelier] Generated WordPress editor entry: ${path.relative(site.root, editorEntryPath)}${RESET}`);
-
-
-            //
             generatedCount++;
 
             console.log(
@@ -221,6 +180,8 @@ export function generateBlockConfigs(site: SiteContext): void {
             );
         }
     }
+
+
 
     console.log(
         `${GREEN}[Makelier] Generated ${generatedCount} WordPress block configuration(s).${RESET}`,

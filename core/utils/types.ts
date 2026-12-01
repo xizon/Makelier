@@ -322,7 +322,14 @@ export interface DependencyMismatch {
  * For CLI
  * ------------------------------------
  */
-export type CliCommand = "dev" | "build" | "preview" | "export:react" | "export:wp"; 
+export type CliCommand = 
+"dev" 
+| "build" 
+| "preview" 
+| "export:react" 
+| "export:wp"
+| 'export:html-ed'
+; 
 
 
 /**
@@ -677,6 +684,15 @@ export interface ParsedTemplate {
 // --------
 export type AnalyzerWarn = (message: string) => void;
 
+/**
+ * Available groups for organizing block attributes in an editor.
+ */
+export type AttributeGroup =
+    | 'content'
+    | 'settings'
+    | 'advanced'
+    | 'complex';
+
 
 export type BlockAttributeType =
     | 'string'
@@ -707,6 +723,14 @@ export type BlockControlTag =
     | 'range'
     | 'radio'
     | 'checkbox';
+
+
+export interface StringFieldProps {
+    label: string;
+    value: string;
+    onChange: (value: string) => void;
+}
+
 
 /**
  * A parsed `@control <tag> [key=value ...]` JSDoc tag.

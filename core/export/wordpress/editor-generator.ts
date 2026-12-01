@@ -35,7 +35,8 @@ import type {
     JsonControlProps,
     ObjectControlProps,
     BlockConfig,
-    EditorBlockSettings
+    EditorBlockSettings,
+    AttributeGroup
 } from '../../utils/types.ts';
 
 import {
@@ -53,95 +54,22 @@ import {
     MiniHtmlEditor,
 } from './editor-controls/html-editor.ts';
 
-import { h } from 'preact';
-import renderToString from 'preact-render-to-string';
 
 import type { ComponentType } from 'preact';
 
 import { DEFAULT_PREFIX } from '../../utils/const.ts';
 
-/**
- * Render Template To String
- */
-function renderTemplateToString(
-    Template: ComponentType<any>,
-    attributes: AttributeValues,
-    config: BlockConfig,
-): string {
-    const childrenConfig = config?.attributes?.children;
 
-    if (
-        childrenConfig?.type !== 'html' ||
-        typeof attributes.children !== 'string'
-    ) {
-        return renderToString(
-            h(Template, attributes),
-        );
-    }
+import {
+    renderTemplateToString,
+} from '../shared/block-editor/template-renderer.ts';
 
-    const marker = 'MAKELIER_HTML_CHILDREN_MARKER';
+import {
+    getAttributeTypes,
+    createDefaultAttributeValue,
+    getAttributeGroup,
+} from '../shared/block-editor/attribute-schema.ts';
 
-    const html = renderToString(
-        h(Template, {
-            ...attributes,
-            children: marker,
-        }),
-    );
-
-    return html.replace(
-        marker,
-        attributes.children,
-    );
-}
-
-function getTypes(config: BlockAttributeConfig): string[] {
-    return Array.isArray(config.type)
-        ? config.type
-        : [config.type];
-}
-
-/**
- * Create a default value from an attribute config.
- */
-function createDefaultValue(
-    config: BlockAttributeConfig,
-): unknown {
-    const type = getTypes(config)[0];
-
-    switch (type) {
-        case 'string':
-        case 'textarea':
-        case 'html':
-        case 'image':
-        case 'video':
-        case 'icon':
-        case 'color':
-            return '';
-
-        case 'number':
-            return config.min ?? 0;
-
-        case 'boolean':
-            return false;
-
-        case 'array':
-            return [];
-
-        case 'object':
-            // Seed known properties so that every control has a value.
-            return Object.fromEntries(
-                Object.entries(config.properties ?? {}).map(
-                    ([key, propertyConfig]) => [
-                        key,
-                        createDefaultValue(propertyConfig),
-                    ],
-                ),
-            );
-
-        default:
-            return null;
-    }
-}
 
 /* ------------------------------------------------------------------ */
 /* Small helpers                                                       */
@@ -192,7 +120,7 @@ function summarizeItem(
  * (objects, arrays, long text) gets a collapsible card.
  */
 function isInlineItem(config: BlockAttributeConfig): boolean {
-    const types = getTypes(config);
+    const types = getAttributeTypes(config);
 
     // Sliders, radios and checkboxes need the room of a card.
     if (config.control) {
@@ -225,7 +153,7 @@ function withHelp(
         config.help,
     );
 
-    const isComplex = ['array', 'object'].includes(getTypes(config)[0]);
+    const isComplex = ['array', 'object'].includes(getAttributeTypes(config)[0]);
 
     return createElement(
         'div',
@@ -330,7 +258,7 @@ function ArrayControl({
     }
 
     function addItem() {
-        onChange([...items, createDefaultValue(itemConfig)]);
+        onChange([...items, createDefaultAttributeValue(itemConfig)]);
 
         if (!inline) {
             setOpenIndex(items.length);
@@ -617,12 +545,12 @@ function renderValueControl({
 }: ValueControlOptions) {
     // `@label` replaces the label made from the prop name.
     const label = labelOverride ?? config.label ?? (
-        name === 'children' && getTypes(config).includes('html')
+        name === 'children' && getAttributeTypes(config).includes('html')
             ? 'Content'
             : humanizeLabel(name)
     );
 
-    const types = getTypes(config);
+    const types = getAttributeTypes(config);
 
     // Optional "Reset" would overlap a hidden label; so would help text.
     const wrap = (control: ReturnType<typeof createElement>) => {
@@ -921,35 +849,7 @@ export function renderAttributeControl({
 /* Sidebar layout                                                      */
 /* ------------------------------------------------------------------ */
 
-type AttributeGroup = 'content' | 'settings' | 'advanced' | 'complex';
 
-/**
- * Decide which sidebar panel an attribute belongs to.
- */
-function getAttributeGroup(config: BlockAttributeConfig): AttributeGroup {
-    const types = getTypes(config);
-
-    if (config.enum?.length) {
-        return 'settings';
-    }
-
-    if (types.length > 1) {
-        return 'advanced';
-    }
-
-    if (types[0] === 'array' || types[0] === 'object') {
-        return 'complex';
-    }
-
-    if (
-        ['string', 'textarea', 'html', 'image', 'video', 'icon', 'color']
-            .includes(types[0])
-    ) {
-        return 'content';
-    }
-
-    return 'settings';
-}
 
 function renderInspector(
     config: BlockConfig,
