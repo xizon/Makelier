@@ -4,7 +4,12 @@ import TextShimmer from '@/components/text-shimmer';
 
 type ParallaxProps = {
     id?: string;
-    /** @control image  */
+    /**
+     *  @control image  
+     *  @label  Select background image
+     * @help The image will be used as the background for the parallax effect. It is recommended to use a high-resolution image for best results.
+     * 
+     * */
     image?: string;
     imageAlt?: string;
     eyebrow?: string;

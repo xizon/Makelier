@@ -7,6 +7,12 @@ import type {
     EditorBlockInstance,
 } from '../project-loader.ts';
 
+import type {
+    AttributeValues,
+} from '../../../utils/types.ts';
+
+import AttributeInspector from './components/AttributeInspector.tsx';
+
 import {
     createScrollNavigation,
     type ScrollNavigation,
@@ -16,10 +22,28 @@ function App() {
     const [project, setProject] = useState<EditorProject | null>(null);
     const [activePage, setActivePage] = useState<EditorPage | null>(null);
     const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
+    const [editedAttributes, setEditedAttributes] = useState<
+        Record<string, AttributeValues>
+    >({});
     const [error, setError] = useState('');
 
     const iframeRef = useRef<HTMLIFrameElement>(null);
     const navigationRef = useRef<ScrollNavigation | null>(null);
+    const previewDocumentRef = useRef<Document | null>(null);
+
+    const selectedBlock = activePage?.blocks.find(
+        (block) => block.id === selectedBlockId,
+    ) ?? null;
+
+    const selectedDefinition = selectedBlock
+        ? project?.blocks.find(
+            (block) => block.name === selectedBlock.name,
+        ) ?? null
+        : null;
+
+    const selectedAttributes = selectedBlock
+        ? editedAttributes[selectedBlock.id] ?? selectedBlock.attributes
+        : {};
 
     // Load Editor project data.
     useEffect(() => {
@@ -94,12 +118,37 @@ function App() {
         target.style.outlineOffset = '2px';
     }
 
+    // Select a Block when it is clicked inside the iframe.
+    function handlePreviewClick(event: MouseEvent) {
+        const element = event.target as Element | null;
+
+        const blockElement = element?.closest<HTMLElement>(
+            '[data-mkl-block-id]',
+        );
+
+        const blockId = blockElement?.dataset.mklBlockId;
+
+        if (!blockId) {
+            return;
+        }
+
+        const block = activePage?.blocks.find(
+            (item) => item.id === blockId,
+        );
+
+        if (!block) {
+            return;
+        }
+
+        setSelectedBlockId(blockId);
+    }
+
     // Re-apply highlighting when the selection changes.
     useEffect(() => {
         highlightBlock(selectedBlockId);
     }, [selectedBlockId, activePage]);
 
-    // Initialize navigation after the preview document has loaded.
+    // Initialize navigation and click handling after the preview loads.
     function handlePreviewLoad() {
         const iframe = iframeRef.current;
         const win = iframe?.contentWindow;
@@ -109,8 +158,19 @@ function App() {
             return;
         }
 
-        // Dispose the previous page's navigation instance.
+        // Dispose the previous page's navigation.
         navigationRef.current?.destroy();
+        navigationRef.current = null;
+
+        // Remove the previous document's click listener.
+        previewDocumentRef.current?.removeEventListener(
+            'click',
+            handlePreviewClick,
+        );
+
+        // Register click handling on the current preview document.
+        previewDocumentRef.current = doc;
+        doc.addEventListener('click', handlePreviewClick);
 
         // Create navigation for the current preview page.
         navigationRef.current = createScrollNavigation(win, {
@@ -146,17 +206,32 @@ function App() {
         highlightBlock(selectedBlockId);
     }
 
-    // Clean up iframe navigation when the Editor is unmounted.
+    // Clean up iframe resources when the Editor is unmounted.
     useEffect(() => {
         return () => {
             navigationRef.current?.destroy();
             navigationRef.current = null;
+
+            previewDocumentRef.current?.removeEventListener(
+                'click',
+                handlePreviewClick,
+            );
+
+            previewDocumentRef.current = null;
         };
     }, []);
 
     function selectPage(page: EditorPage) {
+        // Dispose the previous page's navigation and click listener.
         navigationRef.current?.destroy();
         navigationRef.current = null;
+
+        previewDocumentRef.current?.removeEventListener(
+            'click',
+            handlePreviewClick,
+        );
+
+        previewDocumentRef.current = null;
 
         setActivePage(page);
         setSelectedBlockId(null);
@@ -167,6 +242,17 @@ function App() {
 
         // Scroll the preview to the selected Block.
         navigationRef.current?.scrollTo(block.id);
+    }
+
+    function updateSelectedAttributes(attributes: AttributeValues) {
+        if (!selectedBlock) {
+            return;
+        }
+
+        setEditedAttributes((current) => ({
+            ...current,
+            [selectedBlock.id]: attributes,
+        }));
     }
 
     if (error) {
@@ -194,26 +280,27 @@ function App() {
                     <span>HTML Editor</span>
                 </header>
 
-                <section class="ed-section">
-                    <h2>Pages</h2>
+                <div class="ed-page-switcher">
+                    <select
+                        class="ed-page-select"
+                        value={activePage.path}
+                        onChange={(event) => {
+                            const page = project.pages.find(
+                                (item) => item.path === event.currentTarget.value,
+                            );
 
-                    <div class="ed-list">
+                            if (page) {
+                                selectPage(page);
+                            }
+                        }}
+                    >
                         {project.pages.map((page) => (
-                            <button
-                                key={page.path}
-                                type="button"
-                                class={`ed-page-item ${
-                                    activePage.path === page.path
-                                        ? 'is-active'
-                                        : ''
-                                }`}
-                                onClick={() => selectPage(page)}
-                            >
-                                <span>{page.path}</span>
-                            </button>
+                            <option key={page.path} value={page.path}>
+                                {page.path}
+                            </option>
                         ))}
-                    </div>
-                </section>
+                    </select>
+                </div>
 
                 <section class="ed-section ed-block-section">
                     <h2>
@@ -231,11 +318,10 @@ function App() {
                                 <button
                                     key={block.id}
                                     type="button"
-                                    class={`ed-block-item ${
-                                        selectedBlockId === block.id
-                                            ? 'is-active'
-                                            : ''
-                                    }`}
+                                    class={`ed-block-item ${selectedBlockId === block.id
+                                        ? 'is-active'
+                                        : ''
+                                        }`}
                                     onClick={() => selectBlock(block)}
                                 >
                                     <span class="ed-block-name">
@@ -273,6 +359,13 @@ function App() {
                     onLoad={handlePreviewLoad}
                 />
             </main>
+
+            <AttributeInspector
+                definition={selectedDefinition}
+                block={selectedBlock}
+                attributes={selectedAttributes}
+                onChange={updateSelectedAttributes}
+            />
         </div>
     );
 }
