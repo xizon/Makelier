@@ -10,12 +10,21 @@ function start() {
 
     cleanupComponents = mountComponents();
 
+    // Let the HTML Editor know the initial mount has finished.
+    if (window.__MAKELIER_RUNTIME__) {
+        window.__MAKELIER_RUNTIME__.ready = true;
+    }
+
     debugAll('[Makelier][RUNTIME][ONLY DEV] Components mounted ✅');
 }
 
 function stop() {  
     cleanupComponents?.();
     cleanupComponents = undefined;
+
+    if (window.__MAKELIER_RUNTIME__) {
+        window.__MAKELIER_RUNTIME__.ready = false;
+    }
 }
 
 // Start after the DOM is ready.

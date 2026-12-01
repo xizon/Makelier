@@ -15,6 +15,8 @@ import {
     isImageName,
 } from '../../../shared/block-editor/attribute-utils.ts';
 
+import { resolvePreviewUrl } from '../utils/asset-url.ts';
+
 import ObjectControl from './ObjectControl.tsx';
 import ArrayControl from './ArrayControl.tsx';
 
@@ -203,7 +205,7 @@ function AttributeControl({
                 {type === 'image' && stringValue && (
                     <img
                         class="ed-media-preview"
-                        src={stringValue}
+                        src={resolvePreviewUrl(stringValue)}
                         alt=""
                     />
                 )}
@@ -211,7 +213,7 @@ function AttributeControl({
                 {type === 'video' && stringValue && (
                     <video
                         class="ed-media-preview"
-                        src={stringValue}
+                        src={resolvePreviewUrl(stringValue)}
                         controls
                     />
                 )}
@@ -231,7 +233,7 @@ function AttributeControl({
                 {imageLike && stringValue && (
                     <img
                         class="ed-media-preview"
-                        src={stringValue}
+                        src={resolvePreviewUrl(stringValue)}
                         alt=""
                     />
                 )}

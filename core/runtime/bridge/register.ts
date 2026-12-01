@@ -102,6 +102,14 @@ export type MountController = (element: HTMLElement) => void | Cleanup;
 const controllers = new Map<string, MountController>();
 
 /**
+ * Registered Template functions, keyed by component slug.
+ *
+ * Only used by the HTML Editor, which re-renders a single Block
+ * with edited attributes and needs the page's own Template.
+ */
+const templates = new Map<string, (props: any) => any>();
+
+/**
  * Mounted element -> its cleanup function.
  */
 const mounted = new WeakMap<HTMLElement, Cleanup>();
@@ -129,6 +137,7 @@ export function registerComponent<P extends object>(
     controller: MountController
 ) {
     controllers.set(slug, controller);
+    templates.set(slug, template as (props: any) => any);
 
     debugBrowser('[Makelier][ONLY DEV] Component registered:', slug);
 
@@ -236,3 +245,48 @@ export function mountComponents(root?: ParentNode): Cleanup {
     };
 }
 
+
+
+// --------------------------------------------------
+// HTML Editor bridge
+// --------------------------------------------------
+
+/**
+ * Runtime API exposed to the HTML Editor (the parent window of the
+ * preview iframe).
+ *
+ * The Editor replaces a single Block's DOM with freshly rendered markup,
+ * so it needs to:
+ * - get the page's own Template for a Block,
+ * - run a Block's cleanup before its DOM is removed,
+ * - mount the new DOM afterwards.
+ *
+ * The functions run in the page's own realm, so Elements passed in by the
+ * Editor must come from the page's document.
+ */
+export interface MakelierRuntimeBridge {
+    version: 1;
+
+    /** Set to true by the Runtime after the initial mount. */
+    ready: boolean;
+
+    getTemplate: (slug: string) => ((props: any) => any) | undefined;
+    mountComponents: typeof mountComponents;
+    unmountElement: typeof unmountElement;
+}
+
+declare global {
+    interface Window {
+        __MAKELIER_RUNTIME__?: MakelierRuntimeBridge;
+    }
+}
+
+if (typeof window !== 'undefined') {
+    window.__MAKELIER_RUNTIME__ = {
+        version: 1,
+        ready: false,
+        getTemplate: (slug) => templates.get(slug),
+        mountComponents,
+        unmountElement,
+    };
+}

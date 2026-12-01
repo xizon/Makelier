@@ -31,6 +31,13 @@ export interface EditorBlockInstance {
     id: string;
     name: string;
     attributes: AttributeValues;
+
+    /**
+     * Props that are not editable attributes (JSX children, slides, ...),
+     * stored as pre-rendered HTML so a single Block can be re-rendered
+     * in the Editor without losing them.
+     */
+    slots?: Record<string, unknown>;
 }
 
 /**

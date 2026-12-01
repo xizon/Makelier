@@ -1,3 +1,5 @@
+import { isValidElement } from 'preact';
+
 import type {
     AttributeValues,
     BlockConfig,
@@ -12,6 +14,29 @@ export interface CollectedBlockInstance {
     name: string;
     attributes: AttributeValues;
 }
+
+/**
+ * A JSON-safe encoding of a prop that is not an editable attribute.
+ *
+ * VNodes (JSX children, slides, ...) cannot be edited, but they must be
+ * handed back to the Template when the Block is re-rendered. They are
+ * stored as pre-rendered HTML: { "$mklHtml": "<svg>...</svg>" }.
+ */
+export interface SlotHtml {
+    $mklHtml: string;
+}
+
+export type BlockSlots = Record<string, unknown>;
+
+const IGNORED_PROPS = new Set([
+    'data-component',
+    'key',
+    'ref',
+    '__source',
+    '__self',
+]);
+
+const MAX_SLOT_DEPTH = 8;
 
 /**
  * Collect Block instances during page rendering.
@@ -32,11 +57,18 @@ export class BlockInstanceCollector {
     private counters = new Map<string, number>();
 
     /**
+     * Raw props of every instance, kept (by reference) so that
+     * non-serializable props can be encoded after rendering.
+     */
+    private rawProps = new Map<string, AttributeValues>();
+
+    /**
      * Collect a Block instance and return its generated ID.
      */
     collect(
         name: string,
         attributes: AttributeValues,
+        rawProps?: AttributeValues,
     ): string {
         const count = (this.counters.get(name) ?? 0) + 1;
 
@@ -54,6 +86,10 @@ export class BlockInstanceCollector {
             name,
             attributes: snapshot,
         });
+
+        if (rawProps) {
+            this.rawProps.set(id, rawProps);
+        }
 
         return id;
     }
@@ -155,7 +191,108 @@ export class BlockInstanceCollector {
                 attributes,
                 block.config,
             ),
+            attributes,
         );
+    }
+
+    /**
+     * Encode the props that are NOT editable attributes
+     * (JSX children, slides, ...), keyed by instance ID.
+     *
+     * Call this AFTER the page has been rendered, so that rendering the
+     * VNodes does not collect Block instances a second time.
+     */
+    encodeSlots(
+        renderVNode: (vnode: unknown) => string,
+    ): Record<string, BlockSlots> {
+        const result: Record<string, BlockSlots> = {};
+
+        for (const instance of this.instances) {
+            const raw = this.rawProps.get(instance.id);
+
+            if (!raw) {
+                continue;
+            }
+
+            const slots: BlockSlots = {};
+
+            for (const [key, value] of Object.entries(raw)) {
+                if (
+                    IGNORED_PROPS.has(key)
+                    || Object.hasOwn(instance.attributes, key)
+                ) {
+                    continue;
+                }
+
+                const encoded = this.encodeSlotValue(
+                    value,
+                    renderVNode,
+                    0,
+                );
+
+                if (encoded !== undefined) {
+                    slots[key] = encoded;
+                }
+            }
+
+            if (Object.keys(slots).length > 0) {
+                result[instance.id] = slots;
+            }
+        }
+
+        return result;
+    }
+
+    private encodeSlotValue(
+        value: unknown,
+        renderVNode: (vnode: unknown) => string,
+        depth: number,
+    ): unknown {
+        if (
+            value === undefined
+            || value === null
+            || typeof value === 'function'
+            || typeof value === 'symbol'
+            || depth > MAX_SLOT_DEPTH
+        ) {
+            return undefined;
+        }
+
+        if (isValidElement(value)) {
+            return {
+                $mklHtml: renderVNode(value),
+            } satisfies SlotHtml;
+        }
+
+        if (Array.isArray(value)) {
+            return value.map(
+                (item) => this.encodeSlotValue(
+                    item,
+                    renderVNode,
+                    depth + 1,
+                ) ?? null,
+            );
+        }
+
+        if (typeof value === 'object') {
+            const object: Record<string, unknown> = {};
+
+            for (const [key, item] of Object.entries(value)) {
+                const encoded = this.encodeSlotValue(
+                    item,
+                    renderVNode,
+                    depth + 1,
+                );
+
+                if (encoded !== undefined) {
+                    object[key] = encoded;
+                }
+            }
+
+            return object;
+        }
+
+        return value;
     }
 
 }

@@ -14,22 +14,63 @@ import type {
 import AttributeInspector from './components/AttributeInspector.tsx';
 
 import {
+    findBlockElement,
+    rerenderBlock,
+    type BlockEditContext,
+} from './utils/block-dom.ts';
+
+import {
+    getRuntime,
+    mountBlockTree,
+    unmountBlockTree,
+    waitForRuntime,
+} from './utils/runtime-bridge.ts';
+
+import { buildEditedPageHtml } from './utils/save-page.ts';
+import { pickSaveTarget } from './utils/save-file.ts';
+
+import {
     createScrollNavigation,
     type ScrollNavigation,
 } from './utils/block-navigation.ts';
+
+// Delay between the last keystroke and the Block being re-rendered.
+const RENDER_DELAY = 250;
+
+type PageEdits = Record<string, AttributeValues>;
+
+interface Status {
+    kind: 'info' | 'ok' | 'error';
+    text: string;
+}
 
 function App() {
     const [project, setProject] = useState<EditorProject | null>(null);
     const [activePage, setActivePage] = useState<EditorPage | null>(null);
     const [selectedBlockId, setSelectedBlockId] = useState<string | null>(null);
-    const [editedAttributes, setEditedAttributes] = useState<
-        Record<string, AttributeValues>
-    >({});
+
+    // Edited attributes: page path -> Block ID -> attributes.
+    // Block IDs are only unique within a page.
+    const [edits, setEdits] = useState<Record<string, PageEdits>>({});
+    const [status, setStatus] = useState<Status | null>(null);
+    const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
 
     const iframeRef = useRef<HTMLIFrameElement>(null);
     const navigationRef = useRef<ScrollNavigation | null>(null);
     const previewDocumentRef = useRef<Document | null>(null);
+
+    // Latest values for callbacks that outlive a render
+    // (iframe load, debounced rendering).
+    const projectRef = useRef<EditorProject | null>(null);
+    const activePageRef = useRef<EditorPage | null>(null);
+    const editsRef = useRef<Record<string, PageEdits>>({});
+    const selectedBlockIdRef = useRef<string | null>(null);
+    const renderTimersRef = useRef(new Map<string, number>());
+
+    projectRef.current = project;
+    activePageRef.current = activePage;
+    selectedBlockIdRef.current = selectedBlockId;
 
     const selectedBlock = activePage?.blocks.find(
         (block) => block.id === selectedBlockId,
@@ -41,8 +82,10 @@ function App() {
         ) ?? null
         : null;
 
+    const pageEdits = activePage ? edits[activePage.path] ?? {} : {};
+
     const selectedAttributes = selectedBlock
-        ? editedAttributes[selectedBlock.id] ?? selectedBlock.attributes
+        ? pageEdits[selectedBlock.id] ?? selectedBlock.attributes
         : {};
 
     // Load Editor project data.
@@ -116,6 +159,174 @@ function App() {
 
         target.style.outline = '2px solid #6366f1';
         target.style.outlineOffset = '2px';
+    }
+
+    // Build the context used to render Blocks of the active page.
+    function createEditContext(
+        runtime: NonNullable<ReturnType<typeof getRuntime>>,
+    ): BlockEditContext | null {
+        const currentProject = projectRef.current;
+        const page = activePageRef.current;
+
+        if (!currentProject || !page) {
+            return null;
+        }
+
+        return {
+            page,
+            blocks: currentProject.blocks,
+            edits: editsRef.current[page.path] ?? {},
+            getTemplate: (slug) => runtime.getTemplate(slug),
+        };
+    }
+
+    // Re-render ONE Block inside the preview.
+    //
+    // Only this Block's DOM is replaced; the iframe is not reloaded, so
+    // scroll position and the other Blocks' running animations stay.
+    // Block scripts are handled explicitly:
+    //   1. render the new markup (nothing is touched if this fails),
+    //   2. run the cleanup of the old Block, its nested Blocks and its
+    //      parent component,
+    //   3. swap the DOM,
+    //   4. mount the new markup (siblings stay mounted).
+    function renderBlockNow(blockId: string): boolean {
+        const win = iframeRef.current?.contentWindow;
+        const doc = iframeRef.current?.contentDocument;
+        const runtime = getRuntime(win);
+
+        if (!win || !doc) {
+            return false;
+        }
+
+        if (!runtime) {
+            setStatus({
+                kind: 'error',
+                text: 'Live preview needs a rebuilt site '
+                    + '(run the normal build, then export again).',
+            });
+
+            return false;
+        }
+
+        const context = createEditContext(runtime);
+
+        if (!context) {
+            return false;
+        }
+
+        const old = findBlockElement(doc, blockId);
+
+        if (!old) {
+            return false;
+        }
+
+        const parent = old.parentElement?.closest<HTMLElement>(
+            '[data-component]',
+        ) ?? null;
+
+        let unmounted = false;
+
+        try {
+            const result = rerenderBlock(doc, context, blockId, {
+                beforeReplace: (element) => {
+                    unmounted = true;
+                    unmountBlockTree(runtime, element, parent);
+                },
+            });
+
+            if (!result) {
+                return false;
+            }
+
+            mountBlockTree(
+                runtime,
+                parent ?? result.root.parentElement ?? doc,
+            );
+
+            setStatus(null);
+        } catch (err) {
+            // Never leave the page without its scripts.
+            if (unmounted) {
+                mountBlockTree(runtime, parent ?? doc.body);
+            }
+
+            setStatus({
+                kind: 'error',
+                text: err instanceof Error
+                    ? err.message
+                    : 'Failed to render the Block.',
+            });
+
+            return false;
+        }
+
+        // The layout may have changed: refresh the navigation cache
+        // (without changing the selection) and restore the outline.
+        win.requestAnimationFrame(() => {
+            navigationRef.current?.refresh(true, true);
+            highlightBlock(selectedBlockIdRef.current);
+        });
+
+        return true;
+    }
+
+    function scheduleBlockRender(blockId: string) {
+        const timers = renderTimersRef.current;
+        const previous = timers.get(blockId);
+
+        if (previous !== undefined) {
+            window.clearTimeout(previous);
+        }
+
+        timers.set(
+            blockId,
+            window.setTimeout(() => {
+                timers.delete(blockId);
+                renderBlockNow(blockId);
+            }, RENDER_DELAY),
+        );
+    }
+
+    // Apply the saved edits of the page to a freshly loaded preview.
+    async function replayEdits(win: Window, pagePath: string) {
+        const ids = Object.keys(editsRef.current[pagePath] ?? {});
+
+        if (ids.length === 0) {
+            return;
+        }
+
+        const runtime = await waitForRuntime(win);
+
+        // The page was switched or reloaded while waiting.
+        if (
+            iframeRef.current?.contentWindow !== win
+            || activePageRef.current?.path !== pagePath
+        ) {
+            return;
+        }
+
+        if (!runtime) {
+            setStatus({
+                kind: 'error',
+                text: 'Live preview needs a rebuilt site '
+                    + '(run the normal build, then export again).',
+            });
+
+            return;
+        }
+
+        const doc = win.document;
+
+        const ordered = Array.from(
+            doc.querySelectorAll<HTMLElement>('[data-mkl-block-id]'),
+        )
+            .map((element) => element.dataset.mklBlockId ?? '')
+            .filter((id) => ids.includes(id));
+
+        for (const id of ordered) {
+            renderBlockNow(id);
+        }
     }
 
     // Select a Block when it is clicked inside the iframe.
@@ -204,11 +415,20 @@ function App() {
 
         // Restore the selected Block after the iframe has loaded.
         highlightBlock(selectedBlockId);
+
+        // Re-apply this page's edits (switching pages reloads the iframe).
+        void replayEdits(win, activePageRef.current?.path ?? '');
     }
 
     // Clean up iframe resources when the Editor is unmounted.
     useEffect(() => {
         return () => {
+            for (const timer of renderTimersRef.current.values()) {
+                window.clearTimeout(timer);
+            }
+
+            renderTimersRef.current.clear();
+
             navigationRef.current?.destroy();
             navigationRef.current = null;
 
@@ -222,6 +442,13 @@ function App() {
     }, []);
 
     function selectPage(page: EditorPage) {
+        // Pending renders belong to the page that is being left.
+        for (const timer of renderTimersRef.current.values()) {
+            window.clearTimeout(timer);
+        }
+
+        renderTimersRef.current.clear();
+
         // Dispose the previous page's navigation and click listener.
         navigationRef.current?.destroy();
         navigationRef.current = null;
@@ -249,10 +476,91 @@ function App() {
             return;
         }
 
-        setEditedAttributes((current) => ({
-            ...current,
-            [selectedBlock.id]: attributes,
-        }));
+        if (!activePage) {
+            return;
+        }
+
+        const pagePath = activePage.path;
+        const blockId = selectedBlock.id;
+
+        // Update the ref synchronously: the debounced render reads it.
+        const next = {
+            ...editsRef.current,
+            [pagePath]: {
+                ...editsRef.current[pagePath],
+                [blockId]: attributes,
+            },
+        };
+
+        editsRef.current = next;
+        setEdits(next);
+
+        scheduleBlockRender(blockId);
+    }
+
+    // Save the active page, with all edits applied, as a new HTML file.
+    async function saveAs() {
+        const page = activePageRef.current;
+        const currentProject = projectRef.current;
+        const win = iframeRef.current?.contentWindow;
+
+        if (!page || !currentProject) {
+            return;
+        }
+
+        const runtime = getRuntime(win);
+
+        if (!runtime) {
+            setStatus({
+                kind: 'error',
+                text: 'Saving needs a rebuilt site '
+                    + '(run the normal build, then export again).',
+            });
+
+            return;
+        }
+
+        const baseName = page.path
+            .split('/')
+            .pop()!
+            .replace(/\.html?$/i, '');
+
+        setSaving(true);
+
+        try {
+            // The dialog has to open straight from the click.
+            const target = await pickSaveTarget(`${baseName}-edited.html`);
+
+            if (!target) {
+                return;
+            }
+
+            const html = await buildEditedPageHtml(
+                new URL(`../${page.path}`, window.location.href).href,
+                {
+                    page,
+                    blocks: currentProject.blocks,
+                    edits: editsRef.current[page.path] ?? {},
+                    getTemplate: (slug) => runtime.getTemplate(slug),
+                },
+            );
+
+            await target.write(html);
+
+            setStatus({
+                kind: 'ok',
+                text: 'Saved. Keep the file next to the assets/ folder.',
+            });
+        } catch (err) {
+            setStatus({
+                kind: 'error',
+                text: err instanceof Error
+                    ? err.message
+                    : 'Failed to save the page.',
+            });
+        } finally {
+            setSaving(false);
+        }
     }
 
     if (error) {
@@ -321,7 +629,7 @@ function App() {
                                     class={`ed-block-item ${selectedBlockId === block.id
                                         ? 'is-active'
                                         : ''
-                                        }`}
+                                        } ${pageEdits[block.id] ? 'is-edited' : ''}`}
                                     onClick={() => selectBlock(block)}
                                 >
                                     <span class="ed-block-name">
@@ -347,7 +655,21 @@ function App() {
             <main class="ed-preview">
                 <div class="ed-preview-toolbar">
                     <span>{activePage.path}</span>
-                    <span>Preview</span>
+
+                    {status && (
+                        <span class={`ed-status is-${status.kind}`}>
+                            {status.text}
+                        </span>
+                    )}
+
+                    <button
+                        type="button"
+                        class="ed-button"
+                        disabled={saving}
+                        onClick={() => void saveAs()}
+                    >
+                        Save as…
+                    </button>
                 </div>
 
                 <iframe

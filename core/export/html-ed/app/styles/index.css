@@ -210,3 +210,60 @@ button {
     font: inherit;
     cursor: pointer;
 }
+
+/* Toolbar: status message and Save as button */
+
+.ed-preview-toolbar {
+    gap: 12px;
+}
+
+.ed-status {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ed-status.is-ok {
+    color: #4ade80;
+}
+
+.ed-status.is-error {
+    color: #f87171;
+}
+
+.ed-button {
+    flex: 0 0 auto;
+    height: 30px;
+    padding: 0 14px;
+    color: #fff;
+    font-size: 12px;
+    background: #6366f1;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ed-button:hover:not(:disabled) {
+    background: #4f46e5;
+}
+
+.ed-button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+/* Blocks with unsaved edits */
+
+.ed-block-item.is-edited .ed-block-name::after {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+    background: #6366f1;
+    border-radius: 50%;
+    content: "";
+}

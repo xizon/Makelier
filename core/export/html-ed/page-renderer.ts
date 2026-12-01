@@ -276,7 +276,34 @@ export async function renderEditorPages(
                 () => renderToString(h(Page, {})),
             );
 
-            const instances = collector.getInstances();
+            const collected = collector.getInstances();
+
+            // Resolve cross-site asset paths.
+            const resolveAssetUrls = (html: string): string => html.replace(
+                /\/@site\/[^"'\s<>]+/g,
+                (url) => {
+                    const outputPath = crossSiteAssets[url];
+
+                    return outputPath
+                        ? `./${outputPath}`
+                        : url;
+                },
+            );
+
+            // Keep non-editable props (JSX children, slides, ...) as HTML,
+            // so the Editor can re-render a single Block without losing them.
+            // Must run after rendering: the VNode hook is already restored.
+            const slots = collector.encodeSlots(
+                (vnode) => resolveAssetUrls(
+                    renderToString(vnode as never),
+                ),
+            );
+
+            const instances = collected.map((instance) => (
+                slots[instance.id]
+                    ? { ...instance, slots: slots[instance.id] }
+                    : instance
+            ));
 
             // Inject stable Editor IDs into the rendered HTML.
             const editorBody = injectBlockInstanceIds(
@@ -305,17 +332,7 @@ export async function renderEditorPages(
                 site,
             );
 
-            // Resolve cross-site asset paths.
-            const finalHtml = documentHtml.replace(
-                /\/@site\/[^"'\s<>]+/g,
-                (url) => {
-                    const outputPath = crossSiteAssets[url];
-
-                    return outputPath
-                        ? `./${outputPath}`
-                        : url;
-                },
-            );
+            const finalHtml = resolveAssetUrls(documentHtml);
 
             const outputFile = path.resolve(
                 outDir,

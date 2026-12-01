@@ -8,6 +8,7 @@
 * core: Enhance block control type conversion via extended JSDoc fields.
 * core: Use the unique JSDoc attribute `@control` to mark special editor types, and remove the old types.
 * new: Standalone HTML Editor Parser.
+* fix: Resolving the issue of partial-refresh previews in HTML page editors.
 
 
 #### = 1.2.02-alpha (November 29, 2026) =

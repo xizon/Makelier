@@ -90,8 +90,12 @@ export interface ScrollNavigation {
     /** Scroll the preview window to the specified target ID. */
     scrollTo: (id: string) => void;
 
-    /** Recalculate cached target coordinates when the layout changes. */
-    refresh: (force?: boolean) => void;
+    /**
+     * Recalculate cached target coordinates when the layout changes.
+     * With `silent`, the active target is not re-evaluated, so no
+     * `onActiveChange` is fired (used after the content was edited).
+     */
+    refresh: (force?: boolean, silent?: boolean) => void;
 
     /** Remove event listeners and cancel pending tasks. */
     destroy: () => void;
@@ -137,7 +141,7 @@ export function createScrollNavigation(
     ).matches;
 
     // Capture target positions relative to the document.
-    function captureTopCache(force = false): void {
+    function captureTopCache(force = false, silent = false): void {
         if (hasRecordedInitialCache && !force) {
             return;
         }
@@ -171,7 +175,9 @@ export function createScrollNavigation(
         lastViewportWidth = win.innerWidth;
         lastViewportHeight = win.innerHeight;
 
-        updateActiveTarget();
+        if (!silent) {
+            updateActiveTarget();
+        }
     }
 
     // Determine the active target from the current scroll position.
@@ -434,8 +440,8 @@ export function createScrollNavigation(
     return {
         scrollTo,
 
-        refresh(force = false): void {
-            captureTopCache(force);
+        refresh(force = false, silent = false): void {
+            captureTopCache(force, silent);
         },
 
         destroy(): void {
