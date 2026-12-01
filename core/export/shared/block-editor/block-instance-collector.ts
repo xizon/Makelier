@@ -104,15 +104,17 @@ export class BlockInstanceCollector {
     ): AttributeValues {
         const result: AttributeValues = {};
 
-        for (const name of Object.keys(
+        for (const [name, attributeConfig] of Object.entries(
             config.attributes ?? {},
         )) {
-            if (!Object.hasOwn(attributes, name)) {
-                continue;
-            }
+            // 1. Explicit instance value takes priority.
+            const value = attributes[name] !== undefined
+                ? attributes[name]
+                : attributeConfig.default;
 
-            const value = attributes[name];
-
+            // 2. No explicit value and no schema default:
+            //    leave it undefined so the Template's own
+            //    destructuring default can take effect.
             if (value === undefined) {
                 continue;
             }
@@ -130,7 +132,7 @@ export class BlockInstanceCollector {
 
         return result;
     }
-    
+
 
     /**
      * Get all collected Block instances.

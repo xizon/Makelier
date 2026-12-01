@@ -37,6 +37,77 @@ function findTemplateDeclaration(sourceFile: SourceFile) {
 }
 
 /**
+ * Read a statically evaluable default value from a destructured prop.
+ */
+/*
+==>   {input_value} ?? {schema_default_value} ?? {system_type_default_value}
+*/
+export function getTemplatePropDefault(
+    parameter: ParameterDeclaration,
+    propName: string,
+): unknown {
+    const nameNode = parameter.getNameNode();
+
+    if (!Node.isObjectBindingPattern(nameNode)) {
+        return undefined;
+    }
+
+    const element = nameNode.getElements().find((item) => {
+        const propertyNameNode = item.getPropertyNameNode();
+
+        const propertyName = propertyNameNode
+            ? propertyNameNode.getText().replace(/^['"]|['"]$/g, '')
+            : item.getName();
+
+        return propertyName === propName;
+    });
+
+    const initializer = element?.getInitializer();
+
+    if (!initializer) {
+        return undefined;
+    }
+
+    if (
+        Node.isStringLiteral(initializer)
+        || Node.isNoSubstitutionTemplateLiteral(initializer)
+    ) {
+        return initializer.getLiteralValue();
+    }
+
+    if (Node.isNumericLiteral(initializer)) {
+        return initializer.getLiteralValue();
+    }
+
+    if (initializer.getKind() === SyntaxKind.TrueKeyword) {
+        return true;
+    }
+
+    if (initializer.getKind() === SyntaxKind.FalseKeyword) {
+        return false;
+    }
+
+    if (initializer.getKind() === SyntaxKind.NullKeyword) {
+        return null;
+    }
+
+    // Support negative numeric defaults, e.g. offset = -10.
+    if (Node.isPrefixUnaryExpression(initializer)) {
+        const operand = initializer.getOperand();
+
+        if (
+            initializer.getOperatorToken() === SyntaxKind.MinusToken
+            && Node.isNumericLiteral(operand)
+        ) {
+            return -operand.getLiteralValue();
+        }
+    }
+
+    return undefined;
+}
+
+
+/**
  * Get the first parameter from a Template declaration.
  */
 function getTemplateParameter(

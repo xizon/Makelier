@@ -525,6 +525,7 @@ describe('analyzeBlockConfig', () => {
             expect(result.attributes.image).toEqual({
                 type: 'image',
                 optional: true,
+                default: '',
             });
         });
 
@@ -703,4 +704,53 @@ describe('analyzeBlockConfig', () => {
             expect(result.attributes.image).toEqual({ type: 'string' });
         });
     });
+
+
+    it('should extract default values from destructured Template parameters', () => {
+        const result = analyze(`
+        interface Props {
+            textShow?: boolean;
+            title?: string;
+            count?: number;
+            title2: string;
+            title3: string;
+        }
+
+        export function Template({
+            textShow = true,
+            title = 'Title Here',
+            count = 0,
+            title2 = '',
+            title3,
+        }: Props) {
+            return <div />;
+        }
+    `);
+
+        expect(result.attributes).toEqual({
+            textShow: {
+                type: 'boolean',
+                optional: true,
+                default: true,
+            },
+            title: {
+                type: 'string',
+                optional: true,
+                default: 'Title Here',
+            },
+            count: {
+                type: 'number',
+                optional: true,
+                default: 0,
+            },
+            title2: {
+                type: 'string',
+                default: '',
+            },
+            title3: {
+                type: 'string',
+            },
+        });
+    });
+
 });

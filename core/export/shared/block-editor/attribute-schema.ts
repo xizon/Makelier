@@ -21,6 +21,11 @@ export function getAttributeTypes(
 export function createDefaultAttributeValue(
     config: BlockAttributeConfig,
 ): unknown {
+
+    if (config.default !== undefined) {
+        return config.default;
+    }
+
     const type = getAttributeTypes(config)[0];
 
     switch (type) {

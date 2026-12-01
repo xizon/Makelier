@@ -9,6 +9,7 @@
 * core: Use the unique JSDoc attribute `@control` to mark special editor types, and remove the old types.
 * new: Standalone HTML Editor Parser.
 * fix: Resolving the issue of partial-refresh previews in HTML page editors.
+* fix: Fixed an issue with the default value parsing for props.
 
 
 #### = 1.2.02-alpha (November 29, 2026) =

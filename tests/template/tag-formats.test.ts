@@ -199,8 +199,15 @@ describe('@control tag comment formats', () => {
         `);
 
         expect(attributes).toEqual({
-            image: { type: 'image', optional: true },
-            accent: { type: 'color', optional: true },
+            image: {
+                type: 'image',
+                optional: true,
+                default: '',
+            },
+            accent: {
+                type: 'color',
+                optional: true,
+            },
         });
     });
 });

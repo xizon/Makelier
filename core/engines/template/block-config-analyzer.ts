@@ -25,6 +25,10 @@ import {
     LABEL_TAG_NAME,
 } from '../../utils/const.ts';
 
+import {
+    getTemplatePropDefault
+} from './analyzer.ts';
+
 const MAX_DEPTH = 5;
 
 export const CONTROL_TAGS: readonly BlockControlTag[] = [
@@ -813,6 +817,15 @@ export function analyzeBlockConfig(
             name,
             warn,
         );
+
+        const defaultValue = getTemplatePropDefault(
+            parameter,
+            name,
+        );
+
+        if (defaultValue !== undefined) {
+            config.default = defaultValue;
+        }
 
         if (property.isOptional()) {
             config.optional = true;

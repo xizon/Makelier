@@ -2,7 +2,6 @@
 import type { JSX } from 'preact';
 
 import type {
-    BlockAttributeConfig,
     ValueControlOptions,
 } from '../../../../utils/types.ts';
 
@@ -118,9 +117,6 @@ function AttributeControl({
             </div>
         );
     } else if (type === 'boolean' || config.control === 'checkbox') {
-        console.log('---------',Boolean(value)); // false
-         console.log('---------',value); // undefined
-          console.log('---------',stringValue); // ""
         control = (
             <label class="ed-checkbox">
                 <input
