@@ -31,7 +31,7 @@ export function Template({
     body = '',
     figure = '',
     textShow = true,
-    bgColor = ''
+    bgColor = '',
 }: ParallaxProps) {
     return (
         <section id={id || undefined} className="mkl-parallax" style={{background: bgColor ?? 'transparent' }}>

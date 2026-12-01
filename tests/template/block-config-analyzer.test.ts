@@ -714,6 +714,9 @@ describe('analyzeBlockConfig', () => {
             count?: number;
             title2: string;
             title3: string;
+            testArr?: string[];
+            testArr2?: string[];
+            testArr3: string[];
         }
 
         export function Template({
@@ -722,6 +725,9 @@ describe('analyzeBlockConfig', () => {
             count = 0,
             title2 = '',
             title3,
+            testArr,
+            testArr2 = ['1', '2'],
+            testArr3 = []
         }: Props) {
             return <div />;
         }
@@ -750,7 +756,88 @@ describe('analyzeBlockConfig', () => {
             title3: {
                 type: 'string',
             },
+            testArr: {
+                type: 'array',
+                items: {
+                    type: 'string'
+                },
+                optional: true
+            },
+            testArr2: {
+                type: 'array',
+                items: {
+                    type: 'string'
+                },
+                optional: true,
+                default: ['1', '2']
+            },
+            testArr3: {
+                type: 'array',
+                items: {
+                    type: 'string'
+                },
+                default: []
+            } 
         });
     });
+
+
+    it('should extract array and object defaults from destructured parameters', () => {
+        const result = analyze(`
+        interface Props {
+            tags?: string[];
+            settings?: {
+                autoplay: boolean;
+                duration: number;
+            };
+            slides?: Array<{
+                image: string;
+                visible: boolean;
+            }>;
+            empty?: {
+                autoplay?: boolean;
+                duration?: number;
+            };
+        }
+
+        export function Template({
+            tags = ['design', 'creative'],
+            settings = {
+                autoplay: true,
+                duration: 5000,
+            },
+            slides = [
+                { image: '/a.jpg', visible: true },
+                { image: '/b.jpg', visible: false },
+            ],
+            empty = {},
+        }: Props) {
+            return <div />;
+        }
+    `);
+
+        expect(result.attributes).toMatchObject({
+            tags: {
+                default: ['design', 'creative'],
+            },
+            settings: {
+                default: {
+                    autoplay: true,
+                    duration: 5000,
+                },
+            },
+            slides: {
+                default: [
+                    { image: '/a.jpg', visible: true },
+                    { image: '/b.jpg', visible: false },
+                ],
+            },
+            empty: {
+                default: {},
+            },
+        });
+    });
+
+
 
 });

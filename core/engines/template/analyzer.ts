@@ -36,6 +36,128 @@ function findTemplateDeclaration(sourceFile: SourceFile) {
     };
 }
 
+
+/**
+ * Evaluate statically supported JavaScript literals without executing code.
+ */
+function evaluateStaticDefault(
+    node: Node,
+): { supported: true; value: unknown } | { supported: false } {
+    if (Node.isParenthesizedExpression(node)) {
+        return evaluateStaticDefault(node.getExpression());
+    }
+
+    if (
+        Node.isStringLiteral(node)
+        || Node.isNoSubstitutionTemplateLiteral(node)
+        || Node.isNumericLiteral(node)
+    ) {
+        return { supported: true, value: node.getLiteralValue() };
+    }
+
+    if (node.getKind() === SyntaxKind.TrueKeyword) {
+        return { supported: true, value: true };
+    }
+
+    if (node.getKind() === SyntaxKind.FalseKeyword) {
+        return { supported: true, value: false };
+    }
+
+    if (node.getKind() === SyntaxKind.NullKeyword) {
+        return { supported: true, value: null };
+    }
+
+    if (Node.isPrefixUnaryExpression(node)) {
+        const operand = node.getOperand();
+
+        if (Node.isNumericLiteral(operand)) {
+            const value = operand.getLiteralValue();
+
+            if (node.getOperatorToken() === SyntaxKind.MinusToken) {
+                return { supported: true, value: -value };
+            }
+
+            if (node.getOperatorToken() === SyntaxKind.PlusToken) {
+                return { supported: true, value };
+            }
+        }
+
+        return { supported: false };
+    }
+
+    if (Node.isArrayLiteralExpression(node)) {
+        const result: unknown[] = [];
+
+        for (const element of node.getElements()) {
+            if (Node.isOmittedExpression(element)) {
+                result.push(null);
+                continue;
+            }
+
+            if (Node.isSpreadElement(element)) {
+                return { supported: false };
+            }
+
+            const evaluated = evaluateStaticDefault(element);
+
+            if (!evaluated.supported) {
+                return { supported: false };
+            }
+
+            result.push(evaluated.value);
+        }
+
+        return { supported: true, value: result };
+    }
+
+    if (Node.isObjectLiteralExpression(node)) {
+        const result: Record<string, unknown> = {};
+
+        for (const property of node.getProperties()) {
+            if (!Node.isPropertyAssignment(property)) {
+                return { supported: false };
+            }
+
+            const nameNode = property.getNameNode();
+
+            if (Node.isComputedPropertyName(nameNode)) {
+                return { supported: false };
+            }
+
+            let key: string;
+
+            if (Node.isIdentifier(nameNode)) {
+                key = nameNode.getText();
+            } else if (
+                Node.isStringLiteral(nameNode)
+                || Node.isNumericLiteral(nameNode)
+            ) {
+                key = String(nameNode.getLiteralValue());
+            } else {
+                return { supported: false };
+            }
+
+            const initializer = property.getInitializer();
+
+            if (!initializer) {
+                return { supported: false };
+            }
+
+            const evaluated = evaluateStaticDefault(initializer);
+
+            if (!evaluated.supported) {
+                return { supported: false };
+            }
+
+            result[key] = evaluated.value;
+        }
+
+        return { supported: true, value: result };
+    }
+
+    return { supported: false };
+}
+
 /**
  * Read a statically evaluable default value from a destructured prop.
  */
@@ -68,43 +190,11 @@ export function getTemplatePropDefault(
         return undefined;
     }
 
-    if (
-        Node.isStringLiteral(initializer)
-        || Node.isNoSubstitutionTemplateLiteral(initializer)
-    ) {
-        return initializer.getLiteralValue();
-    }
+    const evaluated = evaluateStaticDefault(initializer);
 
-    if (Node.isNumericLiteral(initializer)) {
-        return initializer.getLiteralValue();
-    }
-
-    if (initializer.getKind() === SyntaxKind.TrueKeyword) {
-        return true;
-    }
-
-    if (initializer.getKind() === SyntaxKind.FalseKeyword) {
-        return false;
-    }
-
-    if (initializer.getKind() === SyntaxKind.NullKeyword) {
-        return null;
-    }
-
-    // Support negative numeric defaults, e.g. offset = -10.
-    if (Node.isPrefixUnaryExpression(initializer)) {
-        const operand = initializer.getOperand();
-
-        if (
-            initializer.getOperatorToken() === SyntaxKind.MinusToken
-            && Node.isNumericLiteral(operand)
-        ) {
-            return -operand.getLiteralValue();
-        }
-    }
-
-    return undefined;
+    return evaluated.supported ? evaluated.value : undefined;
 }
+
 
 
 /**
