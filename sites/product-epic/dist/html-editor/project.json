@@ -1,0 +1,805 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "name": "epic-finale",
+      "title": "Epic finale",
+      "manifest": {
+        "name": "epic-finale",
+        "title": "Epic Finale & Specifications",
+        "category": "closing-section",
+        "entry": "./index.ts",
+        "template": "./template.tsx",
+        "style": "./style.css",
+        "controller": "./controller.ts",
+        "exports": [
+          "EpicFinale",
+          "mount",
+          "manifest"
+        ]
+      },
+      "config": {
+        "name": "epic-finale",
+        "attributes": {
+          "id": {
+            "type": "string",
+            "default": "ch8",
+            "optional": true
+          },
+          "specsId": {
+            "type": "string",
+            "default": "specs",
+            "optional": true
+          },
+          "finisTitle": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "finisSubtitle": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "frescoImageUrl": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "kicker": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "heading": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "price": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "priceNote": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "primaryCtaText": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "secondaryCtaText": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "secondaryCtaHref": {
+            "type": "string",
+            "default": "#specs",
+            "optional": true
+          },
+          "specs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                }
+              }
+            },
+            "default": [],
+            "optional": true
+          },
+          "approvalNote": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "footerLatin": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "footerTagline": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "epic-hero",
+      "title": "Epic hero",
+      "manifest": {
+        "name": "epic-hero",
+        "title": "Epic Hero Section",
+        "category": "hero",
+        "entry": "./index.ts",
+        "template": "./template.tsx",
+        "style": "./style.css",
+        "controller": "./controller.ts",
+        "exports": [
+          "EpicHero",
+          "mount",
+          "manifest"
+        ]
+      },
+      "config": {
+        "name": "epic-hero",
+        "attributes": {
+          "id": {
+            "type": "string",
+            "default": "top",
+            "optional": true
+          },
+          "latinMotto": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "titlePrimary": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "titleSecondary": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "subtitle": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "specLine": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "scrollHintText": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "epic-modal",
+      "title": "Epic modal",
+      "manifest": {
+        "name": "epic-modal",
+        "title": "Epic Reservation Modal & Toast",
+        "category": "overlay",
+        "entry": "./index.ts",
+        "template": "./template.tsx",
+        "style": "./style.css",
+        "controller": "./controller.ts",
+        "exports": [
+          "EpicModal",
+          "mount",
+          "manifest"
+        ]
+      },
+      "config": {
+        "name": "epic-modal",
+        "attributes": {
+          "latinHeader": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "heading": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "description": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "nameLabel": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "namePlaceholder": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "emailLabel": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "emailPlaceholder": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "submitText": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "epic-narrative",
+      "title": "Epic narrative",
+      "manifest": {
+        "name": "epic-narrative",
+        "title": "Epic Narrative Chapter",
+        "category": "content-section",
+        "entry": "./index.ts",
+        "template": "./template.tsx",
+        "style": "./style.css",
+        "controller": "./controller.ts",
+        "exports": [
+          "EpicNarrative",
+          "mount",
+          "manifest"
+        ]
+      },
+      "config": {
+        "name": "epic-narrative",
+        "attributes": {
+          "id": {
+            "type": "string"
+          },
+          "chapterClass": {
+            "type": "string",
+            "enum": [
+              "ch1",
+              "ch2",
+              "ch3",
+              "ch4",
+              "ch5",
+              "ch6",
+              "ch7"
+            ]
+          },
+          "layout": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "split-plate",
+              "blueprint",
+              "arena-dual"
+            ],
+            "default": "standard",
+            "optional": true
+          },
+          "watermark": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "kicker": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "heading": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "body": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "stats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number"
+                },
+                "unit": {
+                  "type": "string"
+                }
+              }
+            },
+            "default": [],
+            "optional": true
+          },
+          "captionNote": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "blueprintLabels": {
+            "type": "object",
+            "properties": {
+              "dimWidth": {
+                "type": "string",
+                "optional": true
+              },
+              "dimHeight": {
+                "type": "string",
+                "optional": true
+              },
+              "lensSpec": {
+                "type": "string",
+                "optional": true
+              },
+              "part1": {
+                "type": "string",
+                "optional": true
+              },
+              "part2": {
+                "type": "string",
+                "optional": true
+              },
+              "part3": {
+                "type": "string",
+                "optional": true
+              },
+              "detailLabel": {
+                "type": "string",
+                "optional": true
+              },
+              "titleBlock1": {
+                "type": "string",
+                "optional": true
+              },
+              "titleBlock2": {
+                "type": "string",
+                "optional": true
+              },
+              "titleBlock3": {
+                "type": "string",
+                "optional": true
+              },
+              "figCaption": {
+                "type": "string",
+                "optional": true
+              }
+            },
+            "default": {},
+            "optional": true
+          },
+          "arenaActs": {
+            "type": "object",
+            "properties": {
+              "__@unscopables@79": {
+                "type": "object",
+                "properties": {
+                  "length": {
+                    "type": "number",
+                    "optional": true
+                  }
+                }
+              }
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "epic-nav",
+      "title": "Epic nav",
+      "manifest": {
+        "name": "epic-nav",
+        "title": "Epic Top Navigation",
+        "category": "navigation",
+        "entry": "./index.ts",
+        "template": "./template.tsx",
+        "style": "./style.css",
+        "controller": "./controller.ts",
+        "exports": [
+          "EpicNav",
+          "mount",
+          "manifest"
+        ]
+      },
+      "config": {
+        "name": "epic-nav",
+        "attributes": {
+          "brandMain": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "brandSub": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "brandHref": {
+            "type": "string",
+            "default": "#top",
+            "optional": true
+          },
+          "solidThresholdPx": {
+            "type": "number",
+            "optional": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            },
+            "default": [],
+            "optional": true
+          },
+          "ctaText": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "epic-stage",
+      "title": "Epic stage",
+      "manifest": {
+        "name": "epic-stage",
+        "title": "Epic Picture-in-Picture Stage",
+        "category": "interactive-stage",
+        "entry": "./index.ts",
+        "template": "./template.tsx",
+        "style": "./style.css",
+        "controller": "./controller.ts",
+        "scriptsDir": "./_scripts",
+        "exports": [
+          "EpicStage",
+          "mount",
+          "manifest"
+        ]
+      },
+      "config": {
+        "name": "epic-stage",
+        "attributes": {
+          "loaderText": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "initialFrameLabel": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "invertedFrameLabel": {
+            "type": "string",
+            "optional": true
+          },
+          "invalidEmailMessage": {
+            "type": "string",
+            "optional": true
+          },
+          "successToastMessage": {
+            "type": "string",
+            "optional": true
+          }
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "home.html",
+      "blocks": [
+        {
+          "id": "epic-stage-001",
+          "name": "epic-stage",
+          "attributes": {
+            "loaderText": "ROMA AETERNA",
+            "initialFrameLabel": "MVNDVS — THE PANTHEON",
+            "invertedFrameLabel": "THE WORLD YOU LEFT",
+            "invalidEmailMessage": "The eagle needs a valid address.",
+            "successToastMessage": "Engraved in the rolls of the Empire · GRATIAS TIBI"
+          },
+          "slots": {
+            "frameLabels": {
+              "top": "MVNDVS — THE PANTHEON",
+              "ch1": "TABVLA I — THE EYE",
+              "ch2": "TABVLA II — NEURAL RENDERING",
+              "ch3": "TABVLA III — TOUCH & SOUND",
+              "ch4": "TABVLA IV — THE DRAFTING",
+              "ch5": "TABVLA V — THE LAUREL",
+              "ch6": ""
+            }
+          }
+        },
+        {
+          "id": "epic-nav-001",
+          "name": "epic-nav",
+          "attributes": {
+            "brandMain": "Makelier",
+            "brandSub": "",
+            "brandHref": "#top",
+            "solidThresholdPx": 60,
+            "links": [
+              {
+                "label": "NARRATIVE",
+                "href": "#ch1"
+              },
+              {
+                "label": "SPECS",
+                "href": "#specs"
+              }
+            ],
+            "ctaText": "RESERVE"
+          }
+        },
+        {
+          "id": "epic-hero-001",
+          "name": "epic-hero",
+          "attributes": {
+            "id": "top",
+            "latinMotto": "EX MARMORE · IN AETERNVM",
+            "titlePrimary": "OCVLUS",
+            "titleSecondary": "IMPERIVM",
+            "subtitle": "THE EYE OF THE EMPIRE · NEURAL HEADSET",
+            "specLine": "DUAL 8K · 120 HZ · HAPTIC CROWN · SPATIAL SOUND",
+            "scrollHintText": "DESCEND THE SAGA"
+          }
+        },
+        {
+          "id": "epic-narrative-001",
+          "name": "epic-narrative",
+          "attributes": {
+            "id": "ch1",
+            "chapterClass": "ch1",
+            "layout": "standard",
+            "watermark": "I",
+            "kicker": "I · OCVLVS — THE EYE",
+            "heading": "To see, is to exist.",
+            "body": "The Romans left one eye eternally open in the dome of the Pantheon, making light the temple's only god. Two thousand years later we cast that eye into a shape you can wear — not a screen, but a door into another Rome.",
+            "stats": [
+              {
+                "value": 210,
+                "unit": "° FIELD OF VIEW"
+              },
+              {
+                "value": 8,
+                "unit": "K PER EYE"
+              }
+            ],
+            "captionNote": "",
+            "blueprintLabels": {}
+          }
+        },
+        {
+          "id": "epic-narrative-002",
+          "name": "epic-narrative",
+          "attributes": {
+            "id": "ch2",
+            "chapterClass": "ch2",
+            "layout": "split-plate",
+            "watermark": "II",
+            "kicker": "II · RENDERE — NEURAL RENDERING",
+            "heading": "Every frame, a fresco.",
+            "body": "Foveated rendering lets compute behave like candlelight — it illuminates only where you gaze. Wherever the pupil turns, the marble is carved to meet it. One hundred and twenty times a second, and not one frame profaned.",
+            "stats": [
+              {
+                "value": 120,
+                "unit": "HZ REFRESH"
+              },
+              {
+                "value": 12,
+                "unit": "MS LATENCY"
+              }
+            ],
+            "captionNote": "",
+            "blueprintLabels": {}
+          }
+        },
+        {
+          "id": "epic-narrative-003",
+          "name": "epic-narrative",
+          "attributes": {
+            "id": "ch3",
+            "chapterClass": "ch3",
+            "layout": "standard",
+            "watermark": "III",
+            "kicker": "III · SENSVS — TOUCH & SOUND",
+            "heading": "Let the wind pass through your shield.",
+            "body": "Beneath the imperial-red cushion sleep sixty-four pressure cells: the shock of sword on shield climbs from your temples down your spine. The spatial soundscape lets a whisper arrive from any bench of the Colosseum — every direction you hear is a real direction.",
+            "stats": [
+              {
+                "value": 64,
+                "unit": "HAPTIC CELLS"
+              },
+              {
+                "value": 360,
+                "unit": "° SOUNDSCAPE"
+              }
+            ],
+            "captionNote": "",
+            "blueprintLabels": {}
+          }
+        },
+        {
+          "id": "epic-narrative-004",
+          "name": "epic-narrative",
+          "attributes": {
+            "id": "ch4",
+            "chapterClass": "ch4",
+            "layout": "blueprint",
+            "watermark": "IV",
+            "kicker": "IV · CONSCRIBERE — THE DRAFTING",
+            "heading": "Every empire begins as a line.",
+            "body": "",
+            "stats": [],
+            "captionNote": "FOGLIVS I · THE DRAFTING OF THE EYE",
+            "blueprintLabels": {
+              "dimWidth": "188 MM",
+              "dimHeight": "112 MM",
+              "lensSpec": "OCVLVS · 52 MM",
+              "part1": "I · AVREVM RING",
+              "part2": "II · PVLPVIS TACTVA",
+              "part3": "III · CORONA",
+              "detailLabel": "DETAIL A · II:I",
+              "titleBlock1": "OCVLVS IMPERIVM",
+              "titleBlock2": "FOGLIVS I — MACHINA VISIONIS",
+              "titleBlock3": "SCALA I:II · MMXXV",
+              "figCaption": "fig. i. — drawn by the light of a single candle"
+            }
+          }
+        },
+        {
+          "id": "epic-narrative-005",
+          "name": "epic-narrative",
+          "attributes": {
+            "id": "ch5",
+            "chapterClass": "ch5",
+            "layout": "standard",
+            "watermark": "V",
+            "kicker": "V · RECOMPOSITIO — THE LAUREL",
+            "heading": "Lines remember another shape.",
+            "body": "The wireframe exhales and recombines itself — piece by piece, stroke by stroke — into a second design: OCVLVS LAUREA, worn like a wreath of victory.",
+            "stats": [],
+            "captionNote": "OCVLUS LAUREA · fig. ii. — assemblage in light",
+            "blueprintLabels": {}
+          }
+        },
+        {
+          "id": "epic-narrative-006",
+          "name": "epic-narrative",
+          "attributes": {
+            "id": "ch6",
+            "chapterClass": "ch6",
+            "layout": "arena-dual",
+            "watermark": "VI",
+            "kicker": "",
+            "heading": "",
+            "body": "",
+            "stats": [],
+            "captionNote": "",
+            "blueprintLabels": {},
+            "arenaActs": [
+              {
+                "sub": "CROSS THE THRESHOLD",
+                "title": "THROUGH THE EYE",
+                "footer": "THE SAND · THE CANDLES · THE RIVER FOG"
+              },
+              {
+                "sub": "A FOURTH ROME, BUILT OF LIGHT",
+                "title": "THE COLOSSEUM OF MINDS",
+                "footer": "WHERE EVERY VISITOR IS BOTH GLADIATOR AND GOD"
+              }
+            ]
+          }
+        },
+        {
+          "id": "epic-narrative-007",
+          "name": "epic-narrative",
+          "attributes": {
+            "id": "ch7",
+            "chapterClass": "ch7",
+            "layout": "standard",
+            "watermark": "VII",
+            "kicker": "VII · INVERSIO — THE INVERSION",
+            "heading": "You are inside the picture now.",
+            "body": "The gallery you left behind drifts past like a framed relic — proof that worlds can be worn both ways. Drag it, if you doubt it is real. Around you, the hours themselves orbit the arena in gilded numerals, and the great eye above blinks — slowly — as if memorising your face.",
+            "stats": [],
+            "captionNote": "",
+            "blueprintLabels": {}
+          }
+        },
+        {
+          "id": "epic-finale-001",
+          "name": "epic-finale",
+          "attributes": {
+            "id": "ch8",
+            "specsId": "specs",
+            "finisTitle": "FINIS.",
+            "finisSubtitle": "THE EYE CLOSES · THE GAMES BEGIN",
+            "frescoImageUrl": "./assets/images/paper.jpg",
+            "kicker": "VIII · GLADIVS — THE MUSTER",
+            "heading": "Arm your legion.",
+            "price": "$ 1,199",
+            "priceNote": "STRUCK BY THE IMPERIAL MINT · MMXXV · AUTUMN",
+            "primaryCtaText": "ENGRAVE A PRE-ORDER",
+            "secondaryCtaText": "REVIEW THE SPECS",
+            "secondaryCtaHref": "#specs",
+            "specs": [
+              {
+                "key": "FIELD OF VIEW",
+                "value": "210°"
+              },
+              {
+                "key": "RESOLUTION",
+                "value": "DUAL 3840 × 2160"
+              },
+              {
+                "key": "REFRESH",
+                "value": "120 Hz"
+              },
+              {
+                "key": "MOTION LATENCY",
+                "value": "12 ms"
+              },
+              {
+                "key": "WEIGHT",
+                "value": "488 g"
+              },
+              {
+                "key": "HAPTICS",
+                "value": "64 CELLS"
+              },
+              {
+                "key": "SOUNDSCAPE",
+                "value": "360°"
+              },
+              {
+                "key": "TRACKING",
+                "value": "FULL-BODY · 10 PT"
+              }
+            ],
+            "approvalNote": "MACHINA VISIONIS · APPROVED BY THE SENATE OF PLAY",
+            "footerLatin": "SENATVS · POPVLVSQVE · GAMERQVE",
+            "footerTagline": "Rome was not built in a day — nor seen in one glance."
+          },
+          "slots": {
+            "footerCopyright": {
+              "$html": "© 2026 <a href=\"https://makelier.com\" target=\"_blank\">Makelier</a>."
+            }
+          }
+        },
+        {
+          "id": "epic-modal-001",
+          "name": "epic-modal",
+          "attributes": {
+            "latinHeader": "SACRAMENTVM",
+            "heading": "Engrave your name",
+            "description": "No deposit required. On the day of release, the Imperial Mint will send word by eagle.",
+            "nameLabel": "NAME",
+            "namePlaceholder": "Gaius Julius",
+            "emailLabel": "WORD BY EAGLE (EMAIL)",
+            "emailPlaceholder": "name@roma.im",
+            "submitText": "SUBMIT THE ENGRAVING"
+          }
+        }
+      ]
+    }
+  ]
+}

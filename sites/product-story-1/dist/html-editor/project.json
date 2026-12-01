@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "name": "hero-parallax",
+      "title": "Hero parallax",
+      "manifest": {
+        "name": "hero-parallax",
+        "slug": "hero-parallax",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Hero section with dual-layer parallax terrain masking the deck and typewriter headline.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "hero-parallax",
+        "attributes": {}
+      }
+    },
+    {
+      "name": "metrics-counter",
+      "title": "Metrics counter",
+      "manifest": {
+        "name": "metrics-counter",
+        "slug": "metrics-counter",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Animated count-up and scale-pop telemetry counters for key deck metrics.",
+        "dependencies": {
+          "gsap": "^3.15.1"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "metrics-counter",
+        "attributes": {}
+      }
+    },
+    {
+      "name": "preorder-cta",
+      "title": "Preorder cta",
+      "manifest": {
+        "name": "preorder-cta",
+        "slug": "preorder-cta",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Limited edition deck width selector and pre-order reservation module.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "preorder-cta",
+        "attributes": {}
+      }
+    },
+    {
+      "name": "smooth-scroller",
+      "title": "Smooth scroller",
+      "manifest": {
+        "name": "smooth-scroller",
+        "slug": "smooth-scroller",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Damped inertial smooth scrolling controller.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "smooth-scroller",
+        "attributes": {}
+      }
+    },
+    {
+      "name": "spec-accordion",
+      "title": "Spec accordion",
+      "manifest": {
+        "name": "spec-accordion",
+        "slug": "spec-accordion",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Smooth expand/collapse accordion for technical specs and pre-order FAQs.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "spec-accordion",
+        "attributes": {}
+      }
+    },
+    {
+      "name": "story-nav",
+      "title": "Story nav",
+      "manifest": {
+        "name": "story-nav",
+        "slug": "story-nav",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Top timeline progress bar and chapter navigation.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "story-nav",
+        "attributes": {}
+      }
+    },
+    {
+      "name": "velocity-showcase",
+      "title": "Velocity showcase",
+      "manifest": {
+        "name": "velocity-showcase",
+        "slug": "velocity-showcase",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Horizontal scroll gallery with scroll-velocity-driven horizontal motion blur and skew.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "velocity-showcase",
+        "attributes": {}
+      }
+    },
+    {
+      "name": "viewer-360",
+      "title": "Viewer 360",
+      "manifest": {
+        "name": "viewer-360",
+        "slug": "viewer-360",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Interactive 360-degree Three.js 3D skateboard showcase with drag orbit, auto-spin, and camera presets.",
+        "dependencies": {
+          "three": "^0.177.0"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "viewer-360",
+        "attributes": {
+          "modelUrl": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "deckTexture": {
+            "type": "string",
+            "default": "./assets/3d/demo-deck-graphic.png",
+            "optional": true
+          },
+          "gripTexture": {
+            "type": "string",
+            "default": "./assets/3d/demo-grip-tape.png",
+            "optional": true
+          },
+          "carbonTexture": {
+            "type": "string",
+            "default": "./assets/3d/demo-carbon-map.png",
+            "optional": true
+          },
+          "useDemoGlb": {
+            "type": "boolean",
+            "default": false,
+            "optional": true
+          }
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "home.html",
+      "blocks": [
+        {
+          "id": "smooth-scroller-001",
+          "name": "smooth-scroller",
+          "attributes": {}
+        },
+        {
+          "id": "story-nav-001",
+          "name": "story-nav",
+          "attributes": {}
+        },
+        {
+          "id": "hero-parallax-001",
+          "name": "hero-parallax",
+          "attributes": {}
+        },
+        {
+          "id": "viewer-360-001",
+          "name": "viewer-360",
+          "attributes": {
+            "modelUrl": "",
+            "deckTexture": "./assets/3d/demo-deck-graphic.png",
+            "gripTexture": "./assets/3d/demo-grip-tape.png",
+            "carbonTexture": "./assets/3d/demo-carbon-map.png",
+            "useDemoGlb": false
+          }
+        },
+        {
+          "id": "metrics-counter-001",
+          "name": "metrics-counter",
+          "attributes": {}
+        },
+        {
+          "id": "velocity-showcase-001",
+          "name": "velocity-showcase",
+          "attributes": {}
+        },
+        {
+          "id": "spec-accordion-001",
+          "name": "spec-accordion",
+          "attributes": {}
+        },
+        {
+          "id": "preorder-cta-001",
+          "name": "preorder-cta",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

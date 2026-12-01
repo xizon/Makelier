@@ -1,0 +1,922 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "name": "carousel",
+      "title": "Carousel",
+      "manifest": {
+        "name": "carousel",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "A reusable carousel supporting text, HTML, SVG, images, autoplay, navigation dots, and draggable interactions.",
+        "dependencies": {
+          "gsap": "^3.15.1"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "carousel",
+        "attributes": {
+          "autoplay": {
+            "type": "boolean",
+            "default": true,
+            "optional": true
+          },
+          "interval": {
+            "type": "number",
+            "default": 3000,
+            "optional": true
+          },
+          "initialIndex": {
+            "type": "number",
+            "default": 0,
+            "optional": true
+          },
+          "showDots": {
+            "type": "boolean",
+            "default": true,
+            "optional": true
+          },
+          "draggable": {
+            "type": "boolean",
+            "default": true,
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "footer",
+      "title": "Footer",
+      "manifest": {
+        "name": "footer",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "A full-height footer with a decorative orbit.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "footer",
+        "attributes": {
+          "eyebrow": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "title": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            },
+            "default": [],
+            "optional": true
+          },
+          "copyright": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "hero-3d",
+      "title": "Hero 3d",
+      "manifest": {
+        "name": "hero-3d",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Full-viewport hero: an iridescent torus knot in a particle field that throws color ripples from the pointer, plus a scroll cue.",
+        "dependencies": {
+          "gsap": "^3.15.1",
+          "three": "^0.177.0"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "hero-3d",
+        "attributes": {
+          "eyebrow": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "title": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "accent": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "description": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "nextLabel": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "nextSelector": {
+            "type": "string",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "logo",
+      "title": "Logo",
+      "manifest": {
+        "name": "logo",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Brand mark with a theme option for light backgrounds.",
+        "dependencies": {
+          "gsap": "^3.15.1"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "logo",
+        "attributes": {
+          "theme": {
+            "type": "string",
+            "optional": true
+          },
+          "highlight": {
+            "type": "string",
+            "default": "rgb(236, 27, 111)",
+            "optional": true
+          },
+          "link": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "pjax": {
+            "type": "boolean",
+            "default": false,
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "parallax",
+      "title": "Parallax",
+      "manifest": {
+        "name": "parallax",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Scroll-based parallax image experience",
+        "dependencies": {},
+        "assets": [
+          "./assets/images/parallax-bg.jpg"
+        ]
+      },
+      "config": {
+        "name": "parallax",
+        "attributes": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "image": {
+            "type": "image",
+            "label": "Select background image",
+            "help": "The image will be used as the background for the parallax effect. It is recommended to use a high-resolution image for best results.",
+            "default": "",
+            "optional": true
+          },
+          "imageAlt": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "eyebrow": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "title": {
+            "type": "string",
+            "default": "Title Here",
+            "optional": true
+          },
+          "body": {
+            "type": "html",
+            "default": "",
+            "optional": true
+          },
+          "figure": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "textShow": {
+            "type": "boolean",
+            "default": true,
+            "optional": true
+          },
+          "bgColor": {
+            "type": "color",
+            "default": "",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "photo-scatter",
+      "title": "Photo scatter",
+      "manifest": {
+        "name": "photo-scatter",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Displays a scattered photo board with up to seven positioned tiles. ",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "photo-scatter",
+        "attributes": {
+          "title": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "description": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "tiles": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "color": {
+                  "type": "string"
+                },
+                "src": {
+                  "type": "string",
+                  "optional": true
+                },
+                "alt": {
+                  "type": "string",
+                  "optional": true
+                },
+                "depth": {
+                  "type": "number",
+                  "optional": true
+                },
+                "shift": {
+                  "type": "number",
+                  "optional": true
+                },
+                "label": {
+                  "type": "string",
+                  "optional": true
+                }
+              }
+            },
+            "default": [],
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "pricing-cards",
+      "title": "Pricing cards",
+      "manifest": {
+        "name": "pricing-cards",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Pricing cards that enter in sequence when the grid reaches the viewport",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "pricing-cards",
+        "attributes": {
+          "kicker": {
+            "type": "string",
+            "optional": true
+          },
+          "title": {
+            "type": "string",
+            "optional": true
+          },
+          "description": {
+            "type": "string",
+            "optional": true
+          },
+          "plans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "price": {
+                  "type": "string"
+                },
+                "cadence": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "features": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "action": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                },
+                "featured": {
+                  "type": "boolean",
+                  "optional": true
+                }
+              }
+            },
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "primary-menu",
+      "title": "Primary menu",
+      "manifest": {
+        "name": "primary-menu",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Compact primary navigation.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "primary-menu",
+        "attributes": {
+          "theme": {
+            "type": "string",
+            "default": "dark",
+            "optional": true
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "newWindow": {
+                  "type": "boolean",
+                  "optional": true
+                },
+                "active": {
+                  "type": "boolean",
+                  "optional": true
+                }
+              }
+            },
+            "optional": true
+          },
+          "className": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "offsetTarget": {
+            "type": "string",
+            "optional": true
+          },
+          "offset": {
+            "type": "number",
+            "default": 0,
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "product-scroll",
+      "title": "Product scroll",
+      "manifest": {
+        "name": "product-scroll",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Scroll-driven product storytelling section",
+        "dependencies": {
+          "gsap": "^3.15.1"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "product-scroll",
+        "attributes": {
+          "title": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "accent": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "description": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "scene-item",
+      "title": "Scene item",
+      "manifest": {
+        "name": "scene-item",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "One stacked frame inside Scenes",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "scene-item",
+        "attributes": {
+          "children": {
+            "type": "html",
+            "optional": true
+          },
+          "id": {
+            "type": "string",
+            "optional": true
+          },
+          "coveredOpacity": {
+            "type": "number",
+            "optional": true
+          },
+          "coverOffset": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "scenes",
+      "title": "Scenes",
+      "manifest": {
+        "name": "scenes",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Scroll cover between SceneItem children, at least half a viewport",
+        "dependencies": {
+          "gsap": "^3.15.1"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "scenes",
+        "attributes": {
+          "children": {
+            "type": "html",
+            "optional": true
+          },
+          "coveredOpacity": {
+            "type": "number",
+            "default": 0.4,
+            "optional": true
+          },
+          "coverOffset": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "default": "50vh",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "text-reveal",
+      "title": "Text reveal",
+      "manifest": {
+        "name": "text-reveal",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Animated text reveal component",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "text-reveal",
+        "attributes": {
+          "headline": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "subline": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "note": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "text-shimmer",
+      "title": "Text shimmer",
+      "manifest": {
+        "name": "text-shimmer",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Inline wrapper that applies an animated shimmer to its child text.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "text-shimmer",
+        "attributes": {
+          "children": {
+            "type": "html",
+            "optional": true
+          }
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "home.html",
+      "blocks": [
+        {
+          "id": "primary-menu-001",
+          "name": "primary-menu",
+          "attributes": {
+            "theme": "dark",
+            "links": [
+              {
+                "href": "#home",
+                "page": "home",
+                "label": "Home"
+              },
+              {
+                "href": "#about",
+                "page": "about",
+                "label": "About"
+              },
+              {
+                "href": "#projects",
+                "page": "projects",
+                "label": "Projects"
+              },
+              {
+                "href": "#pricing",
+                "page": "pricing",
+                "label": "Pricing"
+              },
+              {
+                "href": "#gallery",
+                "page": "gallery",
+                "label": "Gallery"
+              },
+              {
+                "href": "#product",
+                "page": "product",
+                "label": "Product"
+              },
+              {
+                "href": "#contact",
+                "page": "contact",
+                "label": "Contact"
+              }
+            ],
+            "className": "",
+            "offset": 0
+          }
+        },
+        {
+          "id": "logo-001",
+          "name": "logo",
+          "attributes": {
+            "highlight": "rgb(236, 27, 111)",
+            "link": "./home.html",
+            "pjax": false
+          }
+        },
+        {
+          "id": "hero-3d-001",
+          "name": "hero-3d",
+          "attributes": {
+            "eyebrow": "Full-stack developer",
+            "title": "I build the product",
+            "accent": "from the pixel to the process.",
+            "description": "Interface, application, and infrastructure. Motion belongs to the work, not a coat of paint added at the end.",
+            "nextLabel": "Scroll",
+            "nextSelector": "#about"
+          }
+        },
+        {
+          "id": "scene-item-001",
+          "name": "scene-item",
+          "attributes": {
+            "id": "home"
+          },
+          "slots": {
+            "children": {
+              "$html": "<section data-component=\"hero-3d\" class=\"mkl-hero\" data-next=\"#about\"><canvas class=\"mkl-hero__canvas\" aria-hidden=\"true\"></canvas><div class=\"mkl-hero__rail\" aria-hidden=\"true\"></div><div class=\"mkl-hero__cross\" aria-hidden=\"true\"></div><div class=\"mkl-hero__copy\"><p class=\"mkl-hero__eyebrow\"><span class=\"mkl-hero__pip\" aria-hidden=\"true\"></span>Full-stack developer</p><h1 class=\"mkl-hero__title\">I build the product<span class=\"mkl-hero__accent\">from the pixel to the process.</span></h1><p class=\"mkl-hero__description\">Interface, application, and infrastructure. Motion belongs to the work, not a coat of paint added at the end.</p></div><button class=\"mkl-hero__next\" type=\"button\" data-scroll-next><span class=\"mkl-hero__next-label\">Scroll</span><span class=\"mkl-hero__next-arrow\" aria-hidden=\"true\"></span></button></section>"
+            }
+          }
+        },
+        {
+          "id": "parallax-001",
+          "name": "parallax",
+          "attributes": {
+            "id": "",
+            "image": "./assets/images/parallax-bg.jpg",
+            "imageAlt": "",
+            "eyebrow": "01 — Portrait",
+            "title": "A long attention span for short, exact interfaces",
+            "body": "People arrive asking for a page. They leave with the system around it: templates, data, deployment, and the small interactions a visitor actually feels. I like work that is quiet in the hand and precise in the code.",
+            "figure": "Fig. 01",
+            "textShow": true,
+            "bgColor": ""
+          }
+        },
+        {
+          "id": "scene-item-002",
+          "name": "scene-item",
+          "attributes": {
+            "id": "about",
+            "coveredOpacity": 0.35
+          },
+          "slots": {
+            "children": {
+              "$html": "<section data-component=\"parallax\" class=\"mkl-parallax\"><div class=\"mkl-parallax__frame\"><img class=\"mkl-parallax__media\" data-parallax=\"1.2\" src=\"./assets/images/parallax-bg.jpg\" alt/><div class=\"mkl-parallax__scrim\" aria-hidden=\"true\"></div></div><div class=\"mkl-parallax__copy\"><p class=\"mkl-parallax__eyebrow\">01 — Portrait</p><h2 class=\"mkl-parallax__title\"><span data-component=\"text-shimmer\" class=\"mkl-text-shimmer\">A long attention span for short, exact interfaces</span></h2><span class=\"mkl-parallax__rule\" aria-hidden=\"true\"></span><p class=\"mkl-parallax__body\">People arrive asking for a page. They leave with the system around it: templates, data, deployment, and the small interactions a visitor actually feels. I like work that is quiet in the hand and precise in the code.</p></div><span class=\"mkl-parallax__index\" aria-hidden=\"true\">Fig. 01</span></section>"
+            }
+          }
+        },
+        {
+          "id": "text-reveal-001",
+          "name": "text-reveal",
+          "attributes": {
+            "headline": "Using",
+            "subline": "HTML, TypeScript, Tailwind CSS, and vanilla CSS.",
+            "note": "The build outputs standalone HTML pages and assets, ready for direct deployment or integration into any tech stack, including PHP, Java, WordPress, and Next.js."
+          },
+          "slots": {
+            "slides": [
+              {
+                "$html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">HTML</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">template.tsx</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"12px\" fill=\"#dbe4f0\"><text x=\"20\" y=\"82\"><tspan fill=\"#c792ea\">export function</tspan> <tspan fill=\"#82aaff\">Template</tspan>() {</text><text x=\"38\" y=\"104\"><tspan fill=\"#c792ea\">return</tspan> (</text><text x=\"56\" y=\"126\">&lt;<tspan fill=\"#82aaff\">div</tspan> <tspan fill=\"#f78c6c\">className</tspan>=<tspan fill=\"#c3e88d\">&quot;mkl-card&quot;</tspan>></text><text x=\"74\" y=\"148\">&lt;<tspan fill=\"#82aaff\">img</tspan> <tspan fill=\"#f78c6c\">src</tspan>=<tspan fill=\"#c3e88d\">&quot;/images/product.jpg&quot;</tspan> <tspan fill=\"#f78c6c\">alt</tspan>=<tspan fill=\"#c3e88d\">&quot;&quot;</tspan> /></text><text x=\"74\" y=\"170\">&lt;<tspan fill=\"#82aaff\">h3</tspan>>Product Name&lt;/<tspan fill=\"#82aaff\">h3</tspan>></text><text x=\"74\" y=\"192\">&lt;<tspan fill=\"#82aaff\">p</tspan>>Hello World!&lt;/<tspan fill=\"#82aaff\">p</tspan>></text><text x=\"74\" y=\"214\">&lt;<tspan fill=\"#82aaff\">button</tspan> <tspan fill=\"#f78c6c\">type</tspan>=<tspan fill=\"#c3e88d\">&quot;button&quot;</tspan></text><text x=\"92\" y=\"236\"><tspan fill=\"#f78c6c\">id</tspan>=<tspan fill=\"#c3e88d\">&quot;mkl-card-btn&quot;</tspan>>Explore&lt;/<tspan fill=\"#82aaff\">button</tspan>></text><text x=\"56\" y=\"258\">&lt;/<tspan fill=\"#82aaff\">div</tspan>></text><text x=\"38\" y=\"280\">);</text><text x=\"20\" y=\"302\">}</text></g></g></svg>"
+              },
+              {
+                "$html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">CSS</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">style.css</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"12px\" fill=\"#dbe4f0\"><text x=\"20\" y=\"82\"><tspan fill=\"#f78c6c\">.mkl-card</tspan> {</text><text x=\"38\" y=\"104\"><tspan fill=\"#82aaff\">padding</tspan>: <tspan fill=\"#c3e88d\">24px</tspan>;</text><text x=\"38\" y=\"126\"><tspan fill=\"#82aaff\">border-radius</tspan>: <tspan fill=\"#c3e88d\">16px</tspan>;</text><text x=\"38\" y=\"148\"><tspan fill=\"#82aaff\">background</tspan>: <tspan fill=\"#c3e88d\">white</tspan>;</text><text x=\"38\" y=\"192\"><tspan fill=\"#82aaff\">img</tspan> {</text><text x=\"56\" y=\"214\"><tspan fill=\"#82aaff\">width</tspan>: <tspan fill=\"#c3e88d\">100%</tspan>;</text><text x=\"38\" y=\"236\">}</text><text x=\"20\" y=\"258\">}</text></g></g></svg>"
+              },
+              {
+                "$html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">JS</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">controller.ts</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"11px\" fill=\"#dbe4f0\"><text x=\"16\" y=\"78\"><tspan fill=\"#c792ea\">import</tspan> { gsap } <tspan fill=\"#c792ea\">from</tspan> <tspan fill=\"#c3e88d\">'gsap'</tspan>;</text><text x=\"16\" y=\"98\"><tspan fill=\"#c792ea\">export function</tspan> <tspan fill=\"#82aaff\">mount</tspan>(element: HTMLElement | <tspan fill=\"#c792ea\">null</tspan>) {</text><text x=\"34\" y=\"118\"><tspan fill=\"#c792ea\">if</tspan> (!element) <tspan fill=\"#c792ea\">return</tspan>;</text><text x=\"34\" y=\"158\"><tspan fill=\"#c792ea\">const</tspan> button = element.<tspan fill=\"#82aaff\">querySelector</tspan>(<tspan fill=\"#c3e88d\">'#mkl-card-btn'</tspan>);</text><text x=\"34\" y=\"178\"><tspan fill=\"#c792ea\">const</tspan> onClick = () => {</text><text x=\"52\" y=\"198\">gsap.<tspan fill=\"#82aaff\">to</tspan>(element, { <tspan fill=\"#f78c6c\">scale</tspan>: <tspan fill=\"#c3e88d\">1.03</tspan>, <tspan fill=\"#f78c6c\">duration</tspan>: <tspan fill=\"#c3e88d\">0.3</tspan>,</text><text x=\"52\" y=\"218\"><tspan fill=\"#f78c6c\">yoyo</tspan>: <tspan fill=\"#c792ea\">true</tspan>, <tspan fill=\"#f78c6c\">repeat</tspan>: <tspan fill=\"#c3e88d\">1</tspan>});</text><text x=\"34\" y=\"238\">};</text><text x=\"34\" y=\"278\">button?.<tspan fill=\"#82aaff\">addEventListener</tspan>(<tspan fill=\"#c3e88d\">'click'</tspan>, onClick);</text><text x=\"34\" y=\"298\"><tspan fill=\"#c792ea\">return</tspan> () => {</text><text x=\"52\" y=\"318\">button?.<tspan fill=\"#82aaff\">removeEventListener</tspan>(<tspan fill=\"#c3e88d\">'click'</tspan>, onClick);</text><text x=\"34\" y=\"338\">};</text><text x=\"16\" y=\"358\">}</text></g></g></svg>"
+              }
+            ]
+          }
+        },
+        {
+          "id": "scene-item-003",
+          "name": "scene-item",
+          "attributes": {
+            "id": "projects"
+          },
+          "slots": {
+            "children": {
+              "$html": "<section data-component=\"text-reveal\" class=\"mkl-text-reveal\"><div class=\"mkl-text-reveal__body\"><aside class=\"mkl-text-reveal__aside\"><h2 class=\"mkl-text-reveal__headline\"><span>Using</span><span class=\"mkl-text-reveal__subline\">HTML, TypeScript, Tailwind CSS, and vanilla CSS.</span></h2></aside><main class=\"mkl-text-reveal__content\"><section data-component=\"carousel\" class=\"mkl-carousel\" data-carousel=\"true\" data-autoplay=\"true\" data-interval=\"3000\" data-initial-index=\"0\" data-draggable=\"true\"><div class=\"mkl-carousel__viewport\"><div class=\"mkl-carousel__track\"><div class=\"mkl-carousel__slide\" data-carousel-slide=\"true\" aria-hidden=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">HTML</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">template.tsx</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"12px\" fill=\"#dbe4f0\"><text x=\"20\" y=\"82\"><tspan fill=\"#c792ea\">export function</tspan> <tspan fill=\"#82aaff\">Template</tspan>() {</text><text x=\"38\" y=\"104\"><tspan fill=\"#c792ea\">return</tspan> (</text><text x=\"56\" y=\"126\">&lt;<tspan fill=\"#82aaff\">div</tspan> <tspan fill=\"#f78c6c\">className</tspan>=<tspan fill=\"#c3e88d\">&quot;mkl-card&quot;</tspan>></text><text x=\"74\" y=\"148\">&lt;<tspan fill=\"#82aaff\">img</tspan> <tspan fill=\"#f78c6c\">src</tspan>=<tspan fill=\"#c3e88d\">&quot;/images/product.jpg&quot;</tspan> <tspan fill=\"#f78c6c\">alt</tspan>=<tspan fill=\"#c3e88d\">&quot;&quot;</tspan> /></text><text x=\"74\" y=\"170\">&lt;<tspan fill=\"#82aaff\">h3</tspan>>Product Name&lt;/<tspan fill=\"#82aaff\">h3</tspan>></text><text x=\"74\" y=\"192\">&lt;<tspan fill=\"#82aaff\">p</tspan>>Hello World!&lt;/<tspan fill=\"#82aaff\">p</tspan>></text><text x=\"74\" y=\"214\">&lt;<tspan fill=\"#82aaff\">button</tspan> <tspan fill=\"#f78c6c\">type</tspan>=<tspan fill=\"#c3e88d\">&quot;button&quot;</tspan></text><text x=\"92\" y=\"236\"><tspan fill=\"#f78c6c\">id</tspan>=<tspan fill=\"#c3e88d\">&quot;mkl-card-btn&quot;</tspan>>Explore&lt;/<tspan fill=\"#82aaff\">button</tspan>></text><text x=\"56\" y=\"258\">&lt;/<tspan fill=\"#82aaff\">div</tspan>></text><text x=\"38\" y=\"280\">);</text><text x=\"20\" y=\"302\">}</text></g></g></svg></div><div class=\"mkl-carousel__slide\" data-carousel-slide=\"true\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">CSS</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">style.css</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"12px\" fill=\"#dbe4f0\"><text x=\"20\" y=\"82\"><tspan fill=\"#f78c6c\">.mkl-card</tspan> {</text><text x=\"38\" y=\"104\"><tspan fill=\"#82aaff\">padding</tspan>: <tspan fill=\"#c3e88d\">24px</tspan>;</text><text x=\"38\" y=\"126\"><tspan fill=\"#82aaff\">border-radius</tspan>: <tspan fill=\"#c3e88d\">16px</tspan>;</text><text x=\"38\" y=\"148\"><tspan fill=\"#82aaff\">background</tspan>: <tspan fill=\"#c3e88d\">white</tspan>;</text><text x=\"38\" y=\"192\"><tspan fill=\"#82aaff\">img</tspan> {</text><text x=\"56\" y=\"214\"><tspan fill=\"#82aaff\">width</tspan>: <tspan fill=\"#c3e88d\">100%</tspan>;</text><text x=\"38\" y=\"236\">}</text><text x=\"20\" y=\"258\">}</text></g></g></svg></div><div class=\"mkl-carousel__slide\" data-carousel-slide=\"true\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">JS</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">controller.ts</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"11px\" fill=\"#dbe4f0\"><text x=\"16\" y=\"78\"><tspan fill=\"#c792ea\">import</tspan> { gsap } <tspan fill=\"#c792ea\">from</tspan> <tspan fill=\"#c3e88d\">'gsap'</tspan>;</text><text x=\"16\" y=\"98\"><tspan fill=\"#c792ea\">export function</tspan> <tspan fill=\"#82aaff\">mount</tspan>(element: HTMLElement | <tspan fill=\"#c792ea\">null</tspan>) {</text><text x=\"34\" y=\"118\"><tspan fill=\"#c792ea\">if</tspan> (!element) <tspan fill=\"#c792ea\">return</tspan>;</text><text x=\"34\" y=\"158\"><tspan fill=\"#c792ea\">const</tspan> button = element.<tspan fill=\"#82aaff\">querySelector</tspan>(<tspan fill=\"#c3e88d\">'#mkl-card-btn'</tspan>);</text><text x=\"34\" y=\"178\"><tspan fill=\"#c792ea\">const</tspan> onClick = () => {</text><text x=\"52\" y=\"198\">gsap.<tspan fill=\"#82aaff\">to</tspan>(element, { <tspan fill=\"#f78c6c\">scale</tspan>: <tspan fill=\"#c3e88d\">1.03</tspan>, <tspan fill=\"#f78c6c\">duration</tspan>: <tspan fill=\"#c3e88d\">0.3</tspan>,</text><text x=\"52\" y=\"218\"><tspan fill=\"#f78c6c\">yoyo</tspan>: <tspan fill=\"#c792ea\">true</tspan>, <tspan fill=\"#f78c6c\">repeat</tspan>: <tspan fill=\"#c3e88d\">1</tspan>});</text><text x=\"34\" y=\"238\">};</text><text x=\"34\" y=\"278\">button?.<tspan fill=\"#82aaff\">addEventListener</tspan>(<tspan fill=\"#c3e88d\">'click'</tspan>, onClick);</text><text x=\"34\" y=\"298\"><tspan fill=\"#c792ea\">return</tspan> () => {</text><text x=\"52\" y=\"318\">button?.<tspan fill=\"#82aaff\">removeEventListener</tspan>(<tspan fill=\"#c3e88d\">'click'</tspan>, onClick);</text><text x=\"34\" y=\"338\">};</text><text x=\"16\" y=\"358\">}</text></g></g></svg></div></div></div><ul class=\"mkl-carousel__dots\" data-carousel-dots=\"true\"></ul></section></main></div><footer class=\"mkl-text-reveal__footer\"><div class=\"mkl-text-reveal__footer-note\"><span data-component=\"text-shimmer\" class=\"mkl-text-shimmer\">The build outputs standalone HTML pages and assets, ready for direct deployment or integration into any tech stack, including PHP, Java, WordPress, and Next.js.</span></div></footer></section>"
+            }
+          }
+        },
+        {
+          "id": "pricing-cards-001",
+          "name": "pricing-cards",
+          "attributes": {
+            "plans": [
+              {
+                "name": "Free",
+                "price": "$0",
+                "cadence": "per month",
+                "summary": "A single published page for trying the motion set.",
+                "features": [
+                  "One published page",
+                  "Core motion components",
+                  "Community notes"
+                ],
+                "action": "Start free",
+                "href": "#"
+              },
+              {
+                "name": "Pro",
+                "price": "$5",
+                "cadence": "per month",
+                "summary": "The working site: scroll scenes, 3D, and a shared library.",
+                "features": [
+                  "Unlimited pages",
+                  "Scroll and 3D scenes",
+                  "Shared component library"
+                ],
+                "action": "Start Pro",
+                "href": "#",
+                "featured": true
+              },
+              {
+                "name": "Ultra",
+                "price": "$???",
+                "cadence": "per month",
+                "summary": "Any expansion you desire.",
+                "features": [
+                  "Everything in Pro",
+                  "Custom Tools"
+                ],
+                "action": "Ultra",
+                "href": "#"
+              }
+            ]
+          }
+        },
+        {
+          "id": "scene-item-004",
+          "name": "scene-item",
+          "attributes": {
+            "id": "pricing"
+          },
+          "slots": {
+            "children": {
+              "$html": "<section data-component=\"pricing-cards\" class=\"mkl-pricing-cards\"><div class=\"mkl-pricing-cards__inner\"><header class=\"mkl-pricing-cards__header\"><p class=\"mkl-pricing-cards__kicker\">Plans</p><h2 class=\"mkl-pricing-cards__title\">Choose a pace</h2><p class=\"mkl-pricing-cards__description\">Three ways to publish interactive pages. The cards arrive in order once they enter view.</p></header><div class=\"mkl-pricing-cards__grid\"><article class=\"mkl-pricing-cards__card\"><div class=\"mkl-pricing-cards__meta\"><h3 class=\"mkl-pricing-cards__name\">Free</h3></div><p class=\"mkl-pricing-cards__price\">$0<span class=\"mkl-pricing-cards__cadence\">per month</span></p><p class=\"mkl-pricing-cards__summary\">A single published page for trying the motion set.</p><ul class=\"mkl-pricing-cards__features\"><li class=\"mkl-pricing-cards__feature\">One published page</li><li class=\"mkl-pricing-cards__feature\">Core motion components</li><li class=\"mkl-pricing-cards__feature\">Community notes</li></ul><a href=\"#\" class=\"mkl-pricing-cards__action\">Start free</a></article><article class=\"mkl-pricing-cards__card mkl-pricing-cards__card--featured\"><div class=\"mkl-pricing-cards__meta\"><h3 class=\"mkl-pricing-cards__name\">Pro</h3><span class=\"mkl-pricing-cards__badge\">Featured</span></div><p class=\"mkl-pricing-cards__price\">$5<span class=\"mkl-pricing-cards__cadence\">per month</span></p><p class=\"mkl-pricing-cards__summary\">The working site: scroll scenes, 3D, and a shared library.</p><ul class=\"mkl-pricing-cards__features\"><li class=\"mkl-pricing-cards__feature\">Unlimited pages</li><li class=\"mkl-pricing-cards__feature\">Scroll and 3D scenes</li><li class=\"mkl-pricing-cards__feature\">Shared component library</li></ul><a href=\"#\" class=\"mkl-pricing-cards__action\">Start Pro</a></article><article class=\"mkl-pricing-cards__card\"><div class=\"mkl-pricing-cards__meta\"><h3 class=\"mkl-pricing-cards__name\">Ultra</h3></div><p class=\"mkl-pricing-cards__price\">$???<span class=\"mkl-pricing-cards__cadence\">per month</span></p><p class=\"mkl-pricing-cards__summary\">Any expansion you desire.</p><ul class=\"mkl-pricing-cards__features\"><li class=\"mkl-pricing-cards__feature\">Everything in Pro</li><li class=\"mkl-pricing-cards__feature\">Custom Tools</li></ul><a href=\"#\" class=\"mkl-pricing-cards__action\">Ultra</a></article></div></div></section>"
+            }
+          }
+        },
+        {
+          "id": "scenes-001",
+          "name": "scenes",
+          "attributes": {
+            "coveredOpacity": 1,
+            "coverOffset": "50vh"
+          },
+          "slots": {
+            "children": [
+              {
+                "$html": "<div data-component=\"scene-item\" id=\"home\" class=\"mkl-scene-item\" data-scene-item><div class=\"mkl-scene-item__panel\"><section data-component=\"hero-3d\" class=\"mkl-hero\" data-next=\"#about\"><canvas class=\"mkl-hero__canvas\" aria-hidden=\"true\"></canvas><div class=\"mkl-hero__rail\" aria-hidden=\"true\"></div><div class=\"mkl-hero__cross\" aria-hidden=\"true\"></div><div class=\"mkl-hero__copy\"><p class=\"mkl-hero__eyebrow\"><span class=\"mkl-hero__pip\" aria-hidden=\"true\"></span>Full-stack developer</p><h1 class=\"mkl-hero__title\">I build the product<span class=\"mkl-hero__accent\">from the pixel to the process.</span></h1><p class=\"mkl-hero__description\">Interface, application, and infrastructure. Motion belongs to the work, not a coat of paint added at the end.</p></div><button class=\"mkl-hero__next\" type=\"button\" data-scroll-next><span class=\"mkl-hero__next-label\">Scroll</span><span class=\"mkl-hero__next-arrow\" aria-hidden=\"true\"></span></button></section></div></div>"
+              },
+              {
+                "$html": "<div data-component=\"scene-item\" id=\"about\" class=\"mkl-scene-item\" data-scene-item data-covered-opacity=\"0.35\"><div class=\"mkl-scene-item__panel\"><section data-component=\"parallax\" class=\"mkl-parallax\"><div class=\"mkl-parallax__frame\"><img class=\"mkl-parallax__media\" data-parallax=\"1.2\" src=\"./assets/images/parallax-bg.jpg\" alt/><div class=\"mkl-parallax__scrim\" aria-hidden=\"true\"></div></div><div class=\"mkl-parallax__copy\"><p class=\"mkl-parallax__eyebrow\">01 — Portrait</p><h2 class=\"mkl-parallax__title\"><span data-component=\"text-shimmer\" class=\"mkl-text-shimmer\">A long attention span for short, exact interfaces</span></h2><span class=\"mkl-parallax__rule\" aria-hidden=\"true\"></span><p class=\"mkl-parallax__body\">People arrive asking for a page. They leave with the system around it: templates, data, deployment, and the small interactions a visitor actually feels. I like work that is quiet in the hand and precise in the code.</p></div><span class=\"mkl-parallax__index\" aria-hidden=\"true\">Fig. 01</span></section></div></div>"
+              },
+              {
+                "$html": "<div data-component=\"scene-item\" id=\"projects\" class=\"mkl-scene-item\" data-scene-item><div class=\"mkl-scene-item__panel\"><section data-component=\"text-reveal\" class=\"mkl-text-reveal\"><div class=\"mkl-text-reveal__body\"><aside class=\"mkl-text-reveal__aside\"><h2 class=\"mkl-text-reveal__headline\"><span>Using</span><span class=\"mkl-text-reveal__subline\">HTML, TypeScript, Tailwind CSS, and vanilla CSS.</span></h2></aside><main class=\"mkl-text-reveal__content\"><section data-component=\"carousel\" class=\"mkl-carousel\" data-carousel=\"true\" data-autoplay=\"true\" data-interval=\"3000\" data-initial-index=\"0\" data-draggable=\"true\"><div class=\"mkl-carousel__viewport\"><div class=\"mkl-carousel__track\"><div class=\"mkl-carousel__slide\" data-carousel-slide=\"true\" aria-hidden=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">HTML</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">template.tsx</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"12px\" fill=\"#dbe4f0\"><text x=\"20\" y=\"82\"><tspan fill=\"#c792ea\">export function</tspan> <tspan fill=\"#82aaff\">Template</tspan>() {</text><text x=\"38\" y=\"104\"><tspan fill=\"#c792ea\">return</tspan> (</text><text x=\"56\" y=\"126\">&lt;<tspan fill=\"#82aaff\">div</tspan> <tspan fill=\"#f78c6c\">className</tspan>=<tspan fill=\"#c3e88d\">&quot;mkl-card&quot;</tspan>></text><text x=\"74\" y=\"148\">&lt;<tspan fill=\"#82aaff\">img</tspan> <tspan fill=\"#f78c6c\">src</tspan>=<tspan fill=\"#c3e88d\">&quot;/images/product.jpg&quot;</tspan> <tspan fill=\"#f78c6c\">alt</tspan>=<tspan fill=\"#c3e88d\">&quot;&quot;</tspan> /></text><text x=\"74\" y=\"170\">&lt;<tspan fill=\"#82aaff\">h3</tspan>>Product Name&lt;/<tspan fill=\"#82aaff\">h3</tspan>></text><text x=\"74\" y=\"192\">&lt;<tspan fill=\"#82aaff\">p</tspan>>Hello World!&lt;/<tspan fill=\"#82aaff\">p</tspan>></text><text x=\"74\" y=\"214\">&lt;<tspan fill=\"#82aaff\">button</tspan> <tspan fill=\"#f78c6c\">type</tspan>=<tspan fill=\"#c3e88d\">&quot;button&quot;</tspan></text><text x=\"92\" y=\"236\"><tspan fill=\"#f78c6c\">id</tspan>=<tspan fill=\"#c3e88d\">&quot;mkl-card-btn&quot;</tspan>>Explore&lt;/<tspan fill=\"#82aaff\">button</tspan>></text><text x=\"56\" y=\"258\">&lt;/<tspan fill=\"#82aaff\">div</tspan>></text><text x=\"38\" y=\"280\">);</text><text x=\"20\" y=\"302\">}</text></g></g></svg></div><div class=\"mkl-carousel__slide\" data-carousel-slide=\"true\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">CSS</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">style.css</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"12px\" fill=\"#dbe4f0\"><text x=\"20\" y=\"82\"><tspan fill=\"#f78c6c\">.mkl-card</tspan> {</text><text x=\"38\" y=\"104\"><tspan fill=\"#82aaff\">padding</tspan>: <tspan fill=\"#c3e88d\">24px</tspan>;</text><text x=\"38\" y=\"126\"><tspan fill=\"#82aaff\">border-radius</tspan>: <tspan fill=\"#c3e88d\">16px</tspan>;</text><text x=\"38\" y=\"148\"><tspan fill=\"#82aaff\">background</tspan>: <tspan fill=\"#c3e88d\">white</tspan>;</text><text x=\"38\" y=\"192\"><tspan fill=\"#82aaff\">img</tspan> {</text><text x=\"56\" y=\"214\"><tspan fill=\"#82aaff\">width</tspan>: <tspan fill=\"#c3e88d\">100%</tspan>;</text><text x=\"38\" y=\"236\">}</text><text x=\"20\" y=\"258\">}</text></g></g></svg></div><div class=\"mkl-carousel__slide\" data-carousel-slide=\"true\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">JS</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">controller.ts</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"11px\" fill=\"#dbe4f0\"><text x=\"16\" y=\"78\"><tspan fill=\"#c792ea\">import</tspan> { gsap } <tspan fill=\"#c792ea\">from</tspan> <tspan fill=\"#c3e88d\">'gsap'</tspan>;</text><text x=\"16\" y=\"98\"><tspan fill=\"#c792ea\">export function</tspan> <tspan fill=\"#82aaff\">mount</tspan>(element: HTMLElement | <tspan fill=\"#c792ea\">null</tspan>) {</text><text x=\"34\" y=\"118\"><tspan fill=\"#c792ea\">if</tspan> (!element) <tspan fill=\"#c792ea\">return</tspan>;</text><text x=\"34\" y=\"158\"><tspan fill=\"#c792ea\">const</tspan> button = element.<tspan fill=\"#82aaff\">querySelector</tspan>(<tspan fill=\"#c3e88d\">'#mkl-card-btn'</tspan>);</text><text x=\"34\" y=\"178\"><tspan fill=\"#c792ea\">const</tspan> onClick = () => {</text><text x=\"52\" y=\"198\">gsap.<tspan fill=\"#82aaff\">to</tspan>(element, { <tspan fill=\"#f78c6c\">scale</tspan>: <tspan fill=\"#c3e88d\">1.03</tspan>, <tspan fill=\"#f78c6c\">duration</tspan>: <tspan fill=\"#c3e88d\">0.3</tspan>,</text><text x=\"52\" y=\"218\"><tspan fill=\"#f78c6c\">yoyo</tspan>: <tspan fill=\"#c792ea\">true</tspan>, <tspan fill=\"#f78c6c\">repeat</tspan>: <tspan fill=\"#c3e88d\">1</tspan>});</text><text x=\"34\" y=\"238\">};</text><text x=\"34\" y=\"278\">button?.<tspan fill=\"#82aaff\">addEventListener</tspan>(<tspan fill=\"#c3e88d\">'click'</tspan>, onClick);</text><text x=\"34\" y=\"298\"><tspan fill=\"#c792ea\">return</tspan> () => {</text><text x=\"52\" y=\"318\">button?.<tspan fill=\"#82aaff\">removeEventListener</tspan>(<tspan fill=\"#c3e88d\">'click'</tspan>, onClick);</text><text x=\"34\" y=\"338\">};</text><text x=\"16\" y=\"358\">}</text></g></g></svg></div></div></div><ul class=\"mkl-carousel__dots\" data-carousel-dots=\"true\"></ul></section></main></div><footer class=\"mkl-text-reveal__footer\"><div class=\"mkl-text-reveal__footer-note\"><span data-component=\"text-shimmer\" class=\"mkl-text-shimmer\">The build outputs standalone HTML pages and assets, ready for direct deployment or integration into any tech stack, including PHP, Java, WordPress, and Next.js.</span></div></footer></section></div></div>"
+              },
+              {
+                "$html": "<div data-component=\"scene-item\" id=\"pricing\" class=\"mkl-scene-item\" data-scene-item><div class=\"mkl-scene-item__panel\"><section data-component=\"pricing-cards\" class=\"mkl-pricing-cards\"><div class=\"mkl-pricing-cards__inner\"><header class=\"mkl-pricing-cards__header\"><p class=\"mkl-pricing-cards__kicker\">Plans</p><h2 class=\"mkl-pricing-cards__title\">Choose a pace</h2><p class=\"mkl-pricing-cards__description\">Three ways to publish interactive pages. The cards arrive in order once they enter view.</p></header><div class=\"mkl-pricing-cards__grid\"><article class=\"mkl-pricing-cards__card\"><div class=\"mkl-pricing-cards__meta\"><h3 class=\"mkl-pricing-cards__name\">Free</h3></div><p class=\"mkl-pricing-cards__price\">$0<span class=\"mkl-pricing-cards__cadence\">per month</span></p><p class=\"mkl-pricing-cards__summary\">A single published page for trying the motion set.</p><ul class=\"mkl-pricing-cards__features\"><li class=\"mkl-pricing-cards__feature\">One published page</li><li class=\"mkl-pricing-cards__feature\">Core motion components</li><li class=\"mkl-pricing-cards__feature\">Community notes</li></ul><a href=\"#\" class=\"mkl-pricing-cards__action\">Start free</a></article><article class=\"mkl-pricing-cards__card mkl-pricing-cards__card--featured\"><div class=\"mkl-pricing-cards__meta\"><h3 class=\"mkl-pricing-cards__name\">Pro</h3><span class=\"mkl-pricing-cards__badge\">Featured</span></div><p class=\"mkl-pricing-cards__price\">$5<span class=\"mkl-pricing-cards__cadence\">per month</span></p><p class=\"mkl-pricing-cards__summary\">The working site: scroll scenes, 3D, and a shared library.</p><ul class=\"mkl-pricing-cards__features\"><li class=\"mkl-pricing-cards__feature\">Unlimited pages</li><li class=\"mkl-pricing-cards__feature\">Scroll and 3D scenes</li><li class=\"mkl-pricing-cards__feature\">Shared component library</li></ul><a href=\"#\" class=\"mkl-pricing-cards__action\">Start Pro</a></article><article class=\"mkl-pricing-cards__card\"><div class=\"mkl-pricing-cards__meta\"><h3 class=\"mkl-pricing-cards__name\">Ultra</h3></div><p class=\"mkl-pricing-cards__price\">$???<span class=\"mkl-pricing-cards__cadence\">per month</span></p><p class=\"mkl-pricing-cards__summary\">Any expansion you desire.</p><ul class=\"mkl-pricing-cards__features\"><li class=\"mkl-pricing-cards__feature\">Everything in Pro</li><li class=\"mkl-pricing-cards__feature\">Custom Tools</li></ul><a href=\"#\" class=\"mkl-pricing-cards__action\">Ultra</a></article></div></div></section></div></div>"
+              }
+            ]
+          }
+        },
+        {
+          "id": "photo-scatter-001",
+          "name": "photo-scatter",
+          "attributes": {
+            "title": "Simple, enjoy it!",
+            "description": "No React, Vue, or other front-end frameworks required at runtime, and no framework-specific syntax or APIs to learn.",
+            "tiles": [
+              {
+                "color": "#241c18",
+                "depth": 0.55,
+                "shift": -0.7,
+                "label": "Image 01"
+              },
+              {
+                "color": "#102028",
+                "depth": 0.22,
+                "shift": 0.85,
+                "label": "Image 02"
+              },
+              {
+                "color": "#2a1822",
+                "depth": 0.86,
+                "shift": 0.4,
+                "label": "Image 03"
+              }
+            ]
+          }
+        },
+        {
+          "id": "product-scroll-001",
+          "name": "product-scroll",
+          "attributes": {
+            "title": "Every detail has a",
+            "accent": "purpose.",
+            "description": "Bringing static website development back to the joy of creation."
+          }
+        },
+        {
+          "id": "footer-001",
+          "name": "footer",
+          "attributes": {
+            "eyebrow": "Elsewhere",
+            "title": "UI-First, Always",
+            "links": [
+              {
+                "label": "GitHub",
+                "href": "https://github.com/xizon/Makelier"
+              },
+              {
+                "label": "Website",
+                "href": "https://uiux.cc"
+              }
+            ],
+            "copyright": "© 2026 Makelier."
+          }
+        },
+        {
+          "id": "text-shimmer-001",
+          "name": "text-shimmer",
+          "attributes": {
+            "children": "A long attention span for short, exact interfaces"
+          }
+        },
+        {
+          "id": "carousel-001",
+          "name": "carousel",
+          "attributes": {
+            "autoplay": true,
+            "interval": 3000,
+            "initialIndex": 0,
+            "showDots": true,
+            "draggable": true
+          },
+          "slots": {
+            "slides": [
+              {
+                "$html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">HTML</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">template.tsx</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"12px\" fill=\"#dbe4f0\"><text x=\"20\" y=\"82\"><tspan fill=\"#c792ea\">export function</tspan> <tspan fill=\"#82aaff\">Template</tspan>() {</text><text x=\"38\" y=\"104\"><tspan fill=\"#c792ea\">return</tspan> (</text><text x=\"56\" y=\"126\">&lt;<tspan fill=\"#82aaff\">div</tspan> <tspan fill=\"#f78c6c\">className</tspan>=<tspan fill=\"#c3e88d\">&quot;mkl-card&quot;</tspan>></text><text x=\"74\" y=\"148\">&lt;<tspan fill=\"#82aaff\">img</tspan> <tspan fill=\"#f78c6c\">src</tspan>=<tspan fill=\"#c3e88d\">&quot;/images/product.jpg&quot;</tspan> <tspan fill=\"#f78c6c\">alt</tspan>=<tspan fill=\"#c3e88d\">&quot;&quot;</tspan> /></text><text x=\"74\" y=\"170\">&lt;<tspan fill=\"#82aaff\">h3</tspan>>Product Name&lt;/<tspan fill=\"#82aaff\">h3</tspan>></text><text x=\"74\" y=\"192\">&lt;<tspan fill=\"#82aaff\">p</tspan>>Hello World!&lt;/<tspan fill=\"#82aaff\">p</tspan>></text><text x=\"74\" y=\"214\">&lt;<tspan fill=\"#82aaff\">button</tspan> <tspan fill=\"#f78c6c\">type</tspan>=<tspan fill=\"#c3e88d\">&quot;button&quot;</tspan></text><text x=\"92\" y=\"236\"><tspan fill=\"#f78c6c\">id</tspan>=<tspan fill=\"#c3e88d\">&quot;mkl-card-btn&quot;</tspan>>Explore&lt;/<tspan fill=\"#82aaff\">button</tspan>></text><text x=\"56\" y=\"258\">&lt;/<tspan fill=\"#82aaff\">div</tspan>></text><text x=\"38\" y=\"280\">);</text><text x=\"20\" y=\"302\">}</text></g></g></svg>"
+              },
+              {
+                "$html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">CSS</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">style.css</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"12px\" fill=\"#dbe4f0\"><text x=\"20\" y=\"82\"><tspan fill=\"#f78c6c\">.mkl-card</tspan> {</text><text x=\"38\" y=\"104\"><tspan fill=\"#82aaff\">padding</tspan>: <tspan fill=\"#c3e88d\">24px</tspan>;</text><text x=\"38\" y=\"126\"><tspan fill=\"#82aaff\">border-radius</tspan>: <tspan fill=\"#c3e88d\">16px</tspan>;</text><text x=\"38\" y=\"148\"><tspan fill=\"#82aaff\">background</tspan>: <tspan fill=\"#c3e88d\">white</tspan>;</text><text x=\"38\" y=\"192\"><tspan fill=\"#82aaff\">img</tspan> {</text><text x=\"56\" y=\"214\"><tspan fill=\"#82aaff\">width</tspan>: <tspan fill=\"#c3e88d\">100%</tspan>;</text><text x=\"38\" y=\"236\">}</text><text x=\"20\" y=\"258\">}</text></g></g></svg>"
+              },
+              {
+                "$html": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">JS</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">controller.ts</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"11px\" fill=\"#dbe4f0\"><text x=\"16\" y=\"78\"><tspan fill=\"#c792ea\">import</tspan> { gsap } <tspan fill=\"#c792ea\">from</tspan> <tspan fill=\"#c3e88d\">'gsap'</tspan>;</text><text x=\"16\" y=\"98\"><tspan fill=\"#c792ea\">export function</tspan> <tspan fill=\"#82aaff\">mount</tspan>(element: HTMLElement | <tspan fill=\"#c792ea\">null</tspan>) {</text><text x=\"34\" y=\"118\"><tspan fill=\"#c792ea\">if</tspan> (!element) <tspan fill=\"#c792ea\">return</tspan>;</text><text x=\"34\" y=\"158\"><tspan fill=\"#c792ea\">const</tspan> button = element.<tspan fill=\"#82aaff\">querySelector</tspan>(<tspan fill=\"#c3e88d\">'#mkl-card-btn'</tspan>);</text><text x=\"34\" y=\"178\"><tspan fill=\"#c792ea\">const</tspan> onClick = () => {</text><text x=\"52\" y=\"198\">gsap.<tspan fill=\"#82aaff\">to</tspan>(element, { <tspan fill=\"#f78c6c\">scale</tspan>: <tspan fill=\"#c3e88d\">1.03</tspan>, <tspan fill=\"#f78c6c\">duration</tspan>: <tspan fill=\"#c3e88d\">0.3</tspan>,</text><text x=\"52\" y=\"218\"><tspan fill=\"#f78c6c\">yoyo</tspan>: <tspan fill=\"#c792ea\">true</tspan>, <tspan fill=\"#f78c6c\">repeat</tspan>: <tspan fill=\"#c3e88d\">1</tspan>});</text><text x=\"34\" y=\"238\">};</text><text x=\"34\" y=\"278\">button?.<tspan fill=\"#82aaff\">addEventListener</tspan>(<tspan fill=\"#c3e88d\">'click'</tspan>, onClick);</text><text x=\"34\" y=\"298\"><tspan fill=\"#c792ea\">return</tspan> () => {</text><text x=\"52\" y=\"318\">button?.<tspan fill=\"#82aaff\">removeEventListener</tspan>(<tspan fill=\"#c3e88d\">'click'</tspan>, onClick);</text><text x=\"34\" y=\"338\">};</text><text x=\"16\" y=\"358\">}</text></g></g></svg>"
+              }
+            ]
+          }
+        },
+        {
+          "id": "text-shimmer-002",
+          "name": "text-shimmer",
+          "attributes": {
+            "children": "The build outputs standalone HTML pages and assets, ready for direct deployment or integration into any tech stack, including PHP, Java, WordPress, and Next.js."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "name": "sample-page-3-main",
+      "title": "Sample page 3 main",
+      "manifest": {
+        "name": "sample-page-3-main",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Site shell for sample page 3: WebGL stage, navigation, footer, and a pjax module (src/lib/pjax) that swaps page views.",
+        "dependencies": {
+          "gsap": "^3.15.1",
+          "three": "^0.177.0"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "sample-page-3-main",
+        "attributes": {
+          "logoLink": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "logoHighlight": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          }
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "about.html",
+      "blocks": [
+        {
+          "id": "sample-page-3-main-001",
+          "name": "sample-page-3-main",
+          "attributes": {
+            "logoLink": "./home.html",
+            "logoHighlight": "#d6a319"
+          },
+          "slots": {
+            "view": "about",
+            "nav": [
+              {
+                "key": "home",
+                "label": "Home",
+                "href": "./home.html"
+              },
+              {
+                "key": "works",
+                "label": "Works",
+                "href": "./works.html"
+              },
+              {
+                "key": "about",
+                "label": "About",
+                "href": "./about.html"
+              },
+              {
+                "key": "contact",
+                "label": "Contact",
+                "href": "./contact.html"
+              }
+            ],
+            "footer": {
+              "text": "&copy; 2026 Makelier.",
+              "href": "https://github.com/xizon/Makelier"
+            },
+            "about": {
+              "title": "About Makelier",
+              "lines": [
+                "Makelier is a web creation toolkit for developers.",
+                "Build interactive websites with clean, maintainable HTML and built-in AI Agent support..",
+                "No React, Vue, or other front-end frameworks required at runtime, and no framework-specific syntax or APIs to learn. Build reusable components and pages directly with HTML, TypeScript, Tailwind CSS, and vanilla CSS.",
+                "The build outputs standalone HTML pages and assets, ready for direct deployment or integration into any tech stack, including PHP, Java, WordPress, and Next.js."
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "contact.html",
+      "blocks": [
+        {
+          "id": "sample-page-3-main-001",
+          "name": "sample-page-3-main",
+          "attributes": {
+            "logoLink": "./home.html",
+            "logoHighlight": "#d6a319"
+          },
+          "slots": {
+            "view": "contact",
+            "nav": [
+              {
+                "key": "home",
+                "label": "Home",
+                "href": "./home.html"
+              },
+              {
+                "key": "works",
+                "label": "Works",
+                "href": "./works.html"
+              },
+              {
+                "key": "about",
+                "label": "About",
+                "href": "./about.html"
+              },
+              {
+                "key": "contact",
+                "label": "Contact",
+                "href": "./contact.html"
+              }
+            ],
+            "footer": {
+              "text": "&copy; 2026 Makelier.",
+              "href": "https://github.com/xizon/Makelier"
+            },
+            "contact": {
+              "title": "Let’s build something that moves.",
+              "seal": "Open for new projects",
+              "links": [
+                {
+                  "label": "GitHub",
+                  "note": "Makelier",
+                  "href": "#"
+                },
+                {
+                  "label": "X",
+                  "note": "Community Updates",
+                  "href": "#"
+                },
+                {
+                  "label": "Email",
+                  "note": "Work with me",
+                  "href": "#"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "home.html",
+      "blocks": [
+        {
+          "id": "sample-page-3-main-001",
+          "name": "sample-page-3-main",
+          "attributes": {
+            "logoLink": "./home.html",
+            "logoHighlight": "#d6a319"
+          },
+          "slots": {
+            "view": "home",
+            "nav": [
+              {
+                "key": "home",
+                "label": "Home",
+                "href": "./home.html"
+              },
+              {
+                "key": "works",
+                "label": "Works",
+                "href": "./works.html"
+              },
+              {
+                "key": "about",
+                "label": "About",
+                "href": "./about.html"
+              },
+              {
+                "key": "contact",
+                "label": "Contact",
+                "href": "./contact.html"
+              }
+            ],
+            "footer": {
+              "text": "&copy; 2026 Makelier.",
+              "href": "https://github.com/xizon/Makelier"
+            },
+            "hero": {
+              "title": "Makelier",
+              "subtitle": "A web creation toolkit for developers."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "works.html",
+      "blocks": [
+        {
+          "id": "sample-page-3-main-001",
+          "name": "sample-page-3-main",
+          "attributes": {
+            "logoLink": "./home.html",
+            "logoHighlight": "#d6a319"
+          },
+          "slots": {
+            "view": "works",
+            "nav": [
+              {
+                "key": "home",
+                "label": "Home",
+                "href": "./home.html"
+              },
+              {
+                "key": "works",
+                "label": "Works",
+                "href": "./works.html"
+              },
+              {
+                "key": "about",
+                "label": "About",
+                "href": "./about.html"
+              },
+              {
+                "key": "contact",
+                "label": "Contact",
+                "href": "./contact.html"
+              }
+            ],
+            "footer": {
+              "text": "&copy; 2026 Makelier.",
+              "href": "https://github.com/xizon/Makelier"
+            },
+            "works": [
+              {
+                "title": "Product 1",
+                "kind": "UI Design",
+                "h1": 212,
+                "h2": 268,
+                "angle": 160,
+                "ratio": "a",
+                "motif": 0,
+                "image": ""
+              },
+              {
+                "title": "Product 2",
+                "kind": "Web Development",
+                "h1": 168,
+                "h2": 204,
+                "angle": 200,
+                "ratio": "e",
+                "motif": 1,
+                "image": ""
+              },
+              {
+                "title": "Product 3",
+                "kind": "Web Development",
+                "h1": 24,
+                "h2": 350,
+                "angle": 140,
+                "ratio": "c",
+                "motif": 2,
+                "image": ""
+              },
+              {
+                "title": "Product 4",
+                "kind": "UI Design",
+                "h1": 48,
+                "h2": 12,
+                "angle": 175,
+                "ratio": "b",
+                "motif": 3,
+                "image": ""
+              },
+              {
+                "title": "Product 5",
+                "kind": "Web Development",
+                "h1": 276,
+                "h2": 220,
+                "angle": 120,
+                "ratio": "d",
+                "motif": 0,
+                "image": ""
+              },
+              {
+                "title": "Product 6",
+                "kind": "UI Design",
+                "h1": 190,
+                "h2": 140,
+                "angle": 210,
+                "ratio": "a",
+                "motif": 2,
+                "image": ""
+              },
+              {
+                "title": "Product 7",
+                "kind": "Art",
+                "h1": 330,
+                "h2": 20,
+                "angle": 150,
+                "ratio": "e",
+                "motif": 1,
+                "image": ""
+              },
+              {
+                "title": "Product 8",
+                "kind": "UI Design",
+                "h1": 150,
+                "h2": 186,
+                "angle": 185,
+                "ratio": "c",
+                "motif": 3,
+                "image": ""
+              },
+              {
+                "title": "Product 9",
+                "kind": "Art",
+                "h1": 38,
+                "h2": 300,
+                "angle": 130,
+                "ratio": "b",
+                "motif": 0,
+                "image": ""
+              },
+              {
+                "title": "Product 10",
+                "kind": "Art",
+                "h1": 232,
+                "h2": 196,
+                "angle": 195,
+                "ratio": "d",
+                "motif": 2,
+                "image": ""
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

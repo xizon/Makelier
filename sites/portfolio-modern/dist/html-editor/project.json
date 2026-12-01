@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "name": "sample-page-2-main",
+      "title": "Sample page 2 main",
+      "manifest": {
+        "name": "sample-page-2-main",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Empty placeholder component for sample page 2.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "sample-page-2-main",
+        "attributes": {}
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "home.html",
+      "blocks": [
+        {
+          "id": "sample-page-2-main-001",
+          "name": "sample-page-2-main",
+          "attributes": {}
+        }
+      ]
+    }
+  ]
+}

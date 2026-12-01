@@ -1,0 +1,497 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "name": "faq-accordion",
+      "title": "Faq accordion",
+      "manifest": {
+        "name": "faq-accordion",
+        "type": "component",
+        "version": "1.0.0",
+        "description": "Two-column FAQ with a big rotated heading and a single-open accordion that animates height with a CSS grid-rows transition.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "faq-accordion",
+        "attributes": {
+          "id": {
+            "type": "string",
+            "default": "mkl-faq",
+            "optional": true
+          },
+          "heading": {
+            "type": "string",
+            "default": "BEFORE YOU RESERVE",
+            "optional": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "q": {
+                  "type": "string"
+                },
+                "a": {
+                  "type": "string"
+                }
+              }
+            },
+            "default": [
+              {
+                "q": "When will it ship?",
+                "a": "In numbered batches."
+              }
+            ],
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "hero-skyline",
+      "title": "Hero skyline",
+      "manifest": {
+        "name": "hero-skyline",
+        "type": "component",
+        "version": "1.0.0",
+        "description": "Cold-open hero: giant title, skateboard graphic and parallax skyline layers that rise to cover the board on scroll, with a typewriter caption.",
+        "dependencies": {
+          "gsap": "^3.15.1"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "hero-skyline",
+        "attributes": {
+          "id": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "kicker": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "title": {
+            "type": "string",
+            "default": "Title",
+            "optional": true
+          },
+          "tagline": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "caption": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "image": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "preorder-card",
+      "title": "Preorder card",
+      "manifest": {
+        "name": "preorder-card",
+        "type": "component",
+        "version": "1.1.0",
+        "description": "Simple preorder card: price, a single Hold button that toggles a held state (label swaps, note appears), and a perks list. No payment, no storage.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "preorder-card",
+        "attributes": {
+          "id": {
+            "type": "string",
+            "default": "mkl-preorder",
+            "optional": true
+          },
+          "label": {
+            "type": "string",
+            "default": "Preorder - first run of 1,200 decks",
+            "optional": true
+          },
+          "name": {
+            "type": "string",
+            "default": "BLOCK 8.5",
+            "optional": true
+          },
+          "price": {
+            "type": "string",
+            "default": "$89",
+            "optional": true
+          },
+          "financing": {
+            "type": "string",
+            "default": "or 4 payments of $22.25, 0% APR",
+            "optional": true
+          },
+          "cta": {
+            "type": "string",
+            "default": "Hold my deck",
+            "optional": true
+          },
+          "heldLabel": {
+            "type": "string",
+            "default": "Deck held",
+            "optional": true
+          },
+          "note": {
+            "type": "string",
+            "default": "Held in this browser. Nothing was charged. Click again to release it.",
+            "optional": true
+          },
+          "perks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "Deposit fully refundable until your deck ships",
+              "Free shipping in the lower 48",
+              "30-day session guarantee"
+            ],
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "scroll-nav",
+      "title": "Scroll nav",
+      "manifest": {
+        "name": "scroll-nav",
+        "type": "component",
+        "version": "1.0.0",
+        "description": "Fixed top bar with a scene timeline whose lines fill as each scene scrolls by, plus eased smooth scrolling (Lenis) for the whole page.",
+        "dependencies": {
+          "gsap": "^3.15.1",
+          "lenis": "^1.3.27"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "scroll-nav",
+        "attributes": {
+          "logo": {
+            "type": "string",
+            "default": "Makelier",
+            "optional": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "default": [
+              {
+                "id": "mkl-scene-1",
+                "label": "01 Cold open"
+              }
+            ],
+            "optional": true
+          },
+          "ctaLabel": {
+            "type": "string",
+            "default": "Preorder",
+            "optional": true
+          },
+          "ctaHref": {
+            "type": "string",
+            "default": "#mkl-preorder",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "story-scene",
+      "title": "Story scene",
+      "manifest": {
+        "name": "story-scene",
+        "type": "component",
+        "version": "1.0.0",
+        "description": "Scroll-narrative scene: masked headline reveal, count-up stats, typewriter caption, and an optional speed mode where scroll velocity drives horizontal motion blur on sliding text rows.",
+        "dependencies": {
+          "gsap": "^3.15.1"
+        },
+        "assets": []
+      },
+      "config": {
+        "name": "story-scene",
+        "attributes": {
+          "id": {
+            "type": "string"
+          },
+          "kicker": {
+            "type": "string"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "align": {
+            "type": "string",
+            "enum": [
+              "left",
+              "right"
+            ],
+            "default": "left",
+            "optional": true
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "ink",
+              "hot",
+              "acid"
+            ],
+            "default": "ink",
+            "optional": true
+          },
+          "stats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "number"
+                },
+                "decimals": {
+                  "type": "number",
+                  "optional": true
+                },
+                "unit": {
+                  "type": "string",
+                  "optional": true
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "default": [],
+            "optional": true
+          },
+          "caption": {
+            "type": "string",
+            "default": "",
+            "optional": true
+          },
+          "streaks": {
+            "type": "boolean",
+            "default": false,
+            "optional": true
+          }
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "path": "home.html",
+      "blocks": [
+        {
+          "id": "scroll-nav-001",
+          "name": "scroll-nav",
+          "attributes": {
+            "logo": "Makelier",
+            "items": [
+              {
+                "id": "mkl-scene-1",
+                "label": "01 Cold open"
+              },
+              {
+                "id": "mkl-scene-2",
+                "label": "02 The street"
+              },
+              {
+                "id": "mkl-scene-3",
+                "label": "03 Built"
+              },
+              {
+                "id": "mkl-scene-4",
+                "label": "04 Speed"
+              },
+              {
+                "id": "mkl-preorder-wrap",
+                "label": "05 Preorder"
+              },
+              {
+                "id": "mkl-faq",
+                "label": "06 Questions"
+              }
+            ],
+            "ctaLabel": "Preorder",
+            "ctaHref": "#mkl-preorder"
+          }
+        },
+        {
+          "id": "hero-skyline-001",
+          "name": "hero-skyline",
+          "attributes": {
+            "id": "mkl-scene-1",
+            "kicker": "A short film by CRATE",
+            "title": "BLOCK 8.5",
+            "tagline": "",
+            "caption": "You skate the long way.",
+            "image": "./assets/images/product-demo.png"
+          }
+        },
+        {
+          "id": "story-scene-001",
+          "name": "story-scene",
+          "attributes": {
+            "id": "mkl-scene-2",
+            "kicker": "Scene 02 - The street",
+            "lines": [
+              "THE CITY",
+              "IS A SKATE",
+              "PARK."
+            ],
+            "align": "left",
+            "tone": "hot",
+            "stats": [],
+            "caption": "Seven blocks to the spot. Every curb has a name.",
+            "streaks": false
+          }
+        },
+        {
+          "id": "story-scene-002",
+          "name": "story-scene",
+          "attributes": {
+            "id": "mkl-scene-3",
+            "kicker": "Scene 03 - Built",
+            "lines": [
+              "TAKES THE",
+              "HIT. ASKS FOR",
+              "MORE."
+            ],
+            "align": "left",
+            "tone": "ink",
+            "stats": [
+              {
+                "value": 7,
+                "unit": "PLY",
+                "label": "Canadian maple"
+              },
+              {
+                "value": 8.5,
+                "decimals": 1,
+                "unit": "IN",
+                "label": "Deck width"
+              },
+              {
+                "value": 14.25,
+                "decimals": 2,
+                "unit": "IN",
+                "label": "Wheelbase"
+              }
+            ],
+            "caption": "Seven plies. Zero excuses.",
+            "streaks": false
+          }
+        },
+        {
+          "id": "story-scene-003",
+          "name": "story-scene",
+          "attributes": {
+            "id": "mkl-scene-4",
+            "kicker": "Scene 04 - Speed",
+            "lines": [
+              "PUSH ONCE.",
+              "FEEL THE",
+              "WHOLE BLOCK."
+            ],
+            "align": "right",
+            "tone": "acid",
+            "stats": [
+              {
+                "value": 52,
+                "unit": "MM",
+                "label": "Wheel diameter"
+              },
+              {
+                "value": 99,
+                "unit": "A",
+                "label": "Wheel hardness"
+              }
+            ],
+            "caption": "Scroll fast. See what happens.",
+            "streaks": true
+          }
+        },
+        {
+          "id": "preorder-card-001",
+          "name": "preorder-card",
+          "attributes": {
+            "id": "mkl-preorder",
+            "label": "Preorder - first run of 1,200 decks",
+            "name": "BLOCK 8.5",
+            "price": "$89",
+            "financing": "or 4 payments of $22.25, 0% APR",
+            "cta": "Hold my deck",
+            "heldLabel": "Deck held",
+            "note": "Held in this browser. Nothing was charged. Click again to release it.",
+            "perks": [
+              "Deposit fully refundable until your deck ships",
+              "Free shipping in the lower 48",
+              "30-day session guarantee"
+            ]
+          }
+        },
+        {
+          "id": "faq-accordion-001",
+          "name": "faq-accordion",
+          "attributes": {
+            "id": "mkl-faq",
+            "heading": "BEFORE YOU RESERVE",
+            "items": [
+              {
+                "q": "When will it ship?",
+                "a": "The first run of 1,200 decks ships from March in numbered batches. You get an email with your batch number."
+              },
+              {
+                "q": "Can I get my deposit back?",
+                "a": "Yes. Cancel any time before your deck ships and the full deposit goes back to your card within five business days."
+              },
+              {
+                "q": "Which width should I pick?",
+                "a": "8.25 for tech and flat ground, 8.5 for all-round street, 8.75 for stairs, ledges and ramps."
+              },
+              {
+                "q": "Is the graphic printed or pressed?",
+                "a": "Heat-transfer printed on the bottom ply, sealed with a gloss coat so it survives the grind."
+              },
+              {
+                "q": "Do you ship outside the US?",
+                "a": "Not in the first run. International shipping opens with the second batch."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
