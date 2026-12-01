@@ -20,10 +20,10 @@ export interface CollectedBlockInstance {
  *
  * VNodes (JSX children, slides, ...) cannot be edited, but they must be
  * handed back to the Template when the Block is re-rendered. They are
- * stored as pre-rendered HTML: { "$mklHtml": "<svg>...</svg>" }.
+ * stored as pre-rendered HTML: { "$html": "<svg>...</svg>" }.
  */
 export interface SlotHtml {
-    $mklHtml: string;
+    $html: string;
 }
 
 export type BlockSlots = Record<string, unknown>;
@@ -260,7 +260,7 @@ export class BlockInstanceCollector {
 
         if (isValidElement(value)) {
             return {
-                $mklHtml: renderVNode(value),
+                $html: renderVNode(value),
             } satisfies SlotHtml;
         }
 

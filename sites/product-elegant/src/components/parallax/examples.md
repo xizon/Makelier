@@ -34,6 +34,9 @@ Effect of the image background.
 | `title` | `string` | `""` | - | Heading text, displayed with the shimmer effect. |
 | `body` | `string` | `""` | - | Body paragraph. |
 | `figure` | `string` | `""` | - | Decorative figure index, e.g. `Fig. 01`. |
+| `textShow` | `boolean` | `true` | - | Display text. |
+| `bgColor` | `string` | `""` | - | Section background. |
+
 
 ## Dependencies
 

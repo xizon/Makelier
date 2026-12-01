@@ -18,7 +18,7 @@ import type {
  * 1. Attributes: editable in the Inspector.
  * 2. Slots: everything else (JSX children, slides, ...). They cannot be
  *    edited, so the exporter stored them as pre-rendered HTML
- *    ({ "$mklHtml": "..." }). They are swapped in through text markers,
+ *    ({ "$html": "..." }). They are swapped in through text markers,
  *    which survive the renderer's escaping because they are alphanumeric.
  */
 
@@ -36,23 +36,23 @@ const HTML_CHILDREN_MARKER = 'MKLHTMLCHILDRENX';
 
 function isSlotHtml(
     value: unknown,
-): value is { $mklHtml: string } {
+): value is { $html: string } {
     return (
         typeof value === 'object'
         && value !== null
-        && typeof (value as { $mklHtml?: unknown }).$mklHtml === 'string'
+        && typeof (value as { $html?: unknown }).$html === 'string'
     );
 }
 
 /**
- * Replace every { $mklHtml } with a marker and remember its HTML.
+ * Replace every { $html } with a marker and remember its HTML.
  */
 function decodeSlot(
     value: unknown,
     store: string[],
 ): unknown {
     if (isSlotHtml(value)) {
-        store.push(value.$mklHtml);
+        store.push(value.$html);
 
         return `MKLSLOT${store.length - 1}X`;
     }

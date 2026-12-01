@@ -76,7 +76,7 @@ function createContext(
                     slots: {
                         // Original nested markup, as exported.
                         children: {
-                            $mklHtml:
+                            $html:
                                 '<p data-component="leaf">original</p>',
                         },
                     },
@@ -96,7 +96,7 @@ describe('renderBlockHtml', () => {
         const html = renderBlockHtml({
             Template: Box,
             attributes: { title: 'T <b>' },
-            slots: { children: { $mklHtml: '<em>kept</em>' } },
+            slots: { children: { $html: '<em>kept</em>' } },
             config: blocks[0].config,
         });
 
@@ -123,9 +123,9 @@ describe('rerenderBlock', () => {
 
     beforeEach(() => {
         document.body.innerHTML = `
-            <div data-component="box" class="box" data-mkl-block-id="box-001">
+            <div data-component="box" class="box" data-block-id="box-001">
                 <h2>Box</h2>
-                <p data-component="leaf" data-mkl-block-id="leaf-001">original</p>
+                <p data-component="leaf" data-block-id="leaf-001">original</p>
             </div>
             <div id="sibling">untouched</div>`;
 
@@ -143,7 +143,7 @@ describe('rerenderBlock', () => {
 
         expect(result?.root.querySelector('h2')?.textContent)
             .toBe('Changed');
-        expect(result?.root.getAttribute('data-mkl-block-id'))
+        expect(result?.root.getAttribute('data-block-id'))
             .toBe('box-001');
         expect(doc.getElementById('sibling')).toBe(sibling);
     });
@@ -158,7 +158,7 @@ describe('rerenderBlock', () => {
             'box-001',
         );
 
-        const leaf = doc.querySelector('[data-mkl-block-id="leaf-001"]');
+        const leaf = doc.querySelector('[data-block-id="leaf-001"]');
 
         expect(leaf?.textContent).toBe('edited nested');
         expect(result?.touched).toEqual(['box-001', 'leaf-001']);
@@ -172,12 +172,12 @@ describe('rerenderBlock', () => {
         );
 
         expect(
-            doc.querySelector('[data-mkl-block-id="leaf-001"]')?.textContent,
+            doc.querySelector('[data-block-id="leaf-001"]')?.textContent,
         ).toBe('original');
     });
 
     it('calls beforeReplace once, and leaves the DOM alone on failure', () => {
-        const old = doc.querySelector('[data-mkl-block-id="box-001"]');
+        const old = doc.querySelector('[data-block-id="box-001"]');
         const calls: Element[] = [];
 
         rerenderBlock(
@@ -193,7 +193,7 @@ describe('rerenderBlock', () => {
 
         context.getTemplate = () => undefined;
 
-        const current = doc.querySelector('[data-mkl-block-id="box-001"]');
+        const current = doc.querySelector('[data-block-id="box-001"]');
 
         expect(
             () => rerenderBlock(doc, context, 'box-001', {
@@ -202,7 +202,7 @@ describe('rerenderBlock', () => {
         ).toThrow(/not registered/);
 
         expect(calls).toHaveLength(1);
-        expect(doc.querySelector('[data-mkl-block-id="box-001"]'))
+        expect(doc.querySelector('[data-block-id="box-001"]'))
             .toBe(current);
     });
 

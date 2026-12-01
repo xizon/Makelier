@@ -30,6 +30,12 @@ import { buildEditedPageHtml } from './utils/save-page.ts';
 import { pickSaveTarget } from './utils/save-file.ts';
 
 import {
+    connectAssetsFolder,
+    getConnectedFolderName,
+    isFolderAccessSupported,
+} from './utils/upload.ts';
+
+import {
     createScrollNavigation,
     type ScrollNavigation,
 } from './utils/block-navigation.ts';
@@ -54,6 +60,7 @@ function App() {
     const [edits, setEdits] = useState<Record<string, PageEdits>>({});
     const [status, setStatus] = useState<Status | null>(null);
     const [saving, setSaving] = useState(false);
+    const [, setFolderVersion] = useState(0);
     const [error, setError] = useState('');
 
     const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -137,7 +144,7 @@ function App() {
         }
 
         const elements = doc.querySelectorAll<HTMLElement>(
-            '[data-mkl-block-id]',
+            '[data-block-id]',
         );
 
         for (const element of elements) {
@@ -150,7 +157,7 @@ function App() {
         }
 
         const target = Array.from(elements).find(
-            (element) => element.dataset.mklBlockId === blockId,
+            (element) => element.dataset.blockId === blockId,
         );
 
         if (!target) {
@@ -319,9 +326,9 @@ function App() {
         const doc = win.document;
 
         const ordered = Array.from(
-            doc.querySelectorAll<HTMLElement>('[data-mkl-block-id]'),
+            doc.querySelectorAll<HTMLElement>('[data-block-id]'),
         )
-            .map((element) => element.dataset.mklBlockId ?? '')
+            .map((element) => element.dataset.blockId ?? '')
             .filter((id) => ids.includes(id));
 
         for (const id of ordered) {
@@ -334,10 +341,10 @@ function App() {
         const element = event.target as Element | null;
 
         const blockElement = element?.closest<HTMLElement>(
-            '[data-mkl-block-id]',
+            '[data-block-id]',
         );
 
-        const blockId = blockElement?.dataset.mklBlockId;
+        const blockId = blockElement?.dataset.blockId;
 
         if (!blockId) {
             return;
@@ -388,20 +395,20 @@ function App() {
             getTargetIds: () => {
                 return Array.from(
                     doc.querySelectorAll<HTMLElement>(
-                        '[data-mkl-block-id]',
+                        '[data-block-id]',
                     ),
                 )
-                    .map((element) => element.dataset.mklBlockId ?? '')
+                    .map((element) => element.dataset.blockId ?? '')
                     .filter(Boolean);
             },
 
             getTargetElement: (id) => {
                 return Array.from(
                     doc.querySelectorAll<HTMLElement>(
-                        '[data-mkl-block-id]',
+                        '[data-block-id]',
                     ),
                 ).find(
-                    (element) => element.dataset.mklBlockId === id,
+                    (element) => element.dataset.blockId === id,
                 ) ?? null;
             },
 
@@ -496,6 +503,28 @@ function App() {
         setEdits(next);
 
         scheduleBlockRender(blockId);
+    }
+
+    // Let uploads be written to dist/assets/uploads/ instead of embedded.
+    async function connectFolder() {
+        try {
+            const name = await connectAssetsFolder();
+
+            if (name) {
+                setFolderVersion((version) => version + 1);
+                setStatus({
+                    kind: 'ok',
+                    text: `Uploads are saved to ${name}/assets/uploads/.`,
+                });
+            }
+        } catch (err) {
+            setStatus({
+                kind: 'error',
+                text: err instanceof Error
+                    ? err.message
+                    : 'Failed to open the folder.',
+            });
+        }
     }
 
     // Save the active page, with all edits applied, as a new HTML file.
@@ -660,6 +689,19 @@ function App() {
                         <span class={`ed-status is-${status.kind}`}>
                             {status.text}
                         </span>
+                    )}
+
+                    {isFolderAccessSupported() && (
+                        <button
+                            type="button"
+                            class="ed-button is-secondary"
+                            title="Choose the site's dist folder so uploads are saved as files"
+                            onClick={() => void connectFolder()}
+                        >
+                            {getConnectedFolderName()
+                                ? `Assets: ${getConnectedFolderName()}`
+                                : 'Assets folder…'}
+                        </button>
                     )}
 
                     <button

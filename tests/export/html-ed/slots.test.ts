@@ -49,7 +49,7 @@ describe('BlockInstanceCollector.encodeSlots', () => {
         });
 
         expect(slots['card-001']).toEqual({
-            children: { $mklHtml: '<b>bold</b>' },
+            children: { $html: '<b>bold</b>' },
         });
     });
 
@@ -69,8 +69,8 @@ describe('BlockInstanceCollector.encodeSlots', () => {
 
         expect(slots['card-001']).toEqual({
             slides: [
-                { $mklHtml: '<i>a</i>' },
-                { $mklHtml: '<i>b</i>' },
+                { $html: '<i>a</i>' },
+                { $html: '<i>b</i>' },
             ],
             style: { color: 'red' },
         });

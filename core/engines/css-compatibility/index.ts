@@ -12,27 +12,27 @@
 @layer theme {
     :root,
     :host {
-        --mkl-color-neon-cyan: #22f0ff;
+        --color-neon-cyan: #22f0ff;
     }
 }
 
-.mkl\:bg-neon-cyan\/\[0\.06\] {
-    background-color: var(--mkl-color-neon-cyan)
+.bg-neon-cyan\/\[0\.06\] {
+    background-color: var(--color-neon-cyan)
 }
-.mkl\:bg-neon-cyan,
-.mkl\:bg-neon-cyan\/10 {
-    background-color: var(--mkl-color-neon-cyan)
+.bg-neon-cyan,
+.bg-neon-cyan\/10 {
+    background-color: var(--color-neon-cyan)
 }
 
 ==================>
 
-.mkl\:bg-neon-cyan\/\[0\.06\] {
+.bg-neon-cyan\/\[0\.06\] {
     background-color: rgba(34, 240, 255, 0.06)
 }
-.mkl\:bg-neon-cyan {
-    background-color: var(--mkl-color-neon-cyan)
+.bg-neon-cyan {
+    background-color: var(--color-neon-cyan)
 }
-.mkl\:bg-neon-cyan\/10 {
+.bg-neon-cyan\/10 {
     background-color: rgba(34, 240, 255, 0.1)
 }
 

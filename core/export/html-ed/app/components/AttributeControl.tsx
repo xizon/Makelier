@@ -17,6 +17,7 @@ import {
 
 import { resolvePreviewUrl } from '../utils/asset-url.ts';
 
+import MediaUpload from './MediaUpload.tsx';
 import ObjectControl from './ObjectControl.tsx';
 import ArrayControl from './ArrayControl.tsx';
 
@@ -117,6 +118,9 @@ function AttributeControl({
             </div>
         );
     } else if (type === 'boolean' || config.control === 'checkbox') {
+        console.log('---------',Boolean(value)); // false
+         console.log('---------',value); // undefined
+          console.log('---------',stringValue); // ""
         control = (
             <label class="ed-checkbox">
                 <input
@@ -131,6 +135,9 @@ function AttributeControl({
         const min = config.min ?? 0;
         const max = config.max ?? 100;
         const step = config.step ?? 1;
+        const fill = max > min
+            ? Math.min(100, Math.max(0, (numberValue - min) / (max - min) * 100))
+            : 0;
 
         control = (
             <div class="ed-range-control">
@@ -140,6 +147,8 @@ function AttributeControl({
                     max={max}
                     step={step}
                     value={numberValue}
+                    // Filled part of the track.
+                    style={`--fill: ${fill}%`}
                     onInput={(event) => {
                         onChange(Number(event.currentTarget.value));
                     }}
@@ -202,6 +211,13 @@ function AttributeControl({
                     onInput={(event) => onChange(event.currentTarget.value)}
                 />
 
+                {(type === 'image' || type === 'video') && (
+                    <MediaUpload
+                        accept={type === 'video' ? 'video/*' : 'image/*'}
+                        onUploaded={(url) => onChange(url)}
+                    />
+                )}
+
                 {type === 'image' && stringValue && (
                     <img
                         class="ed-media-preview"
@@ -230,6 +246,12 @@ function AttributeControl({
                     value={stringValue}
                     onInput={(event) => onChange(event.currentTarget.value)}
                 />
+                {imageLike && (
+                    <MediaUpload
+                        accept="image/*"
+                        onUploaded={(url) => onChange(url)}
+                    />
+                )}
                 {imageLike && stringValue && (
                     <img
                         class="ed-media-preview"

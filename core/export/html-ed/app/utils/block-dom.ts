@@ -26,7 +26,7 @@ import {
  * has edits is rendered again.
  */
 
-export const BLOCK_ID_ATTRIBUTE = 'data-mkl-block-id';
+export const BLOCK_ID_ATTRIBUTE = 'data-block-id';
 
 export interface BlockEditContext {
     page: EditorPage;

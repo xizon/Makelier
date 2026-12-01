@@ -159,7 +159,7 @@ export function dependencyCheckerPlugin(
     }
 
     return {
-        name: 'mkl-dependency-checker',
+        name: 'dependency-checker',
         enforce: 'pre',
 
         configResolved(resolvedConfig) {

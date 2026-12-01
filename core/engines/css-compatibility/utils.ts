@@ -209,7 +209,7 @@ function splitArguments(
  * Extract color-mix information.
  *
  * Supports:
- * color-mix(in oklab, var(--mkl-color-xxx) 6%, transparent)
+ * color-mix(in oklab, var(--color-xxx) 6%, transparent)
  */
 export function extractColorMix(
     value: string,

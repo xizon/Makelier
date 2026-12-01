@@ -69,14 +69,14 @@ export function injectBlockInstanceIds(
                     }
 
                     const existingIdAttr = node.attrs.find(
-                        (attr) => attr.name === 'data-mkl-block-id',
+                        (attr) => attr.name === 'data-block-id',
                     );
 
                     if (existingIdAttr) {
                         existingIdAttr.value = instance.id;
                     } else {
                         node.attrs.push({
-                            name: 'data-mkl-block-id',
+                            name: 'data-block-id',
                             value: instance.id,
                         });
                     }

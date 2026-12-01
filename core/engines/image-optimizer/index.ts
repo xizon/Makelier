@@ -15,6 +15,10 @@ import type {
     OptimizationStats,
 } from '../../utils/types.ts';
 
+import {
+    DEFAULT_PREFIX
+} from '../../utils/const.ts';
+
 
 /**
  * Image file extensions to scan.
@@ -136,7 +140,7 @@ async function optimizeImage(
         return null;
     }
 
-    const tempPath = `${filePath}.mkl-tmp`;
+    const tempPath = `${filePath}.${DEFAULT_PREFIX}-tmp`;
 
     try {
         await fs.writeFile(tempPath, output);

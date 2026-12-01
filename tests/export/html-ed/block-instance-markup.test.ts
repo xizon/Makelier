@@ -58,7 +58,7 @@ describe('injectBlockInstanceIds', () => {
         );
 
         expect(result).toContain(
-            'data-mkl-block-id="hero-001"',
+            'data-block-id="hero-001"',
         );
     });
 
@@ -96,8 +96,8 @@ describe('injectBlockInstanceIds', () => {
             blocks,
         );
 
-        expect(result).toContain('data-mkl-block-id="hero-001"');
-        expect(result).toContain('data-mkl-block-id="card-001"');
+        expect(result).toContain('data-block-id="hero-001"');
+        expect(result).toContain('data-block-id="card-001"');
     });
 
     it('throws when a collected instance is not rendered', () => {
@@ -117,7 +117,7 @@ describe('injectBlockInstanceIds', () => {
         const html = `
             <section
                 data-component="hero"
-                data-mkl-block-id="old-id"
+                data-block-id="old-id"
             >Hero</section>
         `;
 
@@ -127,11 +127,11 @@ describe('injectBlockInstanceIds', () => {
             blocks,
         );
 
-        expect(result).toContain('data-mkl-block-id="hero-001"');
+        expect(result).toContain('data-block-id="hero-001"');
         expect(result).not.toContain('old-id');
 
         expect(
-            result.match(/data-mkl-block-id=/g),
+            result.match(/data-block-id=/g),
         ).toHaveLength(1);
     });
 });
