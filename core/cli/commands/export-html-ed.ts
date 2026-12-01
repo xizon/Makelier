@@ -18,6 +18,12 @@ import type {
     DiscoveredSite,
 } from '../../utils/types.ts';
 
+
+import {
+    buildHtmlEditor,
+} from '../../export/html-ed/editor-build.ts';
+
+
 export async function runExportHtmlEd(
     sites: DiscoveredSite[],
 ): Promise<void> {
@@ -61,12 +67,17 @@ export async function runExportHtmlEd(
             blocks,
         });
 
-        // 4. Write Editor project data.
+
+        // 4. Build the standalone Editor application.
+        await buildHtmlEditor(site.paths.dist);
+
+        // 5. Write Editor project data.
         await writeEditorProject({
             outDir: site.paths.dist,
             blocks,
             pages: editorPages,
         });
+
 
         console.log(
             `[Makelier] HTML Editor export completed: ${site.paths.dist}/html-editor`,

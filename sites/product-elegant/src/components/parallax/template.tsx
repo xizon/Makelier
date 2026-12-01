@@ -4,12 +4,15 @@ import TextShimmer from '@/components/text-shimmer';
 
 type ParallaxProps = {
     id?: string;
+    /** @control image  */
     image?: string;
     imageAlt?: string;
     eyebrow?: string;
     title?: string;
+    /** @control html  */
     body?: string;
     figure?: string;
+    show?: boolean;
 };
 
 export function Template({
@@ -20,6 +23,7 @@ export function Template({
     title = '',
     body = '',
     figure = '',
+    show = true,
 }: ParallaxProps) {
     return (
         <section id={id || undefined} className="mkl-parallax">

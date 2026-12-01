@@ -3,40 +3,41 @@
  * Template Engine
  *
  * Required dependency: "ts-morph"
- *
- * Pipeline:
- *
- * template.tsx
- *     │
- *     ▼
- *   Parser
- *     │
- *     ▼
- *  Analyzer
- *     │
- *     ├── Template Component
- *     ├── Props
- *     ├── Children
- *     ├── Type References
- *     └── JSX Declarations
- *     │
- *     ▼
- * Structural Validation
- *     │
- *     ▼
- * Transformer
- *     │
- *     ├── Convert JSX.Element → ReactNode
- *     ├── Add ReactNode type import when needed
- *     ├── Preserve Custom Props
- *     └── Preserve Existing Imports
- *     │
- *     ▼
- *  Validator (optional TypeScript diagnostics)
- *     │
- *     ▼
- * React template.tsx
  */
+/*
+
+template.tsx
+    │
+    ▼
+  Parser
+    │
+    ▼
+ Analyzer
+    │
+    ├── Template Component
+    ├── Props
+    ├── Children
+    ├── Type References
+    └── JSX Declarations
+    │
+    ▼
+Structural Validation
+    │
+    ▼
+Transformer
+    │
+    ├── Convert JSX.Element → ReactNode
+    ├── Add ReactNode type import when needed
+    ├── Preserve Custom Props
+    └── Preserve Existing Imports
+    │
+    ▼
+ Validator (optional TypeScript diagnostics)
+    │
+    ▼
+React template.tsx
+
+*/
 
 
 

@@ -5,6 +5,34 @@ import { createServer } from 'vite';
 import { h } from 'preact';
 import renderToString from 'preact-render-to-string';
 
+/*
+Export HTML Editor
+       │
+       ▼
+Generate Template Registry
+       │
+       ▼
+Render Initial Pages
+       │
+       ▼
+Write Editor Project
+       │
+       ▼
+Load Editor
+       │
+       ▼
+Select Block
+       │
+       ▼
+Edit Attributes
+       │
+       ▼
+Render Template (SSR)
+       │
+       ▼
+Update Preview
+*/
+
 import type {
     PageDefinition,
     ViteManifest,
