@@ -699,7 +699,7 @@ function renderValueControl({
         }));
     }
 
-    // Controls selected explicitly with `@type image|video|icon|color`
+    // Controls selected explicitly with `@control image|video|icon|color`
     // =========================
     if (types.includes('image')) {
         return wrap(createElement(ImageControl, {
@@ -739,7 +739,7 @@ function renderValueControl({
         const text = typeof value === 'string' ? value : '';
 
         // Name-based guess, kept for components that carry no
-        // `@type` tag (`@type string` switches it off).
+        // `@control` tag (`@control string` switches it off).
         if (!config.plain && isImageName(name)) {
             return wrap(createElement(ImageControl, {
                 label,
@@ -797,7 +797,7 @@ function renderValueControl({
     if (types.includes('number')) {
         const { min, max, step } = config;
 
-        // Slider (`@type range min= max= step=`)
+        // Slider (`@control range min= max= step=`)
         if (config.control === 'range' && min !== undefined && max !== undefined) {
             return wrap(wrapField(
                 createElement(RangeControl, {
@@ -814,7 +814,7 @@ function renderValueControl({
             ));
         }
 
-        // Number field; `@type number min= max= step=` adds bounds.
+        // Number field; `@control number min= max= step=` adds bounds.
         const clamp = (input: number) => Math.min(
             max ?? Infinity,
             Math.max(min ?? -Infinity, input),

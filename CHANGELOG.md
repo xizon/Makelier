@@ -6,6 +6,7 @@
 #### = 1.2.05-alpha (November 30, 2026) =
 
 * core: Enhance block control type conversion via extended JSDoc fields.
+* core: Use the unique JSDoc attribute `@control` to mark special editor types, and remove the old types.
 
 
 #### = 1.2.02-alpha (November 29, 2026) =

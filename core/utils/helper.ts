@@ -6,7 +6,6 @@ import { createHash } from 'node:crypto';
 import { Node } from 'ts-morph';
 import {
     CONTROL_TAG_NAME,
-    LEGACY_CONTROL_TAG_NAME,
 } from '../utils/const.ts';
 
 /**
@@ -352,19 +351,14 @@ export function clean(value: string): string {
 }
 
 
-
 /**
- * Read the `@type <tag> [key=value ...]` JSDoc tag of a property
- * declaration (`@makelier` is accepted as an older spelling).
+ * Read the `@control <tag> [key=value ...]` JSDoc tag of a property
+ * declaration.
  *
  * Returns the raw tag name and its `key=value` parameters (not
- * validated), or null when the property has no such tag. Words that
- * are not `key=value` are treated as description and ignored.
- *
- * `@type` is also TypeScript's own type tag: it parses the word after
- * it as a type and drops it from the comment text, so its raw text is
- * read instead. A real type annotation such as `@type {string}` is not
- * ours and is ignored.
+ * validated), or null when the property has no such tag. Only the
+ * first line counts, and words that are not `key=value` are treated
+ * as description and ignored.
  */
 export function readControlTag(
     declaration: Node,
@@ -373,24 +367,12 @@ export function readControlTag(
 
     for (const doc of declaration.getJsDocs()) {
         for (const tag of doc.getTags()) {
-            const tagName = tag.getTagName();
+            if (tag.getTagName() !== CONTROL_TAG_NAME) continue;
 
-            if (
-                tagName !== CONTROL_TAG_NAME &&
-                tagName !== LEGACY_CONTROL_TAG_NAME
-            ) {
-                continue;
-            }
-
-            // Raw text: `@type image min=0`. Only the first line counts.
-            const text = tag.getText()
-                .replace(/^@\S+/, '')
+            const [name = '', ...rest] = (tag.getCommentText() ?? '')
                 .split(/\r?\n/)[0]
-                .trim();
-
-            const [name = '', ...rest] = text.split(/\s+/);
-
-            if (name.startsWith('{')) continue;
+                .trim()
+                .split(/\s+/);
 
             const params: Record<string, string> = {};
 

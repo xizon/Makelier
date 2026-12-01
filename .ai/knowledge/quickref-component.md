@@ -41,16 +41,16 @@ export function Template({ title = 'Gallery', children }: ProductGalleryProps) {
 
 ### WordPress block controls
 
-Add a `@type` JSDoc tag when a prop needs more than the default control of its type, so `export:wp` gives the right sidebar control:
+Add a `@control` JSDoc tag when a prop needs more than the default control of its type, so `export:wp` gives the right sidebar control:
 
 ```tsx
 interface HeroProps {
-    /** @type image */
+    /** @control image */
     image?: string;      // media upload
     imageAlt?: string;   // alt text: no tag
-    /** @type range min=0 max=1 step=0.1 */
+    /** @control range min=0 max=1 step=0.1 */
     overlay?: number;    // slider
-    /** @type radio */
+    /** @control radio */
     align?: 'left' | 'center' | 'right';   // radio buttons
 }
 ```
@@ -160,6 +160,6 @@ Each ```tsx block is ONE bare JSX expression: no `import`, no `export`, no `retu
 - [ ] `index.ts` is the exact one-liner
 - [ ] template has no browser APIs; controller exports `mount` with full cleanup
 - [ ] `examples.md` matches the implementation
-- [ ] media-URL / color / long-text / HTML string props carry a `@type` tag; `range` / `number` / `radio` / `checkbox` only where `component-rules.md` says so
-- [ ] each `@type textarea` prop is output with `white-space: pre-line`
+- [ ] media-URL / color / long-text / HTML string props carry a `@control` tag; `range` / `number` / `radio` / `checkbox` only where `component-rules.md` says so
+- [ ] each `@control textarea` prop is output with `white-space: pre-line`
 - [ ] `node tools/ai/check-ai.mjs <site>` prints no ERROR

@@ -693,7 +693,7 @@ export type BlockAttributeType =
 
 /**
  * String-based attribute types that can be selected with a
- * `@type <tag>` JSDoc tag on a Template prop.
+ * `@control <tag>` JSDoc tag on a Template prop.
  */
 export type BlockControlTag =
     | 'string'
@@ -709,7 +709,7 @@ export type BlockControlTag =
     | 'checkbox';
 
 /**
- * A parsed `@type <tag> [key=value ...]` JSDoc tag.
+ * A parsed `@control <tag> [key=value ...]` JSDoc tag.
  */
 export interface ControlTagInfo {
     name: string;
@@ -730,17 +730,17 @@ export interface BlockAttributeConfig {
     default?: unknown;
     properties?: Record<string, BlockAttributeConfig>;
     /**
-     * Set by `@type string`: always render a plain text field,
+     * Set by `@control string`: always render a plain text field,
      * even when the prop name looks like an image or a color.
      */
     plain?: boolean;
-    /** Editor control variant selected by a `@type` tag. */
+    /** Editor control variant selected by a `@control` tag. */
     control?: BlockControlVariant;
     /** Editor label set with `@label`; replaces the one made from the prop name. */
     label?: string;
     /** Help text set with `@help`; shown with the control. */
     help?: string;
-    /** Bounds for `@type number` / `@type range`. */
+    /** Bounds for `@control number` / `@control range`. */
     min?: number;
     max?: number;
     step?: number;

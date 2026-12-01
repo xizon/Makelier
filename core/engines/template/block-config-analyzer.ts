@@ -166,8 +166,8 @@ function applyToAttribute(
         if (values.min === undefined || values.max === undefined) {
             if (problems === 0) {
                 warnProp(
-                    '@type range needs min and max, for example ' +
-                    '`@type range min=0 max=100`. The tag was ignored.',
+                    '@control range needs min and max, for example ' +
+                    '`@control range min=0 max=100`. The tag was ignored.',
                 );
             }
 
@@ -190,7 +190,7 @@ function applyToAttribute(
 }
 
 /**
- * Apply a `@type <tag> [key=value ...]` annotation to an
+ * Apply a `@control <tag> [key=value ...]` annotation to an
  * analyzed attribute.
  *
  * The tag applies to the prop itself or, for an array, to every item.
@@ -211,7 +211,7 @@ function applyControlTag(
 
     if (!(CONTROL_TAGS as readonly string[]).includes(tag.name)) {
         warnProp(
-            `unknown @type "${tag.name}". ` +
+            `unknown @control "${tag.name}". ` +
             `Use one of: ${CONTROL_TAGS.join(', ')}.`,
         );
         return config;
@@ -226,9 +226,9 @@ function applyControlTag(
     if (unknownKeys.length) {
         warnProp(
             allowed.length
-                ? `@type ${name} accepts ${allowed.join(', ')}, ` +
+                ? `@control ${name} accepts ${allowed.join(', ')}, ` +
                   `not ${unknownKeys.join(', ')}. They were ignored.`
-                : `@type ${name} takes no parameters ` +
+                : `@control ${name} takes no parameters ` +
                   `(${unknownKeys.join(', ')} ignored).`,
         );
     }
@@ -249,7 +249,7 @@ function applyControlTag(
     }
 
     warnProp(
-        `@type ${name} only applies to ${TAG_TARGETS[name]} ` +
+        `@control ${name} only applies to ${TAG_TARGETS[name]} ` +
         `(or arrays of them). The tag was ignored.`,
     );
 
@@ -259,7 +259,7 @@ function applyControlTag(
 /**
  * Apply the `@label` and `@help` tags of a prop.
  *
- * They are independent of `@type` and work on any prop. A tag
+ * They are independent of `@control` and work on any prop. A tag
  * without text is reported and ignored.
  */
 function applyTextTags(
@@ -744,7 +744,7 @@ export function analyzeBlockConfig(
             ) {
                 warn?.(
                     'Prop "children" is always an HTML field; ' +
-                    'its @type tag was ignored.',
+                    'its @control tag was ignored.',
                 );
             }
 
@@ -801,7 +801,7 @@ export function analyzeBlockConfig(
 
         if (!resolved) continue;
 
-        // `@type <tag>` picks a dedicated editor control.
+        // `@control <tag>` picks a dedicated editor control.
         const config = applyTextTags(
             applyControlTag(
                 resolved,

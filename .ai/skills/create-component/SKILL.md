@@ -27,7 +27,7 @@ Follow all component implementation, styling, and documentation requirements def
      - Define the static HTML structure and import `./style.css`.
      - Map component props to appropriate HTML attributes or `data-*` attributes.
      - Do not use browser APIs or introduce runtime side effects (templates are server-rendered).
-     - Annotate props that need more than the default control (image/video URL, inline SVG icon, color, long text, HTML, bounded number, radio, checkbox) with `@type <tag>` (WordPress block controls, `component-rules.md`); a `textarea` prop also needs `white-space: pre-line` on the element that outputs it.
+     - Annotate props that need more than the default control (image/video URL, inline SVG icon, color, long text, HTML, bounded number, radio, checkbox) with `@control <tag>` (WordPress block controls, `component-rules.md`); a `textarea` prop also needs `white-space: pre-line` on the element that outputs it.
      - Follow `style-rules.md` for Tailwind utilities and custom class names.
 
    - `controller.ts`:
@@ -65,7 +65,7 @@ Follow all component implementation, styling, and documentation requirements def
 - Inspect the existing component implementation and its `examples.md` before making changes.
 - Preserve the component's existing form (full or lightweight). Do not add or remove `style.css` / `controller.ts` unless the user asks.
 - Read the target Site's `src/styles/tailwind.css` to confirm its configured prefix.
-- Keep public props backward compatible whenever possible, and keep their existing `@type` tags.
+- Keep public props backward compatible whenever possible, and keep their existing `@control` tags.
 - Whenever the component's template, public props, default values, behavior, usage, or dependencies change, update `examples.md` and `manifest.json` accordingly.
 - If an existing `examples.md` still uses `import` / `export` or `...` placeholders, rewrite its examples to the bare JSX form in `component-rules.md` while you are editing it.
 - If public props or component behavior change, inspect and update any pages that use the component.

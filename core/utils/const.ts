@@ -4,8 +4,7 @@ import type {
 } from './types.ts';
 
 
-export const CONTROL_TAG_NAME = 'type'; /* JSDoc tag that selects the editor control of a prop: @type image */
-export const LEGACY_CONTROL_TAG_NAME = 'makelier'; /* Older spelling of CONTROL_TAG_NAME, still accepted */
+export const CONTROL_TAG_NAME = 'control'; /* JSDoc tag that selects the editor control of a prop: @control image */
 export const LABEL_TAG_NAME = 'label'; /* JSDoc tag that sets the editor label of a prop: @label Select Your Image */
 export const HELP_TAG_NAME = 'help'; /* JSDoc tag that sets the help text under a prop's control: @help Shown under the field */
 export const DEFAULT_PREFIX = 'mkl';

@@ -1,6 +1,6 @@
 
 /*
-Which JSDoc comment formats are recognized as a `@type` tag.
+Which JSDoc comment formats are recognized as a `@control` tag.
 
 npx vitest run tests/template/tag-formats.test.ts
 */
@@ -50,20 +50,20 @@ function withProps(props: string) {
     `;
 }
 
-describe('@type tag comment formats', () => {
+describe('@control tag comment formats', () => {
     it('recognizes the formats used in real components', () => {
         const { attributes, warnings } = analyze(withProps(`
             /** Notice title. */
-            /** @type image */
+            /** @control image */
             title?: string;
 
-            /** @type textarea */
+            /** @control textarea */
             tags?: string;
 
-            /** Tagline Here.   @type textarea */
+            /** Tagline Here.   @control textarea */
             tagline?: string;
 
-            /**   @type color */
+            /**   @control color */
             color?: string;
         `));
 
@@ -82,7 +82,7 @@ describe('@type tag comment formats', () => {
             /**
              * Hero picture.
              *
-             * @type image
+             * @control image
              */
             image: string;
         `));
@@ -93,7 +93,7 @@ describe('@type tag comment formats', () => {
 
     it('recognizes a tag followed by more description text', () => {
         const { attributes, warnings } = analyze(withProps(`
-            /** @type textarea Long intro paragraph. */
+            /** @control textarea Long intro paragraph. */
             intro: string;
         `));
 
@@ -101,11 +101,11 @@ describe('@type tag comment formats', () => {
         expect(warnings).toEqual([]);
     });
 
-    it('uses the first @type tag when several are written', () => {
+    it('uses the first @control tag when several are written', () => {
         const { attributes } = analyze(withProps(`
             /**
-             * @type image
-             * @type color
+             * @control image
+             * @control color
              */
             value: string;
         `));
@@ -115,10 +115,10 @@ describe('@type tag comment formats', () => {
 
     it('ignores non-JSDoc comments', () => {
         const { attributes, warnings } = analyze(withProps(`
-            // @type image
+            // @control image
             a: string;
 
-            /* @type image */
+            /* @control image */
             b: string;
         `));
 
@@ -136,7 +136,7 @@ describe('@type tag comment formats', () => {
         // token (`{` or `;`) as that token's trailing comment, so it is
         // never attached to the prop that follows it.
         const { attributes, warnings } = analyze(`
-            export interface Slide { /** @type image */ cover: string; label: string }
+            export interface Slide { /** @control image */ cover: string; label: string }
 
             export interface Props {
                 slides: Slide[];
@@ -176,7 +176,7 @@ describe('@type tag comment formats', () => {
 
     it('treats a tag without a value as an unknown tag', () => {
         const { attributes, warnings } = analyze(withProps(`
-            /** @type */
+            /** @control */
             image: string;
         `));
 
@@ -187,9 +187,9 @@ describe('@type tag comment formats', () => {
     it('works on a type alias as well as an interface', () => {
         const { attributes } = analyze(`
             type Props = {
-                /** @type image */
+                /** @control image */
                 image?: string;
-                /**   @type color */
+                /**   @control color */
                 accent?: string;
             };
 

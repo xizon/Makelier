@@ -454,7 +454,7 @@ describe('analyzeBlockConfig', () => {
         });
     });
 
-    describe('@type control tags', () => {
+    describe('@control control tags', () => {
         function analyzeWithWarnings(source: string) {
             const warnings: string[] = [];
 
@@ -480,14 +480,14 @@ describe('analyzeBlockConfig', () => {
         it('maps tagged string props to dedicated types', () => {
             const { result, warnings } = analyzeWithWarnings(`
                 type Props = {
-                    /** @type image */
+                    /** @control image */
                     image?: string;
                     imageAlt?: string;
-                    /** @type color */
+                    /** @control color */
                     accent: string;
-                    /** @type textarea */
+                    /** @control textarea */
                     bio: string;
-                    /** @type html */
+                    /** @control html */
                     body: string;
                 };
 
@@ -512,7 +512,7 @@ describe('analyzeBlockConfig', () => {
                 interface Props {
                     /**
                      * Hero picture.
-                     * @type image
+                     * @control image
                      */
                     image?: string;
                 }
@@ -531,7 +531,7 @@ describe('analyzeBlockConfig', () => {
         it('applies a tag on a string array to every item', () => {
             const { result } = analyzeWithWarnings(`
                 interface Props {
-                    /** @type image */
+                    /** @control image */
                     gallery: string[];
                 }
 
@@ -549,7 +549,7 @@ describe('analyzeBlockConfig', () => {
         it('applies tags inside nested objects and array items', () => {
             const { result } = analyzeWithWarnings(`
                 interface Slide {
-                    /** @type image */
+                    /** @control image */
                     picture: string;
                     caption: string;
                 }
@@ -575,12 +575,12 @@ describe('analyzeBlockConfig', () => {
             });
         });
 
-        it('marks @type string props as plain text', () => {
+        it('marks @control string props as plain text', () => {
             const { result, warnings } = analyzeWithWarnings(`
                 interface Props {
-                    /** @type string */
+                    /** @control string */
                     iframeSrc: string;
-                    /** @type string */
+                    /** @control string */
                     labels: string[];
                 }
 
@@ -621,9 +621,9 @@ describe('analyzeBlockConfig', () => {
         it('warns about unknown tags and keeps the plain type', () => {
             const { result, warnings } = analyzeWithWarnings(`
                 interface Props {
-                    /** @type imgae */
+                    /** @control imgae */
                     image: string;
-                    /** @type */
+                    /** @control */
                     other: string;
                 }
 
@@ -645,9 +645,9 @@ describe('analyzeBlockConfig', () => {
         it('warns when a tag is used on a non-string prop', () => {
             const { result, warnings } = analyzeWithWarnings(`
                 interface Props {
-                    /** @type image */
+                    /** @control image */
                     count: number;
-                    /** @type color */
+                    /** @control color */
                     size: 'sm' | 'lg';
                 }
 
@@ -671,7 +671,7 @@ describe('analyzeBlockConfig', () => {
                 }
 
                 interface Props {
-                    /** @type textarea */
+                    /** @control textarea */
                     children?: JSX.Element;
                 }
 
@@ -691,7 +691,7 @@ describe('analyzeBlockConfig', () => {
         it('does not fail without a warn callback', () => {
             const result = analyze(`
                 interface Props {
-                    /** @type nope */
+                    /** @control nope */
                     image: string;
                 }
 

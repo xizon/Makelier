@@ -1,7 +1,6 @@
 
 /*
-`@label` and `@help`, and the spelling of the control tag:
-`@type` (with `@makelier` as an older alias).
+`@control`, `@label` and `@help`.
 
 npx vitest run tests/template/label-help-tags.test.ts
 */
@@ -44,62 +43,33 @@ function analyze(props: string) {
     return { attributes: result.attributes, warnings };
 }
 
-describe('control tag spelling', () => {
-    it('still accepts @makelier as an older spelling', () => {
+describe('control tag', () => {
+    it('reads the control from @control', () => {
         const { attributes, warnings } = analyze(`
-            /** @makelier image */
+            /** @control image */
             cover: string;
 
-            /** @makelier range min=0 max=1 step=0.1 */
-            overlay: number;
-        `);
-
-        expect(attributes.cover).toEqual({ type: 'image' });
-        expect(attributes.overlay).toMatchObject({
-            type: 'number',
-            control: 'range',
-            max: 1,
-        });
-        expect(warnings).toEqual([]);
-    });
-
-    it('reads the control from @type even though TypeScript owns the tag', () => {
-        const { attributes } = analyze(`
-            /** @type range min=2 max=8 */
+            /** @control range min=2 max=8 */
             columns: number;
         `);
 
+        expect(attributes.cover).toEqual({ type: 'image' });
         expect(attributes.columns).toMatchObject({
             control: 'range',
             min: 2,
             max: 8,
         });
-    });
-
-    it('ignores a real type annotation such as @type {string}', () => {
-        const { attributes, warnings } = analyze(`
-            /** @type {string} */
-            title: string;
-
-            /** @type {import('./x').Y} */
-            other: string;
-        `);
-
-        expect(attributes).toEqual({
-            title: { type: 'string' },
-            other: { type: 'string' },
-        });
         expect(warnings).toEqual([]);
     });
 
-    it('names @type in warnings', () => {
+    it('names @control in warnings', () => {
         const { warnings } = analyze(`
-            /** @type imgae */
+            /** @control imgae */
             cover: string;
         `);
 
         expect(warnings).toHaveLength(1);
-        expect(warnings[0]).toContain('@type');
+        expect(warnings[0]).toContain('@control');
         expect(warnings[0]).toContain('imgae');
     });
 });
@@ -121,11 +91,11 @@ describe('@label', () => {
 
     it('works next to a control tag, on the same line or below it', () => {
         const { attributes } = analyze(`
-            /** @type image  @label Select Your Image */
+            /** @control image  @label Select Your Image */
             a: string;
 
             /**
-             * @type image
+             * @control image
              * @label Hero picture
              */
             b: string;
@@ -189,7 +159,7 @@ describe('@label', () => {
         const { attributes } = analyze(`
             slides: {
                 /** @label Slide picture */
-                /** @type image */
+                /** @control image */
                 picture: string;
                 caption: string;
             }[];
@@ -263,7 +233,7 @@ describe('@help', () => {
     it('combines with @label and the control tag', () => {
         const { attributes, warnings } = analyze(`
             /**
-             * @type range min=0 max=1 step=0.1
+             * @control range min=0 max=1 step=0.1
              * @label Overlay strength
              * @help 0 is clear, 1 is solid.
              */

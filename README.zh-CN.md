@@ -12,12 +12,12 @@
 
 
 <p align="center">
-  🇺🇸 <b><a href="./README.md">English</a></b> &nbsp;|&nbsp; 🇨🇳 简体中文
+  🇺🇸 <a href="./README.md">English</a> &nbsp;|&nbsp; 🇨🇳 <b>简体中文</b> &nbsp;/&nbsp; <a href="./README.zh-Hant.md">繁體中文</a>
 </p>
 
 
 
-**使用原生 Web 技术构建可由 AI 持续迭代的 HTML 网站，并将组件一键转换为可交付的 WordPress 区块。。**
+**使用原生 Web 技术构建可由 AI 持续迭代的 HTML 网站，并将组件一键转换为可交付的 WordPress 区块。**
 
 AI 可以在几秒钟内生成一个网站，但真正的挑战在于如何让它保持可维护性。Makelier 将 HTML、CSS 和 JavaScript 组织成结构清晰的源文件，让 AI 生成的网站能够持续迭代，而不必每次都从头开始。
 
