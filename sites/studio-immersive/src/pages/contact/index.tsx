@@ -19,7 +19,7 @@ export default function ContactPage() {
                 { key: 'contact', label: 'Contact', href: './contact.html' },
             ]}
             footer={{
-                text: '© 2026 Makelier.',
+                text: '&copy; 2026 Makelier.',
                 href: '#',
             }}
             contact={{

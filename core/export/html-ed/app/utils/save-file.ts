@@ -1,3 +1,8 @@
+import type {
+    SaveFileType,
+    SaveTarget,
+} from '../../../../utils/types.ts';
+
 /**
  * Save a text file.
  *
@@ -5,10 +10,6 @@
  * so the file can be placed next to the page's `assets/` folder.
  * Other browsers: a normal download.
  */
-
-export interface SaveTarget {
-    write: (content: string) => Promise<void>;
-}
 
 type SaveFilePicker = (options: {
     suggestedName: string;
@@ -23,24 +24,18 @@ type SaveFilePicker = (options: {
     }>;
 }>;
 
-/**
- * Ask where to save. Must be called straight from the click handler,
- * because browsers require a user gesture for the dialog.
- *
- * Resolves with null when the user cancels.
- */
-export interface SaveFileType {
-    description: string;
-    mime: string;
-    extension: string;
-}
-
 const HTML_FILE: SaveFileType = {
     description: 'HTML file',
     mime: 'text/html',
     extension: '.html',
 };
 
+/**
+ * Ask where to save. Must be called straight from the click handler,
+ * because browsers require a user gesture for the dialog.
+ *
+ * Resolves with null when the user cancels.
+ */
 export async function pickSaveTarget(
     suggestedName: string,
     type: SaveFileType = HTML_FILE,

@@ -118,7 +118,7 @@ export function Template({
 
 > `mkl-pricing-cards` 是使用 Site 前綴的自定義類名。如果 Site 使用其他前綴，請相應替換 `mkl`。詳見[樣式規範速查](./style-conventions.md)。
 
-> 需要導出到 WordPress？prop（圖片地址、顏色、數值範圍等）可以用 `/** @control image */` 這樣的 JSDoc 標籤指定編輯器控件，詳見 [13.3 屬性與編輯器控件](./wp-integration.md#133-屬性與編輯器控件)。
+> 需要導出到 WordPress 或 HTML 編輯器？prop（圖片地址、顏色、數值範圍等）可以用 `/** @control image */` 這樣的 JSDoc 標籤指定編輯器控件，詳見 [屬性與編輯器控件](./editor-controls.md)。
 
 **4. 編寫互動 `controller.ts`**
 

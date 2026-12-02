@@ -63,7 +63,7 @@ export function Template({
                     ) : null}
                     <span className="mkl-parallax__rule" aria-hidden="true"></span>
                     {body ? (
-                        <p className="mkl-parallax__body">{body}</p>
+                        <p className="mkl-parallax__body" dangerouslySetInnerHTML={{ __html: body }}></p>
                     ) : null}
                 </div>
             </> : null}

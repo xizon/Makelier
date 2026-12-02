@@ -1,19 +1,41 @@
-import {
-    Project,
-    type SourceFile,
-} from 'ts-morph';
-
-import type { DefaultTreeAdapterMap } from 'parse5';
-import {
-    registerBlockType,
-} from '@wordpress/blocks';
-
-
 /**
- * ------------------------------------
- * For System Configuration
- * ------------------------------------
+ * Central type definitions for Makelier core.
+ *
+ * Every type that is shared between modules lives here, grouped by feature.
+ * Types that are private to one module (not exported) stay next to the code
+ * that uses them.
+ *
+ * This file only contains types: keep it free of runtime code and use
+ * `import type` for third-party types.
  */
+
+/*
+ 1. System configuration
+ 2. Site
+ 3. Component
+ 4. Page
+ 5. AI Agent index
+ 6. CLI
+ 7. Build & dev server
+ 8. Template engine
+ 9. HTML formatter
+10. Image optimizer
+11. CSS compatibility
+12. Playground
+13. Block Editor (shared)
+14. Export: React app
+15. Export: WordPress plugin
+16. Export: HTML Editor
+*/
+
+import type { Project, SourceFile } from 'ts-morph';
+import type { DefaultTreeAdapterMap } from 'parse5';
+import type { registerBlockType } from '@wordpress/blocks';
+
+// ============================================================================
+// 1. System configuration (sys.config)
+// ============================================================================
+
 export interface BuildHtmlOptions {
     /** Format generated HTML output */
     beautify?: boolean;
@@ -43,21 +65,22 @@ export interface SysConfig {
     };
 }
 
-/**
- * ------------------------------------
- * For Sites
- * ------------------------------------
- */
+// ============================================================================
+// 2. Site
+// ============================================================================
+
 export interface SiteInfo {
     name: string;
     root: string;
     components: string[];
 }
+
 export interface SiteAuthor {
     name?: string;
     website?: string;
     email?: string;
 }
+
 export interface SitePaths {
     src: string;
     public: string;
@@ -67,16 +90,6 @@ export interface SitePaths {
     styles: string;
     template?: string;
 }
-
-
-export interface SiteContext {
-    name: string;
-    title: string;
-    root: string;
-    config: SiteConfig;
-    paths: SitePaths;
-};
-
 
 export type SiteConfig = {
     name: string;
@@ -107,11 +120,42 @@ export type SiteConfig = {
     };
 };
 
-/**
- * ------------------------------------
- * For Components
- * ------------------------------------
- */
+export interface SiteContext {
+    name: string;
+    title: string;
+    root: string;
+    config: SiteConfig;
+    paths: SitePaths;
+}
+
+/** The Site, its pages and its build configuration, as used by the dev server and the builder. */
+export interface SiteContextAction {
+    projectRoot: string;
+    siteName: string;
+    site: SiteContext;
+    pages: PageDefinition[];
+    packageJson: SitePackageJson;
+    externals: ExternalMap;
+}
+
+export interface SitePackageJson {
+    name?: string;
+    version?: string;
+
+    dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
+
+    build?: SiteBuildConfig;
+}
+
+export interface SiteBuildConfig {
+    externals?: Record<string, string>;
+}
+
+// ============================================================================
+// 3. Component
+// ============================================================================
+
 export type ComponentManifest = {
     name?: string;
     version?: string;
@@ -121,24 +165,10 @@ export type ComponentManifest = {
     assets?: unknown[];
 };
 
-export type AstNode = {
-    type: string;
-    start: number;
-    end: number;
-    [key: string]: unknown;
-};
+// ============================================================================
+// 4. Page
+// ============================================================================
 
-export type ComponentRoot = {
-    name: string;
-    openingElement: AstNode;
-};
-
-
-/**
- * ------------------------------------
- * For Pages
- * ------------------------------------
- */
 export type PageSeo = {
     lang: string;
     title: string;
@@ -185,12 +215,10 @@ export type RenderDocumentOptions = {
     isIndex?: boolean;
 };
 
+// ============================================================================
+// 5. AI Agent index
+// ============================================================================
 
-/**
- * ------------------------------------
- * For Agent
- * ------------------------------------
- */
 export type IndexConfig = {
     type: 'component' | 'page';
     sourceDir: string;
@@ -213,45 +241,55 @@ export type IndexData = {
     [key: string]: unknown;
 };
 
+// ============================================================================
+// 6. CLI
+// ============================================================================
 
-/**
- * ------------------------------------
- * For CLI
- * ------------------------------------
- */
 export interface DiscoveredSite {
     name: string;
     root: string;
     configPath: string;
 }
 
+export type CliCommand = 
+"dev" 
+| "build" 
+| "preview" 
+| "export:react" 
+| "export:wp"
+| 'export:html-ed'
+; 
 
-/**
- * ------------------------------------
- * For Builder
- * ------------------------------------
- */
+export interface ParsedArgs {
+    positional: string[];
+    flags: Set<string>;
+}
+
+// ============================================================================
+// 7. Build & dev server
+// ============================================================================
+
+// ---- External libraries ----------------------------------------------------
 
 export type ExternalMap = Record<string, string>;
-export interface SiteBuildConfig {
-    externals?: Record<string, string>;
+
+export interface ExternalLibConfig {
+    fileName: string;
+    ver: string;
 }
 
-export interface SitePackageJson {
-    name?: string;
-    version?: string;
+export type ExternalLibrary = Record<string, ExternalLibConfig>;
 
-    dependencies?: Record<string, string>;
-    devDependencies?: Record<string, string>;
+export type ExternalGlobals = Record<string, string>;
 
-    build?: SiteBuildConfig;
+export interface ExternalLibraryList {
+    name: string;
+    fileName: string;
+    ver: string;
 }
 
-/**
- * ------------------------------------
- * For Server-side
- * ------------------------------------
- */
+// ---- Vite manifest & assets ------------------------------------------------
+
 export type ViteManifestChunk = {
     file: string;
     css?: string[];
@@ -260,6 +298,13 @@ export type ViteManifestChunk = {
 
 export type ViteManifest = Record<string, ViteManifestChunk>;
 
+export interface AssetInfo {
+    filePath: string;
+    devUrl: string;
+}
+
+// ---- Auto-mount plugin -----------------------------------------------------
+
 export interface AutoMountOptions {
     componentsDir?: string; // src/components
     registryEntry?: string;  // src/runtime/bridge/register.ts
@@ -267,14 +312,10 @@ export interface AutoMountOptions {
     entryFiles?: string[];
     autoMount?: boolean;
     sitesDir?: string;
-    
+
 }
 
-
-export interface AssetInfo {
-    filePath: string;
-    devUrl: string;
-}
+// ---- Dependency checker (cross-Site version check) -------------------------
 
 export interface DependencyManifest {
     name: string;
@@ -305,333 +346,11 @@ export interface DependencyCheckerOptions {
     componentsDir?: string;
 }
 
-export interface DependencyUsage {
-    source: string;
-    version: string;
-}
-
-export interface DependencyMismatch {
-    name: string;
-    usages: DependencyUsage[];
-}
-
-
-
-/**
- * ------------------------------------
- * For CLI
- * ------------------------------------
- */
-export type CliCommand = 
-"dev" 
-| "build" 
-| "preview" 
-| "export:react" 
-| "export:wp"
-| 'export:html-ed'
-; 
-
-export interface ParsedArgs {
-    positional: string[];
-    flags: Set<string>;
-}
-
-
-
-/**
- * ------------------------------------
- * For Playground
- * ------------------------------------
- */
-export type MarkdownNode = {
-    type: string;
-    depth?: number;
-    value?: string;
-    lang?: string;
-    children?: MarkdownNode[];
-
-    // for "marked"
-    // Record the position of each Markdown node within the original Markdown text, 
-    // so that we can accurately extract the original content.
-    position?: {
-        start: {
-            offset: number;
-        };
-        end: {
-            offset: number;
-        };
-    };
-};
-
-export interface PlaygroundMarkdownTable {
-    headers: string[];
-    rows: string[][];
-}
-
-export interface PlaygroundMarkdownSection {
-    markdown?: string; // for "marked"
-    title: string;
-    paragraphs: string[];
-    lists: string[];
-    tables: PlaygroundMarkdownTable[];
-}
-
-export interface ComponentInfo {
-    componentName: string;
-    overview: string;
-
-    apiReference: PlaygroundMarkdownSection;
-    dependencies: PlaygroundMarkdownSection;
-}
-
-export interface ComponentDemo {
-    title: string;
-    description: string;
-    code: string;
-}
-
-
-
-export type AstRecord = Record<string, unknown> & {
-    type?: string;
-};
-
-
-export type ComponentRegistry = Map<string, string>;
-
-export interface ResolvedComponent {
-    name: string;
-    directory: string;
-}
-
-export interface AnalyzedDemo extends ComponentDemo {
-    components: ResolvedComponent[];
-}
-
-export interface AnalyzedComponent extends ComponentInfo {
-    demos: AnalyzedDemo[];
-}
-
-export interface WrittenDemoEntry {
-    title: string;
-    fileName: string;
-    filePath: string;
-}
-
-export type PlaygroundEntries = Record<string, string>;
-
-export interface PlaygroundManifestEntry {
-    file: string;
-    name?: string;
-    isEntry?: boolean;
-    imports?: string[];
-    dynamicImports?: string[];
-    css?: string[];
-    assets?: string[];
-}
-
-export type PlaygroundManifest = Record<
-    string,
-    PlaygroundManifestEntry
->;
-
-export interface PlaygroundDocumentOptions {
-    componentName: string;
-    overview: string;
-
-    demoTitle: string;
-    demoDescription: string;
-
-    previewHtml: string;
-
-    assets: PlaygroundAssets;
-    demoCode: string;
-
-    apiReference: PlaygroundMarkdownSection;
-    dependencies: PlaygroundMarkdownSection;
-
-    viteClient?: boolean;
-}
-
-export interface PlaygroundAssets {
-    js: string[];
-    css: string[];
-}
-
-
-export interface PlaygroundIndexDemo {
-    title: string;
-    description: string;
-    href: string;
-}
-
-export interface PlaygroundIndexComponent {
-    name: string;
-    slug: string;
-    overview: string;
-    demos: PlaygroundIndexDemo[];
-}
-
-export interface PlaygroundDemoRoute {
-    componentName: string;
-    overview: string;
-
-    demoTitle: string;
-    demoDescription: string;
-    demoCode: string;
-
-    apiReference: PlaygroundMarkdownSection;
-    dependencies: PlaygroundMarkdownSection; 
-
-    entryPath?: string; 
-}
-
-export interface PlaygroundDevData {
-    components: PlaygroundIndexComponent[];
-    demos: Map<string, PlaygroundDemoRoute>;
-}
-
-export type PlaygroundSectionKey =
-    | 'overview'
-    | 'examples'
-    | 'apiReference'
-    | 'dependencies';
-
-
-/**
- * ------------------------------------
- * For HTML Formatter
- * ------------------------------------
- */
-export interface FormatHtmlOptions {
-    /** Indentation string */
-    indentUnit?: string;
-
-    /** Maximum line width */
-    printWidth?: number;
-
-    /** Attribute formatting strategy */
-    attributeLayout?: 'auto' | 'single-line' | 'multiline';
-
-    /** Preserve HTML comments */
-    preserveComments?: boolean;
-
-    /** Preserve whitespace-sensitive content */
-    preserveWhitespace?: boolean;
-
-    /** Parse as a complete document or HTML fragment */
-    documentMode?: 'document' | 'fragment';
-}
-
-export interface ResolvedFormatHtmlOptions {
-    indentUnit: string;
-    printWidth: number;
-    attributeLayout: 'auto' | 'single-line' | 'multiline';
-    preserveComments: boolean;
-    preserveWhitespace: boolean;
-    documentMode: 'document' | 'fragment';
-}
-
-// Formatting context passed through the printer.
-export interface PrintContext {
-    depth: number;
-    options: ResolvedFormatHtmlOptions;
-}
-
-
-// Output result for an individual node.
-export interface PrintResult {
-    content: string;
-    isInline: boolean;
-}
-
-export interface PrintContext {
-    depth: number;
-    options: ResolvedFormatHtmlOptions;
-    namespace: string;
-}
-
-export interface PrintResult {
-    content: string;
-    isInline: boolean;
-}
-
-// Parse5 AST node types.
-export type HtmlNode = DefaultTreeAdapterMap['node'];
-
-export type HtmlDocument = DefaultTreeAdapterMap['document'];
-
-export type HtmlFragment = DefaultTreeAdapterMap['documentFragment'];
-
-
-// print
-export  type LayoutType = 'inline' | 'block';
-export  interface NodeLike {
-    nodeName: string;
-    tagName?: string;
-    namespaceURI?: string;
-    attrs?: Array<{
-        name: string;
-        value: string;
-    }>;
-    childNodes?: NodeLike[];
-    value?: string;
-    data?: string;
-}
-
-export  type PrintOptions = ResolvedFormatHtmlOptions;
-
-
-
-/**
- * ------------------------------------
- * For Image Optimizer
- * ------------------------------------
- */
-export interface ImageOptimizerOptions {
-    quality: number;
-    formats: readonly ('jpeg' | 'png' | 'webp' | 'avif')[];
-}
-
-export interface OptimizationStats {
-    processed: number;
-    skipped: number;
-    originalSize: number;
-    optimizedSize: number;
-}
-
-
-/**
- * ------------------------------------
- * For  CSS Compatibility
- * ------------------------------------
- */
-
-export interface RGBColor {
-    r: number;
-    g: number;
-    b: number;
-    a: number;
-}
-
-export interface ColorMixInfo {
-    colorVariable: string;
-    alpha: number;
-}
-
-export interface ColorMixRule {
-    selector: string;
-    property: string;
-    scope: string;
-    colorVariable: string;
-    alpha: number;
-}
-
-/**
- * ------------------------------------
- * For  Template Engine
- * ------------------------------------
- */
+// ============================================================================
+// 8. Template engine
+// ============================================================================
+
+// ---- Parse / analyze / transform -------------------------------------------
 
 export type TemplateTarget = 'react';
 
@@ -685,9 +404,304 @@ export interface ParsedTemplate {
     sourceFile: SourceFile;
 }
 
+// ---- AST helpers -----------------------------------------------------------
 
-// for Block parser and analyzer
-// --------
+export type AstNode = {
+    type: string;
+    start: number;
+    end: number;
+    [key: string]: unknown;
+};
+
+export type ComponentRoot = {
+    name: string;
+    openingElement: AstNode;
+};
+
+export type AstRecord = Record<string, unknown> & {
+    type?: string;
+};
+
+// ============================================================================
+// 9. HTML formatter
+// ============================================================================
+
+// ---- Options ---------------------------------------------------------------
+
+export interface FormatHtmlOptions {
+    /** Indentation string */
+    indentUnit?: string;
+
+    /** Maximum line width */
+    printWidth?: number;
+
+    /** Attribute formatting strategy */
+    attributeLayout?: 'auto' | 'single-line' | 'multiline';
+
+    /** Preserve HTML comments */
+    preserveComments?: boolean;
+
+    /** Preserve whitespace-sensitive content */
+    preserveWhitespace?: boolean;
+
+    /** Parse as a complete document or HTML fragment */
+    documentMode?: 'document' | 'fragment';
+}
+
+export interface ResolvedFormatHtmlOptions {
+    indentUnit: string;
+    printWidth: number;
+    attributeLayout: 'auto' | 'single-line' | 'multiline';
+    preserveComments: boolean;
+    preserveWhitespace: boolean;
+    documentMode: 'document' | 'fragment';
+}
+
+// ---- Parse5 AST ------------------------------------------------------------
+
+// Parse5 AST node types.
+export type HtmlNode = DefaultTreeAdapterMap['node'];
+
+export type HtmlDocument = DefaultTreeAdapterMap['document'];
+
+export type HtmlFragment = DefaultTreeAdapterMap['documentFragment'];
+
+// ---- Printer ---------------------------------------------------------------
+
+/** Formatting context passed through the printer. */
+export interface PrintContext {
+    depth: number;
+    options: ResolvedFormatHtmlOptions;
+    namespace: string;
+}
+
+/** Output result for an individual node. */
+export interface PrintResult {
+    content: string;
+    isInline: boolean;
+}
+
+export type PrintOptions = ResolvedFormatHtmlOptions;
+
+export type LayoutType = 'inline' | 'block';
+
+export interface NodeLike {
+    nodeName: string;
+    tagName?: string;
+    namespaceURI?: string;
+    attrs?: Array<{
+        name: string;
+        value: string;
+    }>;
+    childNodes?: NodeLike[];
+    value?: string;
+    data?: string;
+}
+
+// ============================================================================
+// 10. Image optimizer
+// ============================================================================
+
+export interface ImageOptimizerOptions {
+    quality: number;
+    formats: readonly ('jpeg' | 'png' | 'webp' | 'avif')[];
+}
+
+export interface OptimizationStats {
+    processed: number;
+    skipped: number;
+    originalSize: number;
+    optimizedSize: number;
+}
+
+// ============================================================================
+// 11. CSS compatibility
+// ============================================================================
+
+export interface RGBColor {
+    r: number;
+    g: number;
+    b: number;
+    a: number;
+}
+
+export interface ColorMixInfo {
+    colorVariable: string;
+    alpha: number;
+}
+
+export interface ColorMixRule {
+    selector: string;
+    property: string;
+    scope: string;
+    colorVariable: string;
+    alpha: number;
+}
+
+// ============================================================================
+// 12. Playground
+// ============================================================================
+
+// ---- Markdown parsing ------------------------------------------------------
+
+export type MarkdownNode = {
+    type: string;
+    depth?: number;
+    value?: string;
+    lang?: string;
+    children?: MarkdownNode[];
+
+    // for "marked"
+    // Record the position of each Markdown node within the original Markdown text, 
+    // so that we can accurately extract the original content.
+    position?: {
+        start: {
+            offset: number;
+        };
+        end: {
+            offset: number;
+        };
+    };
+};
+
+export interface PlaygroundMarkdownTable {
+    headers: string[];
+    rows: string[][];
+}
+
+export interface PlaygroundMarkdownSection {
+    markdown?: string; // for "marked"
+    title: string;
+    paragraphs: string[];
+    lists: string[];
+    tables: PlaygroundMarkdownTable[];
+}
+
+export type PlaygroundSectionKey =
+    | 'overview'
+    | 'examples'
+    | 'apiReference'
+    | 'dependencies';
+
+// ---- Component demos -------------------------------------------------------
+
+export interface ComponentInfo {
+    componentName: string;
+    overview: string;
+
+    apiReference: PlaygroundMarkdownSection;
+    dependencies: PlaygroundMarkdownSection;
+}
+
+export interface ComponentDemo {
+    title: string;
+    description: string;
+    code: string;
+}
+
+export type ComponentRegistry = Map<string, string>;
+
+export interface ResolvedComponent {
+    name: string;
+    directory: string;
+}
+
+export interface AnalyzedDemo extends ComponentDemo {
+    components: ResolvedComponent[];
+}
+
+export interface AnalyzedComponent extends ComponentInfo {
+    demos: AnalyzedDemo[];
+}
+
+export interface WrittenDemoEntry {
+    title: string;
+    fileName: string;
+    filePath: string;
+}
+
+// ---- Entries & build manifest ----------------------------------------------
+
+export type PlaygroundEntries = Record<string, string>;
+
+export interface PlaygroundManifestEntry {
+    file: string;
+    name?: string;
+    isEntry?: boolean;
+    imports?: string[];
+    dynamicImports?: string[];
+    css?: string[];
+    assets?: string[];
+}
+
+export type PlaygroundManifest = Record<
+    string,
+    PlaygroundManifestEntry
+>;
+
+// ---- Rendering & dev data --------------------------------------------------
+
+export interface PlaygroundDocumentOptions {
+    componentName: string;
+    overview: string;
+
+    demoTitle: string;
+    demoDescription: string;
+
+    previewHtml: string;
+
+    assets: PlaygroundAssets;
+    demoCode: string;
+
+    apiReference: PlaygroundMarkdownSection;
+    dependencies: PlaygroundMarkdownSection;
+
+    viteClient?: boolean;
+}
+
+export interface PlaygroundAssets {
+    js: string[];
+    css: string[];
+}
+
+export interface PlaygroundIndexDemo {
+    title: string;
+    description: string;
+    href: string;
+}
+
+export interface PlaygroundIndexComponent {
+    name: string;
+    slug: string;
+    overview: string;
+    demos: PlaygroundIndexDemo[];
+}
+
+export interface PlaygroundDemoRoute {
+    componentName: string;
+    overview: string;
+
+    demoTitle: string;
+    demoDescription: string;
+    demoCode: string;
+
+    apiReference: PlaygroundMarkdownSection;
+    dependencies: PlaygroundMarkdownSection; 
+
+    entryPath?: string; 
+}
+
+export interface PlaygroundDevData {
+    components: PlaygroundIndexComponent[];
+    demos: Map<string, PlaygroundDemoRoute>;
+}
+
+// ============================================================================
+// 13. Block Editor (shared by WordPress and the HTML Editor)
+// ============================================================================
+
+// ---- Block attributes (analyzer output) ------------------------------------
+
 export type AnalyzerWarn = (message: string) => void;
 
 /**
@@ -698,7 +712,6 @@ export type AttributeGroup =
     | 'settings'
     | 'advanced'
     | 'complex';
-
 
 export type BlockAttributeType =
     | 'string'
@@ -730,13 +743,11 @@ export type BlockControlTag =
     | 'radio'
     | 'checkbox';
 
-
-export interface StringFieldProps {
-    label: string;
-    value: string;
-    onChange: (value: string) => void;
-}
-
+/**
+ * Presentation variants that keep the attribute's real type
+ * (number / enum / boolean) and only change the editor control.
+ */
+export type BlockControlVariant = 'range' | 'radio' | 'checkbox';
 
 /**
  * A parsed `@control <tag> [key=value ...]` JSDoc tag.
@@ -745,12 +756,6 @@ export interface ControlTagInfo {
     name: string;
     params: Record<string, string>;
 }
-
-/**
- * Presentation variants that keep the attribute's real type
- * (number / enum / boolean) and only change the editor control.
- */
-export type BlockControlVariant = 'range' | 'radio' | 'checkbox';
 
 export interface BlockAttributeConfig {
     type: BlockAttributeType | BlockAttributeType[];
@@ -781,16 +786,49 @@ export interface BlockConfig {
     attributes: Record<string, BlockAttributeConfig>;
 }
 
-
 export type AttributeValues = Record<string, unknown>;
 
-export interface RenderAttributeControlOptions {
-    name: string;
-    config: BlockAttributeConfig;
-    attributes: AttributeValues;
-    setAttributes: (attributes: AttributeValues) => void;
+/**
+ * A JSON-safe encoding of a prop that is not an editable attribute.
+ *
+ * VNodes (JSX children, slides, ...) cannot be edited, but they must be
+ * handed back to the Template when the Block is re-rendered. They are
+ * stored as pre-rendered HTML: { "$html": "<svg>...</svg>" }.
+ */
+export interface BlockSlotHtml {
+    $html: string;
 }
 
+export type BlockSlots = Record<string, unknown>;
+
+// ---- Block discovery -------------------------------------------------------
+
+/**
+ * A discovered component with its analyzed Block configuration.
+ */
+export interface DiscoveredBlock {
+    componentName: string;
+    componentDir: string;
+    templatePath: string;
+    manifest: ComponentManifest;
+    config: BlockConfig;
+}
+
+export interface DiscoverBlockOptions {
+    onWarning?: (message: string) => void;
+    onError?: (componentName: string, error: unknown) => void;
+}
+
+/**
+ * A collected Block instance.
+ */
+export interface CollectedBlockInstance {
+    id: string;
+    name: string;
+    attributes: AttributeValues;
+}
+
+// ---- Editor controls (props) -----------------------------------------------
 
 /**
  * Where a control is rendered, which decides whether it draws its own
@@ -809,6 +847,19 @@ export interface ValueControlOptions {
     value: unknown;
     onChange: (value: unknown) => void;
     context?: ControlContext;
+}
+
+export interface RenderAttributeControlOptions {
+    name: string;
+    config: BlockAttributeConfig;
+    attributes: AttributeValues;
+    setAttributes: (attributes: AttributeValues) => void;
+}
+
+export interface StringFieldProps {
+    label: string;
+    value: string;
+    onChange: (value: string) => void;
 }
 
 export interface JsonControlProps {
@@ -833,34 +884,9 @@ export interface ArrayControlProps {
     context: ControlContext;
 }
 
-
-export type EditorBlockSettings = NonNullable<
-    Parameters<typeof registerBlockType>[1]
->;
-
-
-/**
- * A JSON-safe encoding of a prop that is not an editable attribute.
- *
- * VNodes (JSX children, slides, ...) cannot be edited, but they must be
- * handed back to the Template when the Block is re-rendered. They are
- * stored as pre-rendered HTML: { "$html": "<svg>...</svg>" }.
- */
-export interface BlockSlotHtml {
-    $html: string;
-}
-
-export type BlockSlots = Record<string, unknown>;
-
-
-
-/**
- * ------------------------------------
- * For Export
- * ------------------------------------
- */
-
-export type DependencyState = 'processing' | 'completed';
+// ============================================================================
+// 14. Export: React app
+// ============================================================================
 
 export interface ComponentDependency {
     siteName: string;
@@ -876,6 +902,7 @@ export interface ResolvedComponentImport {
     outputPath: string;
 }
 
+export type DependencyState = 'processing' | 'completed';
 
 export interface CollectDependenciesOptions {
     site: SiteContext;
@@ -886,7 +913,6 @@ export interface CollectDependenciesOptions {
 export interface CollectDependenciesResult {
     dependencies: ComponentDependency[];
 }
-
 
 export interface RewriteComponentImportsOptions {
     source: string;
@@ -901,25 +927,18 @@ export interface ExportComponentOptions {
     outputRoot: string;
 }
 
-
-export interface ExportHtmlEdOptions {
-    /**
-     * Run the normal build first (default: true).
-     *
-     * The Editor reads the built `dist/`: the page bundles must contain the
-     * runtime bridge and the Block configs must be current. The build also
-     * clears `dist/`, so the Editor has to be exported after it.
-     */
-    build?: boolean;
+export interface DiscoveredReactPage {
+    slug: string;
+    route: string;
+    sourceDir: string;
+    sourceFile: string;
+    outputDir: string;
+    outputFile: string;
 }
 
-
-
-/**
- * ------------------------------------
- * For WordPress Block
- * ------------------------------------
- */
+// ============================================================================
+// 15. Export: WordPress plugin
+// ============================================================================
 
 export type WordPressBlockMetadata = Record<string, unknown>;
 
@@ -933,7 +952,6 @@ export type WordPressBlockManifest = {
     viewScript: string;
     style: string;
 };
-
 
 /**
  * Everything that makes an exported plugin unique to one site.
@@ -968,36 +986,221 @@ export interface PluginInfo {
     authorUri?: string;
 }
 
+export type EditorBlockSettings = NonNullable<
+    Parameters<typeof registerBlockType>[1]
+>;
 
+export interface SanitizeResult {
+    html: string;
+
+    /** True when something was removed (scripts, inline handlers ...). */
+    changed: boolean;
+}
+
+// ============================================================================
+// 16. Export: HTML Editor
+// ============================================================================
+
+// ---- Command & project data (Node side) ------------------------------------
+
+export interface ExportHtmlEdOptions {
+    /**
+     * Run the normal build first (default: true).
+     *
+     * The Editor reads the built `dist/`: the page bundles must contain the
+     * runtime bridge and the Block configs must be current. The build also
+     * clears `dist/`, so the Editor has to be exported after it.
+     */
+    build?: boolean;
+}
 
 /**
- * ------------------------------------
- * For React App
- * ------------------------------------
- * 
- * 
+ * A Block definition available to the HTML Editor.
  */
-
-export interface ExternalLibConfig {
-    fileName: string;
-    ver: string;
-}
-
-export type ExternalLibrary = Record<string, ExternalLibConfig>;
-export type ExternalGlobals = Record<string, string>;
-
-export interface ExternalLibraryList {
+export interface EditorBlockDefinition {
     name: string;
-    fileName: string;
-    ver: string;
+    title: string;
+    manifest: DiscoveredBlock['manifest'];
+    config: DiscoveredBlock['config'];
 }
 
+/**
+ * A Block instance used on a page.
+ */
+export interface EditorBlockInstance {
+    id: string;
+    name: string;
+    attributes: AttributeValues;
 
-export interface DiscoveredReactPage {
-    slug: string;
-    route: string;
-    sourceDir: string;
-    sourceFile: string;
-    outputDir: string;
-    outputFile: string;
+    /**
+     * Props that are not editable attributes (JSX children, slides, ...),
+     * stored as pre-rendered HTML so a single Block can be re-rendered
+     * in the Editor without losing them.
+     */
+    slots?: Record<string, unknown>;
+}
+
+/**
+ * An editable page.
+ */
+export interface EditorPage {
+    path: string;
+    blocks: EditorBlockInstance[];
+}
+
+/**
+ * The complete Editor project.
+ */
+export interface EditorProject {
+    version: number;
+    blocks: EditorBlockDefinition[];
+    pages: EditorPage[];
+}
+
+export interface RenderEditorPagesOptions {
+    projectRoot: string;
+    site: SiteContext;
+    pages: PageDefinition[];
+    blocks: DiscoveredBlock[];
+}
+
+export interface WriteEditorProjectOptions {
+    outDir: string;
+    blocks: DiscoveredBlock[];
+    pages: EditorPage[];
+}
+
+// ---- Editor app (browser side) ---------------------------------------------
+
+export type TemplateFunction = (props: any) => any;
+
+export interface RenderBlockOptions {
+    Template: TemplateFunction;
+    attributes: AttributeValues;
+    slots?: Record<string, unknown>;   // Store structured content data passed to a component
+    config: BlockConfig;
+}
+
+export interface StoredUpload {
+    /** Value to store in the attribute. */
+    value: string;
+
+    /** True when the file was written to the assets folder. */
+    written: boolean;
+}
+
+export interface SaveTarget {
+    write: (content: string) => Promise<void>;
+}
+
+export interface SaveFileType {
+    description: string;
+    mime: string;
+    extension: string;
+}
+
+/** Page path -> Block ID -> edited attributes (complete sets). */
+export type PageEdits = Record<string, AttributeValues>;
+
+export type ProjectEdits = Record<string, PageEdits>;
+
+export interface SessionBlockEdit {
+    /** Block name, to detect an ID that now belongs to another Block. */
+    name: string;
+
+    /** Attributes that differ from the exported project. */
+    set: AttributeValues;
+}
+
+export interface EditorSession {
+    kind: 'makelier-html-ed-session';
+    version: number;
+    savedAt: string;
+    pages: Record<string, Record<string, SessionBlockEdit>>;
+}
+
+export interface RestoreResult {
+    edits: ProjectEdits;
+
+    /** Number of Blocks restored. */
+    applied: number;
+
+    /** Number of Blocks that could not be restored. */
+    skipped: number;
+}
+
+export interface BlockEditContext {
+    page: EditorPage;
+    blocks: EditorBlockDefinition[];
+
+    /** Edited attributes of this page, by Block ID. */
+    edits: Record<string, AttributeValues>;
+
+    /** Resolve a Template by component slug (manifest name). */
+    getTemplate: (slug: string) => TemplateFunction | undefined;
+}
+
+export interface RerenderHooks {
+    /**
+     * Called once for the top Block, after its new markup was rendered
+     * successfully and right before the old element is removed.
+     * The live preview unmounts controllers here.
+     */
+    beforeReplace?: (old: HTMLElement) => void;
+}
+
+export interface RerenderResult {
+    /** The element that was removed. */
+    old: HTMLElement;
+
+    /** The first element of the new markup. */
+    root: HTMLElement;
+
+    /** IDs of every Block that was rendered (top Block + edited nested). */
+    touched: string[];
+}
+
+export interface ScrollNavigationOptions {
+    /** Return the IDs of all navigable targets, in document order. */
+    getTargetIds: () => string[];
+
+    /** Resolve a target ID to its corresponding HTML element. */
+    getTargetElement: (id: string) => HTMLElement | null;
+
+    /** Called when manual scrolling changes the active target. */
+    onActiveChange: (id: string) => void;
+
+    /** Additional offset applied when scrolling to a target. */
+    getScrollOffset?: () => number;
+
+    /** Viewport height ratio used to determine the active target. */
+    threshold?: number;
+
+    /**
+     * Prepare the document before its initial coordinate capture.
+     * Useful for resetting an initial URL hash or other scroll position.
+     */
+    prepareInitialCapture?: () => Promise<void>;
+}
+
+export interface ScrollNavigation {
+    /** Scroll the preview window to the specified target ID. */
+    scrollTo: (id: string) => void;
+
+    /**
+     * Recalculate cached target coordinates when the layout changes.
+     * With `silent`, the active target is not re-evaluated, so no
+     * `onActiveChange` is fired (used after the content was edited).
+     */
+    refresh: (force?: boolean, silent?: boolean) => void;
+
+    /**
+     * Tell the navigation which target is active without notifying
+     * `onActiveChange` (the selection was made by something else, such
+     * as a click inside the preview).
+     */
+    setActive: (id: string | null) => void;
+
+    /** Remove event listeners and cancel pending tasks. */
+    destroy: () => void;
 }

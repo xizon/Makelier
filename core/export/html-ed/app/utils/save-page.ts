@@ -1,9 +1,12 @@
 import {
     BLOCK_ID_ATTRIBUTE,
     rerenderBlock,
-    type BlockEditContext,
 } from './block-dom.ts';
 
+
+import type {
+    BlockEditContext,
+} from '../../../../utils/types.ts';
 /**
  * Save As
  *

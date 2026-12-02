@@ -33,11 +33,9 @@ export function Template({
                 </div>
 
                 <div>
-                    <p className="mkl:text-lg mkl:leading-9 mkl:text-slate-600">
-                        {aboutParagraph1}
+                    <p className="mkl:text-lg mkl:leading-9 mkl:text-slate-600" dangerouslySetInnerHTML={{ __html: aboutParagraph1 }}>
                     </p>
-                    <p className="mkl:mt-5 mkl:text-base mkl:leading-8 mkl:text-slate-500">
-                        {aboutParagraph2}
+                    <p className="mkl:mt-5 mkl:text-base mkl:leading-8 mkl:text-slate-500" dangerouslySetInnerHTML={{ __html: aboutParagraph2 }}>
                     </p>
                 </div>
             </div>

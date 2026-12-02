@@ -130,7 +130,7 @@ export function Template({
 
                         <div data-mkl-tilt="4" className="mkl:mt-10 mkl:rounded-2xl mkl:bg-gradient-to-br mkl:from-blue-50 mkl:to-violet-50 mkl:p-6">
                             <p className="mkl:text-xs mkl:font-bold mkl:uppercase mkl:tracking-widest mkl:text-violet-600">{philosophyTitle}</p>
-                            <p className="mkl:mt-3 mkl:text-lg mkl:font-bold mkl:leading-8 mkl:text-[#34345f]">{philosophyQuote}</p>
+                            <p className="mkl:mt-3 mkl:text-lg mkl:font-bold mkl:leading-8 mkl:text-[#34345f]" dangerouslySetInnerHTML={{ __html: philosophyQuote }}></p>
                         </div>
                     </div>
                 </div>

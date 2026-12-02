@@ -2,26 +2,17 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import type { 
+import type {
+    CollectDependenciesOptions,
+    CollectDependenciesResult,
+    ComponentDependency,
+    DependencyState,
     SiteContext,
-    ComponentDependency
- } from '../../utils/types.ts';
+} from '../../utils/types.ts';
 
 import { parseTemplate } from '../../engines/template/parser.ts';
 import { resolveComponentImport } from './dependency-resolver.ts';
 
-
-export interface CollectDependenciesOptions {
-    site: SiteContext;
-    componentName: string;
-    outputRoot: string;
-}
-
-export interface CollectDependenciesResult {
-    dependencies: ComponentDependency[];
-}
-
-type DependencyState = 'processing' | 'completed';
 
 /**
  * Get a stable identifier for a component dependency.

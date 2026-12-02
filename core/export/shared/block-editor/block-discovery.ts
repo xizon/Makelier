@@ -5,6 +5,8 @@ import { Project } from 'ts-morph';
 
 import type {
     ComponentManifest,
+    DiscoverBlockOptions,
+    DiscoveredBlock,
 } from '../../../utils/types.ts';
 
 import {
@@ -15,14 +17,6 @@ import {
     analyzeBlockConfig,
 } from '../../../engines/template/block-config-analyzer.ts';
 
-import type {
-    DiscoveredBlock,
-} from './ed-types.ts';
-
-export interface DiscoverBlockOptions {
-    onWarning?: (message: string) => void;
-    onError?: (componentName: string, error: unknown) => void;
-}
 
 /**
  * Discover component directories and analyze their Block configurations.

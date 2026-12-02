@@ -4,14 +4,13 @@ import {
     type DefaultTreeAdapterMap,
 } from 'parse5';
 
+
+
+
 import type {
     CollectedBlockInstance,
-} from '../shared/block-editor/block-instance-collector.ts';
-
-import type {
     DiscoveredBlock,
-} from '../shared/block-editor/ed-types.ts';
-
+} from '../../utils/types.ts';
 /**
  * Inject Editor instance IDs into rendered Block root elements.
  */

@@ -1,18 +1,10 @@
 
 import type {
     BlockAttributeConfig,
-    ControlContext,
+    ObjectControlProps,
 } from '../../../../utils/types.ts';
 
 import AttributeControl from './AttributeControl.tsx';
-
-interface ObjectControlProps {
-    label: string;
-    config: BlockAttributeConfig;
-    value: unknown;
-    onChange: (value: Record<string, unknown>) => void;
-    context: ControlContext;
-}
 
 function ObjectControl({
     label,

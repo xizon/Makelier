@@ -1,3 +1,7 @@
+import type {
+    StoredUpload,
+} from '../../../../utils/types.ts';
+
 /**
  * Media upload for a static Editor (there is no server to receive files).
  *
@@ -114,14 +118,6 @@ function readAsDataUrl(file: File): Promise<string> {
 
         reader.readAsDataURL(file);
     });
-}
-
-export interface StoredUpload {
-    /** Value to store in the attribute. */
-    value: string;
-
-    /** True when the file was written to the assets folder. */
-    written: boolean;
 }
 
 export async function storeUpload(file: File): Promise<StoredUpload> {

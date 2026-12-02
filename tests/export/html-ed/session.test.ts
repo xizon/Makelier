@@ -14,10 +14,11 @@ import {
     SESSION_VERSION,
 } from '../../../core/export/html-ed/app/utils/session.ts';
 
+
+
 import type {
     EditorProject,
-} from '../../../core/export/html-ed/project-loader.ts';
-
+} from '../../../core/utils/types.ts';
 function createProject(): EditorProject {
     return {
         version: 1,

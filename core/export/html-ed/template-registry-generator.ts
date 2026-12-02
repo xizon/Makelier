@@ -1,10 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+
+
 import type {
     DiscoveredBlock,
-} from '../shared/block-editor/ed-types.ts';
-
+} from '../../utils/types.ts';
 /**
  * Convert a filesystem path into a relative import path.
  */

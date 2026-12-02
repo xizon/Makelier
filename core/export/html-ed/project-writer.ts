@@ -2,24 +2,18 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-import type {
-    DiscoveredBlock,
-} from '../shared/block-editor/ed-types.ts';
 
-import type {
-    EditorPage,
-} from './project-loader.ts';
 
 import {
     createEditorProject,
 } from './project-loader.ts';
 
-export interface WriteEditorProjectOptions {
-    outDir: string;
-    blocks: DiscoveredBlock[];
-    pages: EditorPage[];
-}
 
+import type {
+    DiscoveredBlock,
+    EditorPage,
+    WriteEditorProjectOptions,
+} from '../../utils/types.ts';
 /**
  * Write the HTML Editor project configuration.
  *

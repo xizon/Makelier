@@ -29,24 +29,11 @@ export type {
 } from '../../../utils/types.ts';
 
 export type {
-    EditorBlock,
-    EditorBlockInstance,
-    EditorPageState,
-    EditorProject,
-} from './ed-types.ts';
-
-export type {
-    DiscoverBlockOptions,
-} from './block-discovery.ts';
-
-export type {
     DiscoveredBlock,
-} from './ed-types.ts';
+    DiscoverBlockOptions,
+    CollectedBlockInstance,
+} from '../../../utils/types.ts';
 
 export {
     BlockInstanceCollector,
-} from './block-instance-collector.ts';
-
-export type {
-    CollectedBlockInstance,
 } from './block-instance-collector.ts';

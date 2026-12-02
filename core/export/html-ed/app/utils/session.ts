@@ -1,10 +1,11 @@
-import type {
-    EditorBlockInstance,
-    EditorProject,
-} from '../../project-loader.ts';
 
 import type {
     AttributeValues,
+    EditorBlockInstance,
+    EditorProject,
+    EditorSession,
+    ProjectEdits,
+    RestoreResult,
 } from '../../../../utils/types.ts';
 
 /**
@@ -19,37 +20,8 @@ import type {
  * longer exist are skipped when a session is restored.
  */
 
-export const SESSION_KIND = 'makelier-html-ed-session';
+export const SESSION_KIND = 'makelier-html-ed-session' satisfies EditorSession['kind'];
 export const SESSION_VERSION = 1;
-
-/** Page path -> Block ID -> edited attributes (complete sets). */
-export type PageEdits = Record<string, AttributeValues>;
-export type ProjectEdits = Record<string, PageEdits>;
-
-export interface SessionBlockEdit {
-    /** Block name, to detect an ID that now belongs to another Block. */
-    name: string;
-
-    /** Attributes that differ from the exported project. */
-    set: AttributeValues;
-}
-
-export interface EditorSession {
-    kind: typeof SESSION_KIND;
-    version: number;
-    savedAt: string;
-    pages: Record<string, Record<string, SessionBlockEdit>>;
-}
-
-export interface RestoreResult {
-    edits: ProjectEdits;
-
-    /** Number of Blocks restored. */
-    applied: number;
-
-    /** Number of Blocks that could not be restored. */
-    skipped: number;
-}
 
 export function isEqualValue(a: unknown, b: unknown): boolean {
     if (a === b) {

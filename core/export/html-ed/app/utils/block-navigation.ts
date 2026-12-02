@@ -1,3 +1,8 @@
+import type {
+    ScrollNavigation,
+    ScrollNavigationOptions,
+} from '../../../../utils/types.ts';
+
 
 /**
  * Block Navigation
@@ -82,51 +87,6 @@ const navigation = createScrollNavigation(...);
 navigation.setActive('carousel-001');   // Tell the navigation system, "This is the currently selected item."
 navigation.setActive(null);             // Clear
 */
-
-export interface ScrollNavigationOptions {
-    /** Return the IDs of all navigable targets, in document order. */
-    getTargetIds: () => string[];
-
-    /** Resolve a target ID to its corresponding HTML element. */
-    getTargetElement: (id: string) => HTMLElement | null;
-
-    /** Called when manual scrolling changes the active target. */
-    onActiveChange: (id: string) => void;
-
-    /** Additional offset applied when scrolling to a target. */
-    getScrollOffset?: () => number;
-
-    /** Viewport height ratio used to determine the active target. */
-    threshold?: number;
-
-    /**
-     * Prepare the document before its initial coordinate capture.
-     * Useful for resetting an initial URL hash or other scroll position.
-     */
-    prepareInitialCapture?: () => Promise<void>;
-}
-
-export interface ScrollNavigation {
-    /** Scroll the preview window to the specified target ID. */
-    scrollTo: (id: string) => void;
-
-    /**
-     * Recalculate cached target coordinates when the layout changes.
-     * With `silent`, the active target is not re-evaluated, so no
-     * `onActiveChange` is fired (used after the content was edited).
-     */
-    refresh: (force?: boolean, silent?: boolean) => void;
-
-    /**
-     * Tell the navigation which target is active without notifying
-     * `onActiveChange` (the selection was made by something else, such
-     * as a click inside the preview).
-     */
-    setActive: (id: string | null) => void;
-
-    /** Remove event listeners and cancel pending tasks. */
-    destroy: () => void;
-}
 
 /**
  * Create a scroll navigation controller for a scrollable window.

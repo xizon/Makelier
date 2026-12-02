@@ -23,7 +23,7 @@ Usage:
     npm run preview -- [site-name]
     npm run export:react -- [site-name|all]
     npm run export:wp -- [site-name]
-    npm run export:html-ed -- [site-name|all] [--no-build]
+    npm run export:html-ed -- [site-name] [--no-build]
 
 
 Rules:

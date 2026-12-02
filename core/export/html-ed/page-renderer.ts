@@ -34,7 +34,10 @@ Update Preview
 */
 
 import type {
+    DiscoveredBlock,
+    EditorPage,
     PageDefinition,
+    RenderEditorPagesOptions,
     ViteManifest,
 } from '../../utils/types.ts';
 
@@ -42,13 +45,7 @@ import type {
     SiteContext,
 } from '../../utils/types.ts';
 
-import type {
-    DiscoveredBlock,
-} from '../shared/block-editor/ed-types.ts';
 
-import type {
-    EditorPage,
-} from './project-loader.ts';
 
 import {
     renderDocument,
@@ -164,13 +161,6 @@ function collectPageAssets(
 }
 
 
-
-export interface RenderEditorPagesOptions {
-    projectRoot: string;
-    site: SiteContext;
-    pages: PageDefinition[];
-    blocks: DiscoveredBlock[];
-}
 
 /**
  * Render website pages for HTML Editor.

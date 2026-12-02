@@ -1,7 +1,7 @@
 
 import type {
+    ArrayControlProps,
     BlockAttributeConfig,
-    ControlContext,
 } from '../../../../utils/types.ts';
 
 import {
@@ -9,14 +9,6 @@ import {
 } from '../../../shared/block-editor/attribute-schema.ts';
 
 import AttributeControl from './AttributeControl.tsx';
-
-interface ArrayControlProps {
-    label: string;
-    config: BlockAttributeConfig;
-    value: unknown;
-    onChange: (value: unknown[]) => void;
-    context: ControlContext;
-}
 
 function ArrayControl({
     label,

@@ -91,8 +91,9 @@ export function Template({
                         className="mkl-foot__link"
                         href={footerHref || undefined}
                         {...(footerHref ? { target: '_blank', rel: 'noopener' } : {})}
+                        dangerouslySetInnerHTML={{ __html: footer.text }}
                     >
-                        {footer.text}
+                       
                     </a>
                 ) : null}
             </footer>

@@ -10,22 +10,14 @@ import path from 'node:path';
 import { loadSite } from './load-site.ts';
 import { discoverPages } from '../processors/pages.ts';
 
-import type { SitePackageJson } from '../utils/types.ts';
-import type { ExternalMap } from '../utils/types.ts';
+import type {
+    SiteContextAction,
+    SitePackageJson,
+} from '../utils/types.ts';
 
 import { 
     DEFAULT_SITE,
  } from '../utils/const.ts';
-
-
-export interface SiteContextAction {
-    projectRoot: string;
-    siteName: string;
-    site: ReturnType<typeof loadSite>;
-    pages: ReturnType<typeof discoverPages>;
-    packageJson: SitePackageJson;
-    externals: ExternalMap;
-}
 
 
 export function createSiteContext(

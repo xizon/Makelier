@@ -5,10 +5,11 @@ import {
     createEditorProject,
 } from '../../../core/export/html-ed/project-loader.ts';
 
+
+
 import type {
     DiscoveredBlock,
-} from '../../../core/export/shared/block-editor/ed-types.ts';
-
+} from '../../../core/utils/types.ts';
 /*
 npx vitest run tests/export/html-ed/project-loader.test.ts
 */

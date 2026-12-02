@@ -39,9 +39,9 @@ export function Template({ title = 'Gallery', children }: ProductGalleryProps) {
 - No `window` / `document`, no side effects, no `<script>`, no mount/registration code, no `h` import.
 - Tailwind utilities: `mkl:` (colon). Custom classes/IDs: `mkl-` (hyphen), namespaced by component name.
 
-### WordPress block controls
+### Editor controls
 
-Add a `@control` JSDoc tag when a prop needs more than the default control of its type, so `export:wp` gives the right sidebar control:
+Add a `@control` JSDoc tag when a prop needs more than the default control of its type, so `export:wp` and `export:html-ed` give the right control:
 
 ```tsx
 interface HeroProps {

@@ -5,13 +5,12 @@ import {
     injectBlockInstanceIds,
 } from '../../../core/export/html-ed/block-instance-markup.ts';
 
-import type {
-    CollectedBlockInstance,
-} from '../../../core/export/shared/block-editor/block-instance-collector.ts';
+
 
 import type {
+    CollectedBlockInstance,
     DiscoveredBlock,
-} from '../../../core/export/shared/block-editor/ed-types.ts';
+} from '../../../core/utils/types.ts';
 /*
 npx vitest run tests/export/html-ed/block-instance-markup.test.ts
 */

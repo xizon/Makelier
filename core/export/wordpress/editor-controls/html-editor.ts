@@ -17,6 +17,11 @@ import {
 
 import { DEFAULT_PREFIX } from '../../../utils/const.ts';
 
+
+import type {
+    SanitizeResult,
+    StringFieldProps,
+} from '../../../utils/types.ts';
 /**
  * Mini HTML editor used for `html` attributes (e.g. `children`).
  *
@@ -58,13 +63,6 @@ const PRESENTATION_ATTRIBUTES = new Set([
     'class',
     'id',
 ]);
-
-export interface SanitizeResult {
-    html: string;
-
-    /** True when something was removed (scripts, inline handlers ...). */
-    changed: boolean;
-}
 
 /**
  * Remove everything from an HTML string that could run code
@@ -221,17 +219,11 @@ function findAnchor(node: Node | null | undefined): HTMLAnchorElement | null {
 
 type Mode = 'visual' | 'html';
 
-export interface MiniHtmlEditorProps {
-    label: string;
-    value: string;
-    onChange: (value: string) => void;
-}
-
 export function MiniHtmlEditor({
     label,
     value,
     onChange,
-}: MiniHtmlEditorProps) {
+}: StringFieldProps) {
     const [mode, setMode] = useState<Mode>('visual');
     const [active, setActive] = useState<ActiveState>({});
     const [linkOpen, setLinkOpen] = useState(false);

@@ -133,8 +133,8 @@ export function Template({
                             <h3 className="mkl:text-2xl mkl:sm:text-3xl mkl:text-white mkl:mt-2">
                                 {slide.title}
                             </h3>
-                            <p className="mkl:mt-3 mkl:text-zinc-400 mkl:text-sm mkl:sm:text-base mkl:leading-relaxed">
-                                {slide.desc}
+                            <p className="mkl:mt-3 mkl:text-zinc-400 mkl:text-sm mkl:sm:text-base mkl:leading-relaxed" dangerouslySetInnerHTML={{ __html: slide.desc }}>
+                       
                             </p>
 
                             <div className="mkl:mt-8 mkl:pt-4 mkl:border-t mkl:border-white/10 mkl:flex mkl:items-center mkl:justify-between mkl:text-xs mkl:font-mono">

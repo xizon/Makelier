@@ -9,17 +9,18 @@ import { h } from 'preact';
 
 import {
     rerenderBlock,
-    type BlockEditContext,
 } from '../../../core/export/html-ed/app/utils/block-dom.ts';
 
 import {
     renderBlockHtml,
 } from '../../../core/export/html-ed/app/utils/block-renderer.ts';
 
-import type {
-    EditorBlockDefinition,
-} from '../../../core/export/html-ed/project-loader.ts';
 
+
+import type {
+    BlockEditContext,
+    EditorBlockDefinition,
+} from '../../../core/utils/types.ts';
 function Box({ title = '', children }: Record<string, any>) {
     return h(
         'div',

@@ -26,88 +26,9 @@ npm run export:wp -- my-site
 
 ## 13.3 Props and Editor Controls
 
-Each prop of a component's `Template` becomes a Block attribute, and the sidebar control is chosen from the prop's TypeScript type:
+Each prop of a component's `Template` becomes a Block attribute, and the sidebar control is chosen from the prop's TypeScript type. To pick another control (image upload, color picker, slider ...) or to set a label and help text, add `@control`, `@label` and `@help` tags to the prop's JSDoc comment.
 
-| TypeScript type | Editor control |
-| :--- | :--- |
-| `string` | Text field |
-| `number` | Number field |
-| `boolean` | Toggle |
-| Literal union (`'sm' \| 'lg'`) | Select |
-| Arrays and objects | Repeatable items / grouped fields |
-| `children` | Rich text editor |
-
-A TypeScript type cannot say everything: a `string` does not say it is an image, and a `number` does not say it has bounds. To pick another control, add a `@control` tag to the prop's JSDoc comment:
-
-```tsx
-type ParallaxProps = {
-    /** @control image */
-    image?: string;
-    imageAlt?: string;
-
-    /** @control range min=0 max=1 step=0.1 */
-    overlay?: number;
-};
-```
-
-The syntax is `/** @control <tag> [key=value ...] */`.
-
-| Tag | Applies to | Editor control |
-| :--- | :--- | :--- |
-| *(no tag)* | any | The default control of the type, see the table above |
-| `@control string` | `string` | Plain text field, even if the name ends in `image`, `src` or `color` (turns off the name-based guess below) |
-| `@control image` | `string` | Media Library upload with preview (the attribute stores the image URL) |
-| `@control video` | `string` | Media Library upload for videos, with a small preview (stores the video URL) |
-| `@control icon` | `string` | Icon as pasted SVG code: a one-line text area (it scrolls sideways, drag its corner to enlarge) with a preview tile |
-| `@control color` | `string` | Round color swatch with a color picker, plus a text field |
-| `@control textarea` | `string` | Multi-line text |
-| `@control html` | `string` | Rich text editor (see the note below) |
-| `@control number` | `number` | Number field. Optional `min`, `max`, `step` |
-| `@control range` | `number` | Slider with a number input. Requires `min` and `max`, optional `step` |
-| `@control radio` | Literal union | Radio buttons instead of a select |
-| `@control checkbox` | `boolean` | Checkbox instead of a toggle |
-
-- Write the comment on its own line, directly above the prop. A comment on the same line as the previous `{` or `;` is not picked up.
-- A tag applies to the prop it is written on. On an array (`string[]`, `number[]` ...) it applies to every item. It also works on props inside objects and array items.
-- Parameters are written as `key=value`, separated by spaces: `@control number min=1 max=12`. Other words after the tag are treated as a description and ignored. Only `number` and `range` take parameters (`min`, `max`, `step`).
-- `step` defaults to 1, so a decimal range needs it: `@control range min=0 max=1 step=0.01`.
-- `radio` suits a few short options; with many options the select is easier to use. `checkbox` only changes the look: use it when the label reads as a choice ("Open in a new tab"), keep the toggle for on/off settings.
-- An unknown tag (for example a typo such as `@control imgae`), a tag on the wrong kind of prop, missing `min` / `max` on `range`, or an unusable parameter is ignored, and the export prints a warning.
-- Untagged props get the default control of their type, except that `string` props whose names end in `image`, `img`, `photo`, `picture`, `thumbnail`, `poster`, `avatar`, `src` or `color` still get an image or color control. This is kept for older components; write the tag explicitly in new ones.
-- The tags are plain comments: they have no effect when the component runs in a page.
-
-### Label and help text
-
-By default the sidebar label is made from the prop name (`heroImage` becomes "Hero Image"). Two more tags change what the editor shows. They work on any prop, with or without `@control`:
-
-| Tag | Effect |
-| :--- | :--- |
-| `@label Text` | Replaces the label made from the prop name. For an array or an object it is the title of its sidebar panel. Only the first line is used |
-| `@help Text` | Help text shown under the control (above the list for arrays and objects). It may wrap onto several lines |
-
-```tsx
-type ParallaxProps = {
-    /**
-     * @control image
-     * @label Select Your Image
-     * @help Use a wide photo, at least 1600px.
-     */
-    image?: string;
-};
-```
-
-- Both can also share a line with the control tag: `/** @control image  @label Select Your Image */`.
-- The comment's description (`/** Notice title. */`) is for developers and is never used as a label or help text.
-- A tag without text is ignored, and the export prints a warning.
-- The compact items of a list of strings or numbers show no help text.
-
-> **`textarea` props and line breaks:** the editor stores line breaks in the value, but HTML collapses them into spaces. The element that outputs the value needs `white-space: pre-line` (Tailwind: `whitespace-pre-line`, with the Site prefix, e.g. `mkl:whitespace-pre-line`), otherwise a multi-line text shows up as one line. For example, in `style.css`: `.mkl-parallax__body { white-space: pre-line; }`.
-
-> **`html` props:** the editor stores the HTML as a string, and the template has to output it as markup, for example `<div dangerouslySetInnerHTML={{ __html: body }} />`. Otherwise it is escaped as text.
-
-> **`icon` props:** the attribute stores the SVG markup as a string, so the template has to output it as markup, for example `<span aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon }} />`. Use `fill="currentColor"` (or `stroke="currentColor"`) in the SVG if the icon should follow the text color. The preview tile draws the SVG as an image, so it always shows in black and never runs scripts. Only paste SVG from sources you trust, because it ends up in the page as is.
-
-> **`video` props:** the attribute only stores the URL. Output it with a `<video>` element in the template, and use a separate `@control image` prop if the video needs a poster.
+These tags are shared with the HTML Editor, so they are documented in one place: [Props and Editor Controls](./editor-controls.md).
 
 ## 13.4 FAQ
 

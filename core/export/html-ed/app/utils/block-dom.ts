@@ -1,15 +1,12 @@
-import type {
-    EditorBlockDefinition,
-    EditorPage,
-} from '../../project-loader.ts';
 
 import type {
-    AttributeValues,
+    BlockEditContext,
+    RerenderHooks,
+    RerenderResult,
 } from '../../../../utils/types.ts';
 
 import {
     renderBlockHtml,
-    type TemplateFunction,
 } from './block-renderer.ts';
 
 /**
@@ -27,37 +24,6 @@ import {
  */
 
 export const BLOCK_ID_ATTRIBUTE = 'data-block-id';
-
-export interface BlockEditContext {
-    page: EditorPage;
-    blocks: EditorBlockDefinition[];
-
-    /** Edited attributes of this page, by Block ID. */
-    edits: Record<string, AttributeValues>;
-
-    /** Resolve a Template by component slug (manifest name). */
-    getTemplate: (slug: string) => TemplateFunction | undefined;
-}
-
-export interface RerenderHooks {
-    /**
-     * Called once for the top Block, after its new markup was rendered
-     * successfully and right before the old element is removed.
-     * The live preview unmounts controllers here.
-     */
-    beforeReplace?: (old: HTMLElement) => void;
-}
-
-export interface RerenderResult {
-    /** The element that was removed. */
-    old: HTMLElement;
-
-    /** The first element of the new markup. */
-    root: HTMLElement;
-
-    /** IDs of every Block that was rendered (top Block + edited nested). */
-    touched: string[];
-}
 
 export function findBlockElement(
     root: ParentNode,

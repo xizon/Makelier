@@ -2,8 +2,7 @@ import { h } from 'preact';
 import renderToString from 'preact-render-to-string';
 
 import type {
-    AttributeValues,
-    BlockConfig,
+    RenderBlockOptions,
 } from '../../../../utils/types.ts';
 
 /**
@@ -21,15 +20,6 @@ import type {
  *    ({ "$html": "..." }). They are swapped in through text markers,
  *    which survive the renderer's escaping because they are alphanumeric.
  */
-
-export type TemplateFunction = (props: any) => any;
-
-export interface RenderBlockOptions {
-    Template: TemplateFunction;
-    attributes: AttributeValues;
-    slots?: Record<string, unknown>;   // Store structured content data passed to a component
-    config: BlockConfig;
-}
 
 const SLOT_MARKER_PATTERN = /MKLSLOT(\d+)X/g;
 const HTML_CHILDREN_MARKER = 'MKLHTMLCHILDRENX';

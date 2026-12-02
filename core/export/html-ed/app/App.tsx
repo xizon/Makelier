@@ -1,14 +1,15 @@
 
 import { useEffect, useRef, useState } from 'preact/hooks';
 
-import type {
-    EditorProject,
-    EditorPage,
-    EditorBlockInstance,
-} from '../project-loader.ts';
 
 import type {
     AttributeValues,
+    BlockEditContext,
+    EditorBlockInstance,
+    EditorPage,
+    EditorProject,
+    ProjectEdits,
+    ScrollNavigation,
 } from '../../../utils/types.ts';
 
 import AttributeInspector from './components/AttributeInspector.tsx';
@@ -16,7 +17,6 @@ import AttributeInspector from './components/AttributeInspector.tsx';
 import {
     findBlockElement,
     rerenderBlock,
-    type BlockEditContext,
 } from './utils/block-dom.ts';
 
 import {
@@ -34,7 +34,6 @@ import {
     createSession,
     isUnchanged,
     restoreSession,
-    type ProjectEdits,
 } from './utils/session.ts';
 
 import {
@@ -45,7 +44,6 @@ import {
 
 import {
     createScrollNavigation,
-    type ScrollNavigation,
 } from './utils/block-navigation.ts';
 
 // Delay between the last keystroke and the Block being re-rendered.

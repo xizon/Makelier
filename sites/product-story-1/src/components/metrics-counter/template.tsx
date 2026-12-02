@@ -47,8 +47,8 @@ export function Template({
                         {heading}
                     </h2>
                 </div>
-                <p className="mkl:text-zinc-400 mkl:max-w-md mkl:text-sm mkl:leading-relaxed">
-                    {description}
+                <p className="mkl:text-zinc-400 mkl:max-w-md mkl:text-sm mkl:leading-relaxed" dangerouslySetInnerHTML={{ __html: description }}>
+                
                 </p>
             </div>
 

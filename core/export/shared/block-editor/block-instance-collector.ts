@@ -5,17 +5,9 @@ import type {
     BlockConfig,
     BlockSlotHtml,
     BlockSlots,
+    CollectedBlockInstance,
 } from '../../../utils/types.ts';
 
-
-/**
- * A collected Block instance.
- */
-export interface CollectedBlockInstance {
-    id: string;
-    name: string;
-    attributes: AttributeValues;
-}
 
 
 const IGNORED_PROPS = new Set([

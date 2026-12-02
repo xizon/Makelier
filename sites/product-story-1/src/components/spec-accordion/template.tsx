@@ -81,8 +81,8 @@ export function Template({
                         </button>
 
                         <div className="mkl-accordion-panel">
-                            <div className="mkl-accordion-inner mkl:px-6 mkl:pb-6 mkl:text-sm mkl:sm:text-base mkl:text-zinc-400 mkl:leading-relaxed">
-                                {item.a}
+                            <div className="mkl-accordion-inner mkl:px-6 mkl:pb-6 mkl:text-sm mkl:sm:text-base mkl:text-zinc-400 mkl:leading-relaxed" dangerouslySetInnerHTML={{ __html: item.a }}>
+                           
                             </div>
                         </div>
                     </div>

@@ -44,9 +44,9 @@ For complete styling, prefix, naming, escaping, and isolation rules, see **[styl
 - No browser APIs. No side effects.
 - Do not write `data-component` or any mount/registration script: the server injects them.
 
-### WordPress block controls (prop annotations)
+### Editor controls (prop annotations)
 
-When a Site is exported with `export:wp`, each `Template` prop becomes a Block attribute, and its sidebar control comes from the TypeScript type (`string` → text field, `number` → number field, `boolean` → toggle, literal union → select). A type cannot say everything, so the prop can carry a `@control` JSDoc tag: `/** @control <tag> [key=value ...] */`.
+When a Site is exported with `export:wp` (WordPress) or `export:html-ed` (HTML Editor), each `Template` prop becomes an editable field, and its control comes from the TypeScript type (`string` → text field, `number` → number field, `boolean` → toggle, literal union → select). A type cannot say everything, so the prop can carry a `@control` JSDoc tag: `/** @control <tag> [key=value ...] */`.
 
 ```tsx
 type Props = {
@@ -89,7 +89,7 @@ When to use which (annotate only when it clearly applies; untagged is the normal
 - Write the tag explicitly. Do not rely on the prop name (`heroImage`, `bg`) to get an upload control.
 - The tag is only a comment: it does not change how the component renders in a page. Only the tag names above are valid. An unknown tag, a tag on the wrong kind of prop or a bad parameter is ignored and the export prints a warning.
 - When modifying a component, keep the tags that are already there.
-- Mirrored in the product docs: `docs/*/wp-integration.md` (13.3).
+- Mirrored in the product docs: `docs/*/editor-controls.md`.
 
 ## controller.ts (Browser)
 
@@ -232,7 +232,7 @@ This example shows the basic usage.
 ### Template & Controller
 - [ ] `template.tsx` has a root element, imports `./style.css` (if the component has one), and contains no browser APIs or side effects (it is server-rendered).
 - [ ] `controller.ts` (if present) exports `mount` and scopes all DOM queries/mutations to `element` and returns a complete cleanup function (safe for mount → cleanup → mount).
-- [ ] Props that hold an image/video URL, a color, long text or HTML carry the matching `@control` tag; `range` / `number` / `radio` / `checkbox` only where the rules in WordPress block controls say so; no other props are annotated.
+- [ ] Props that hold an image/video URL, a color, long text or HTML carry the matching `@control` tag; `range` / `number` / `radio` / `checkbox` only where the rules in Editor controls say so; no other props are annotated.
 - [ ] `@label` / `@help` appear only where the prop name alone would not be clear, never on every prop.
 - [ ] Every `@control textarea` prop is output by an element with `white-space: pre-line` (CSS class or Site-prefixed Tailwind utility).
 

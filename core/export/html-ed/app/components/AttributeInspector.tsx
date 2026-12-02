@@ -1,12 +1,10 @@
 
-import type {
-    EditorBlockDefinition,
-    EditorBlockInstance,
-} from '../../project-loader.ts';
 
 import type {
     AttributeGroup,
     AttributeValues,
+    EditorBlockDefinition,
+    EditorBlockInstance,
 } from '../../../../utils/types.ts';
 
 import {
