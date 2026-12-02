@@ -77,6 +77,7 @@ Makelier includes a built-in AI Agent that reads your component and page indexes
 - Site-level and page-level SEO settings with automatic meta and Open Graph tag generation
 
 **Build & Delivery**
+- Visual Content Editor: Customize text and images directly in the browser. Export your edits as a standalone HTML file without modifying your Site source
 - Independent builds per Site with configurable image optimization
 - WordPress Block Plugin export for client projects or commercial distribution
 - React app export for component reuse in React projects

@@ -77,6 +77,7 @@ Makelier 內建 AI Agent，可讀取元件和頁面索引，在你的 Site 中�
 
 **建置與交付**
 
+- 視覺內容編輯器：直接在瀏覽器中自訂文字和圖片，並將修改後的內容匯出為獨立 HTML 檔案，不會影響原始 Site 原始碼
 - 每個 Site 獨立建置，並支援設定圖片優化
 - 導出 WordPress Block Plugin，可用於客戶專案或商業分發
 - 導出 React 應用，方便在 React 專案中復用元件
