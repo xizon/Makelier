@@ -96,13 +96,20 @@ button {
     align-items: center;
     min-width: 0;
     gap: 8px;
-    padding: 9px 10px;
+    padding: 6px 10px;
     color: #b4b4bd;
     text-align: left;
     background: transparent;
     border: 0;
-    border-radius: 5px;
+    border-radius: 0;
+    border-bottom: 1px dotted #333;
+    border-left: 2px solid #6366f1;
     cursor: pointer;
+}
+
+.ed-block-item.is-nested {
+    border-bottom: none;
+    border-left: none;
 }
 
 .ed-page-item {
@@ -135,6 +142,7 @@ button {
 .ed-block-id {
     color: #777782;
     font-size: 10px;
+    display: none;
 }
 
 .ed-empty {
@@ -276,4 +284,119 @@ button {
 
 .ed-button.is-secondary:hover:not(:disabled) {
     background: #3a3a43;
+}
+
+
+/* Session menu */
+
+.ed-menu {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.ed-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+}
+
+.ed-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ed-menu > summary::after {
+    width: 0;
+    height: 0;
+    border-top: 4px solid currentColor;
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+    content: "";
+}
+
+.ed-menu-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    min-width: 170px;
+    padding: 4px;
+    background: #222226;
+    border: 1px solid #3b3b43;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / .45);
+}
+
+.ed-menu-list button {
+    padding: 8px 10px;
+    color: #e5e7eb;
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.ed-menu-list button:hover {
+    background: #2f2f36;
+}
+
+.ed-menu-list button.is-danger {
+    color: #f87171;
+}
+
+.ed-badge {
+    min-width: 18px;
+    padding: 1px 6px;
+    color: #fff;
+    font-size: 10px;
+    line-height: 16px;
+    text-align: center;
+    background: #6366f1;
+    border-radius: 999px;
+}
+
+/* Nested Blocks are indented under their container */
+
+.ed-block-item {
+    --depth: 0;
+
+    padding-left: calc(12px + var(--depth) * 16px);
+}
+
+.ed-block-item.is-nested {
+    position: relative;
+}
+
+.ed-block-item.is-nested::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(12px + (var(--depth) - 1) * 16px + 4px);
+    width: 1px;
+    background: #34343b;
+    content: "";
+}
+
+.ed-block-item.is-nested .ed-block-name {
+    font-size: 12px;
+    opacity: .9;
+}
+
+/* Toolbar: the path on the left, the actions grouped on the right */
+
+.ed-preview-toolbar {
+    justify-content: flex-start;
+}
+
+.ed-preview-toolbar > span:first-child {
+    margin-right: auto;
+}
+
+.ed-status {
+    margin-right: auto;
 }

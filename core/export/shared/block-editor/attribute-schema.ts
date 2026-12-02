@@ -22,8 +22,13 @@ export function createDefaultAttributeValue(
     config: BlockAttributeConfig,
 ): unknown {
 
+    // A copy: the default belongs to the Block config, and an editor
+    // must be free to change the value it got without changing the config.
+    // ------
+    // FIX: Shared references to default values: Previously, `createDefaultAttributeValue` returned `config.default` directly; 
+    // if a caller modified the returned value, it would inadvertently alter the `Block` configuration. It now returns a copy created via `structuredClone`.
     if (config.default !== undefined) {
-        return config.default;
+        return structuredClone(config.default);
     }
 
     const type = getAttributeTypes(config)[0];

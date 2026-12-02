@@ -5,14 +5,13 @@ import '@/styles/tailwind.css';
 import './style.css';
 
 // Components
-import SmplePage3Main from '@/components/sample-page-3-main';
+import Main from '@/components/main';
 
 export default function WorksPage() {
     return (
-        <SmplePage3Main
+        <Main
             view="works"
             logoLink="./home.html"
-            logoHighlight="#d6a319"
             nav={[
                 { key: 'home', label: 'Home', href: './home.html' },
                 { key: 'works', label: 'Works', href: './works.html' },

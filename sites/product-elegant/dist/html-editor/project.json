@@ -160,11 +160,11 @@
         "attributes": {
           "theme": {
             "type": "string",
-            "optional": true
-          },
-          "highlight": {
-            "type": "string",
-            "default": "rgb(236, 27, 111)",
+            "enum": [
+              "light",
+              "dark"
+            ],
+            "default": "dark",
             "optional": true
           },
           "link": {
@@ -241,6 +241,15 @@
           "bgColor": {
             "type": "color",
             "default": "",
+            "optional": true
+          },
+          "imageOpacity": {
+            "type": "number",
+            "min": 0,
+            "max": 1,
+            "step": 0.01,
+            "control": "range",
+            "default": 1,
             "optional": true
           }
         }
@@ -388,6 +397,10 @@
         "attributes": {
           "theme": {
             "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ],
             "default": "dark",
             "optional": true
           },
@@ -648,7 +661,7 @@
           "id": "logo-001",
           "name": "logo",
           "attributes": {
-            "highlight": "rgb(236, 27, 111)",
+            "theme": "dark",
             "link": "./home.html",
             "pjax": false
           }
@@ -689,7 +702,8 @@
             "body": "People arrive asking for a page. They leave with the system around it: templates, data, deployment, and the small interactions a visitor actually feels. I like work that is quiet in the hand and precise in the code.",
             "figure": "Fig. 01",
             "textShow": true,
-            "bgColor": ""
+            "bgColor": "",
+            "imageOpacity": 1
           }
         },
         {
@@ -701,7 +715,7 @@
           },
           "slots": {
             "children": {
-              "$html": "<section data-component=\"parallax\" class=\"mkl-parallax\"><div class=\"mkl-parallax__frame\"><img class=\"mkl-parallax__media\" data-parallax=\"1.2\" src=\"./assets/images/parallax-bg.jpg\" alt/><div class=\"mkl-parallax__scrim\" aria-hidden=\"true\"></div></div><div class=\"mkl-parallax__copy\"><p class=\"mkl-parallax__eyebrow\">01 — Portrait</p><h2 class=\"mkl-parallax__title\"><span data-component=\"text-shimmer\" class=\"mkl-text-shimmer\">A long attention span for short, exact interfaces</span></h2><span class=\"mkl-parallax__rule\" aria-hidden=\"true\"></span><p class=\"mkl-parallax__body\">People arrive asking for a page. They leave with the system around it: templates, data, deployment, and the small interactions a visitor actually feels. I like work that is quiet in the hand and precise in the code.</p></div><span class=\"mkl-parallax__index\" aria-hidden=\"true\">Fig. 01</span></section>"
+              "$html": "<section data-component=\"parallax\" class=\"mkl-parallax\"><div class=\"mkl-parallax__frame\"><img class=\"mkl-parallax__media\" style=\"opacity:1;\" data-parallax=\"1.2\" src=\"./assets/images/parallax-bg.jpg\" alt/><div class=\"mkl-parallax__scrim\" aria-hidden=\"true\"></div></div><div class=\"mkl-parallax__copy\"><p class=\"mkl-parallax__eyebrow\">01 — Portrait</p><h2 class=\"mkl-parallax__title\"><span data-component=\"text-shimmer\" class=\"mkl-text-shimmer\">A long attention span for short, exact interfaces</span></h2><span class=\"mkl-parallax__rule\" aria-hidden=\"true\"></span><p class=\"mkl-parallax__body\">People arrive asking for a page. They leave with the system around it: templates, data, deployment, and the small interactions a visitor actually feels. I like work that is quiet in the hand and precise in the code.</p></div><span class=\"mkl-parallax__index\" aria-hidden=\"true\">Fig. 01</span></section>"
             }
           }
         },
@@ -811,7 +825,7 @@
                 "$html": "<div data-component=\"scene-item\" id=\"home\" class=\"mkl-scene-item\" data-scene-item><div class=\"mkl-scene-item__panel\"><section data-component=\"hero-3d\" class=\"mkl-hero\" data-next=\"#about\"><canvas class=\"mkl-hero__canvas\" aria-hidden=\"true\"></canvas><div class=\"mkl-hero__rail\" aria-hidden=\"true\"></div><div class=\"mkl-hero__cross\" aria-hidden=\"true\"></div><div class=\"mkl-hero__copy\"><p class=\"mkl-hero__eyebrow\"><span class=\"mkl-hero__pip\" aria-hidden=\"true\"></span>Full-stack developer</p><h1 class=\"mkl-hero__title\">I build the product<span class=\"mkl-hero__accent\">from the pixel to the process.</span></h1><p class=\"mkl-hero__description\">Interface, application, and infrastructure. Motion belongs to the work, not a coat of paint added at the end.</p></div><button class=\"mkl-hero__next\" type=\"button\" data-scroll-next><span class=\"mkl-hero__next-label\">Scroll</span><span class=\"mkl-hero__next-arrow\" aria-hidden=\"true\"></span></button></section></div></div>"
               },
               {
-                "$html": "<div data-component=\"scene-item\" id=\"about\" class=\"mkl-scene-item\" data-scene-item data-covered-opacity=\"0.35\"><div class=\"mkl-scene-item__panel\"><section data-component=\"parallax\" class=\"mkl-parallax\"><div class=\"mkl-parallax__frame\"><img class=\"mkl-parallax__media\" data-parallax=\"1.2\" src=\"./assets/images/parallax-bg.jpg\" alt/><div class=\"mkl-parallax__scrim\" aria-hidden=\"true\"></div></div><div class=\"mkl-parallax__copy\"><p class=\"mkl-parallax__eyebrow\">01 — Portrait</p><h2 class=\"mkl-parallax__title\"><span data-component=\"text-shimmer\" class=\"mkl-text-shimmer\">A long attention span for short, exact interfaces</span></h2><span class=\"mkl-parallax__rule\" aria-hidden=\"true\"></span><p class=\"mkl-parallax__body\">People arrive asking for a page. They leave with the system around it: templates, data, deployment, and the small interactions a visitor actually feels. I like work that is quiet in the hand and precise in the code.</p></div><span class=\"mkl-parallax__index\" aria-hidden=\"true\">Fig. 01</span></section></div></div>"
+                "$html": "<div data-component=\"scene-item\" id=\"about\" class=\"mkl-scene-item\" data-scene-item data-covered-opacity=\"0.35\"><div class=\"mkl-scene-item__panel\"><section data-component=\"parallax\" class=\"mkl-parallax\"><div class=\"mkl-parallax__frame\"><img class=\"mkl-parallax__media\" style=\"opacity:1;\" data-parallax=\"1.2\" src=\"./assets/images/parallax-bg.jpg\" alt/><div class=\"mkl-parallax__scrim\" aria-hidden=\"true\"></div></div><div class=\"mkl-parallax__copy\"><p class=\"mkl-parallax__eyebrow\">01 — Portrait</p><h2 class=\"mkl-parallax__title\"><span data-component=\"text-shimmer\" class=\"mkl-text-shimmer\">A long attention span for short, exact interfaces</span></h2><span class=\"mkl-parallax__rule\" aria-hidden=\"true\"></span><p class=\"mkl-parallax__body\">People arrive asking for a page. They leave with the system around it: templates, data, deployment, and the small interactions a visitor actually feels. I like work that is quiet in the hand and precise in the code.</p></div><span class=\"mkl-parallax__index\" aria-hidden=\"true\">Fig. 01</span></section></div></div>"
               },
               {
                 "$html": "<div data-component=\"scene-item\" id=\"projects\" class=\"mkl-scene-item\" data-scene-item><div class=\"mkl-scene-item__panel\"><section data-component=\"text-reveal\" class=\"mkl-text-reveal\"><div class=\"mkl-text-reveal__body\"><aside class=\"mkl-text-reveal__aside\"><h2 class=\"mkl-text-reveal__headline\"><span>Using</span><span class=\"mkl-text-reveal__subline\">HTML, TypeScript, Tailwind CSS, and vanilla CSS.</span></h2></aside><main class=\"mkl-text-reveal__content\"><section data-component=\"carousel\" class=\"mkl-carousel\" data-carousel=\"true\" data-autoplay=\"true\" data-interval=\"3000\" data-initial-index=\"0\" data-draggable=\"true\"><div class=\"mkl-carousel__viewport\"><div class=\"mkl-carousel__track\"><div class=\"mkl-carousel__slide\" data-carousel-slide=\"true\" aria-hidden=\"false\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">HTML</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">template.tsx</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"12px\" fill=\"#dbe4f0\"><text x=\"20\" y=\"82\"><tspan fill=\"#c792ea\">export function</tspan> <tspan fill=\"#82aaff\">Template</tspan>() {</text><text x=\"38\" y=\"104\"><tspan fill=\"#c792ea\">return</tspan> (</text><text x=\"56\" y=\"126\">&lt;<tspan fill=\"#82aaff\">div</tspan> <tspan fill=\"#f78c6c\">className</tspan>=<tspan fill=\"#c3e88d\">&quot;mkl-card&quot;</tspan>></text><text x=\"74\" y=\"148\">&lt;<tspan fill=\"#82aaff\">img</tspan> <tspan fill=\"#f78c6c\">src</tspan>=<tspan fill=\"#c3e88d\">&quot;/images/product.jpg&quot;</tspan> <tspan fill=\"#f78c6c\">alt</tspan>=<tspan fill=\"#c3e88d\">&quot;&quot;</tspan> /></text><text x=\"74\" y=\"170\">&lt;<tspan fill=\"#82aaff\">h3</tspan>>Product Name&lt;/<tspan fill=\"#82aaff\">h3</tspan>></text><text x=\"74\" y=\"192\">&lt;<tspan fill=\"#82aaff\">p</tspan>>Hello World!&lt;/<tspan fill=\"#82aaff\">p</tspan>></text><text x=\"74\" y=\"214\">&lt;<tspan fill=\"#82aaff\">button</tspan> <tspan fill=\"#f78c6c\">type</tspan>=<tspan fill=\"#c3e88d\">&quot;button&quot;</tspan></text><text x=\"92\" y=\"236\"><tspan fill=\"#f78c6c\">id</tspan>=<tspan fill=\"#c3e88d\">&quot;mkl-card-btn&quot;</tspan>>Explore&lt;/<tspan fill=\"#82aaff\">button</tspan>></text><text x=\"56\" y=\"258\">&lt;/<tspan fill=\"#82aaff\">div</tspan>></text><text x=\"38\" y=\"280\">);</text><text x=\"20\" y=\"302\">}</text></g></g></svg></div><div class=\"mkl-carousel__slide\" data-carousel-slide=\"true\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">CSS</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">style.css</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"12px\" fill=\"#dbe4f0\"><text x=\"20\" y=\"82\"><tspan fill=\"#f78c6c\">.mkl-card</tspan> {</text><text x=\"38\" y=\"104\"><tspan fill=\"#82aaff\">padding</tspan>: <tspan fill=\"#c3e88d\">24px</tspan>;</text><text x=\"38\" y=\"126\"><tspan fill=\"#82aaff\">border-radius</tspan>: <tspan fill=\"#c3e88d\">16px</tspan>;</text><text x=\"38\" y=\"148\"><tspan fill=\"#82aaff\">background</tspan>: <tspan fill=\"#c3e88d\">white</tspan>;</text><text x=\"38\" y=\"192\"><tspan fill=\"#82aaff\">img</tspan> {</text><text x=\"56\" y=\"214\"><tspan fill=\"#82aaff\">width</tspan>: <tspan fill=\"#c3e88d\">100%</tspan>;</text><text x=\"38\" y=\"236\">}</text><text x=\"20\" y=\"258\">}</text></g></g></svg></div><div class=\"mkl-carousel__slide\" data-carousel-slide=\"true\" aria-hidden=\"true\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"495\" height=\"390\" viewBox=\"0 0 495 390\"><rect width=\"495\" height=\"410\" fill=\"transparent\"></rect><g transform=\"translate(20 20)\"><rect width=\"450\" height=\"370\" rx=\"12\" fill=\"#111827\" stroke=\"#273449\" stroke-width=\"1\"></rect><path d=\"M12 0h426a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0z\" fill=\"#1b2638\"></path><circle cx=\"20\" cy=\"25\" r=\"5\" fill=\"#fb7185\"></circle><circle cx=\"38\" cy=\"25\" r=\"5\" fill=\"#fbbf24\"></circle><circle cx=\"56\" cy=\"25\" r=\"5\" fill=\"#34d399\"></circle><text x=\"82\" y=\"30\" fill=\"#e5e7eb\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"15px\">JS</text><text x=\"425\" y=\"29\" text-anchor=\"end\" fill=\"#94a3b8\" font-family=\"-apple-system, sans-serif\" font-weight=\"600\" font-size=\"12px\" letter-spacing=\"1px\">controller.ts</text><g font-family=\"SFMono-Regular, Consolas, monospace\" font-size=\"11px\" fill=\"#dbe4f0\"><text x=\"16\" y=\"78\"><tspan fill=\"#c792ea\">import</tspan> { gsap } <tspan fill=\"#c792ea\">from</tspan> <tspan fill=\"#c3e88d\">'gsap'</tspan>;</text><text x=\"16\" y=\"98\"><tspan fill=\"#c792ea\">export function</tspan> <tspan fill=\"#82aaff\">mount</tspan>(element: HTMLElement | <tspan fill=\"#c792ea\">null</tspan>) {</text><text x=\"34\" y=\"118\"><tspan fill=\"#c792ea\">if</tspan> (!element) <tspan fill=\"#c792ea\">return</tspan>;</text><text x=\"34\" y=\"158\"><tspan fill=\"#c792ea\">const</tspan> button = element.<tspan fill=\"#82aaff\">querySelector</tspan>(<tspan fill=\"#c3e88d\">'#mkl-card-btn'</tspan>);</text><text x=\"34\" y=\"178\"><tspan fill=\"#c792ea\">const</tspan> onClick = () => {</text><text x=\"52\" y=\"198\">gsap.<tspan fill=\"#82aaff\">to</tspan>(element, { <tspan fill=\"#f78c6c\">scale</tspan>: <tspan fill=\"#c3e88d\">1.03</tspan>, <tspan fill=\"#f78c6c\">duration</tspan>: <tspan fill=\"#c3e88d\">0.3</tspan>,</text><text x=\"52\" y=\"218\"><tspan fill=\"#f78c6c\">yoyo</tspan>: <tspan fill=\"#c792ea\">true</tspan>, <tspan fill=\"#f78c6c\">repeat</tspan>: <tspan fill=\"#c3e88d\">1</tspan>});</text><text x=\"34\" y=\"238\">};</text><text x=\"34\" y=\"278\">button?.<tspan fill=\"#82aaff\">addEventListener</tspan>(<tspan fill=\"#c3e88d\">'click'</tspan>, onClick);</text><text x=\"34\" y=\"298\"><tspan fill=\"#c792ea\">return</tspan> () => {</text><text x=\"52\" y=\"318\">button?.<tspan fill=\"#82aaff\">removeEventListener</tspan>(<tspan fill=\"#c3e88d\">'click'</tspan>, onClick);</text><text x=\"34\" y=\"338\">};</text><text x=\"16\" y=\"358\">}</text></g></g></svg></div></div></div><ul class=\"mkl-carousel__dots\" data-carousel-dots=\"true\"></ul></section></main></div><footer class=\"mkl-text-reveal__footer\"><div class=\"mkl-text-reveal__footer-note\"><span data-component=\"text-shimmer\" class=\"mkl-text-shimmer\">The build outputs standalone HTML pages and assets, ready for direct deployment or integration into any tech stack, including PHP, Java, WordPress, and Next.js.</span></div></footer></section></div></div>"

@@ -1,0 +1,8 @@
+{
+    "name": "projects",
+    "version": "1.0.0",
+    "type": "component",
+    "description": "Featured projects showcase with category filter tabs and four project cards.",
+    "dependencies": {},
+    "assets": []
+}

@@ -2,10 +2,10 @@
   "version": 1,
   "blocks": [
     {
-      "name": "sample-page-3-main",
-      "title": "Sample page 3 main",
+      "name": "main",
+      "title": "Main",
       "manifest": {
-        "name": "sample-page-3-main",
+        "name": "main",
         "version": "1.0.0",
         "type": "component",
         "description": "Site shell for sample page 3: WebGL stage, navigation, footer, and a pjax module (src/lib/pjax) that swaps page views.",
@@ -16,14 +16,9 @@
         "assets": []
       },
       "config": {
-        "name": "sample-page-3-main",
+        "name": "main",
         "attributes": {
           "logoLink": {
-            "type": "string",
-            "default": "",
-            "optional": true
-          },
-          "logoHighlight": {
             "type": "string",
             "default": "",
             "optional": true
@@ -37,11 +32,10 @@
       "path": "about.html",
       "blocks": [
         {
-          "id": "sample-page-3-main-001",
-          "name": "sample-page-3-main",
+          "id": "main-001",
+          "name": "main",
           "attributes": {
-            "logoLink": "./home.html",
-            "logoHighlight": "#d6a319"
+            "logoLink": "./home.html"
           },
           "slots": {
             "view": "about",
@@ -88,11 +82,10 @@
       "path": "contact.html",
       "blocks": [
         {
-          "id": "sample-page-3-main-001",
-          "name": "sample-page-3-main",
+          "id": "main-001",
+          "name": "main",
           "attributes": {
-            "logoLink": "./home.html",
-            "logoHighlight": "#d6a319"
+            "logoLink": "./home.html"
           },
           "slots": {
             "view": "contact",
@@ -151,11 +144,10 @@
       "path": "home.html",
       "blocks": [
         {
-          "id": "sample-page-3-main-001",
-          "name": "sample-page-3-main",
+          "id": "main-001",
+          "name": "main",
           "attributes": {
-            "logoLink": "./home.html",
-            "logoHighlight": "#d6a319"
+            "logoLink": "./home.html"
           },
           "slots": {
             "view": "home",
@@ -197,11 +189,10 @@
       "path": "works.html",
       "blocks": [
         {
-          "id": "sample-page-3-main-001",
-          "name": "sample-page-3-main",
+          "id": "main-001",
+          "name": "main",
           "attributes": {
-            "logoLink": "./home.html",
-            "logoHighlight": "#d6a319"
+            "logoLink": "./home.html"
           },
           "slots": {
             "view": "works",

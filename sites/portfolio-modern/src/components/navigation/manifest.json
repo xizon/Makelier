@@ -1,0 +1,8 @@
+{
+    "name": "navigation",
+    "version": "1.0.0",
+    "type": "component",
+    "description": "Sticky top navigation bar combining the site logo and primary menu with configurable theme, logo link, and navigation items.",
+    "dependencies": {},
+    "assets": []
+}

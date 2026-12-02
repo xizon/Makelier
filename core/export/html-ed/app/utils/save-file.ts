@@ -29,8 +29,21 @@ type SaveFilePicker = (options: {
  *
  * Resolves with null when the user cancels.
  */
+export interface SaveFileType {
+    description: string;
+    mime: string;
+    extension: string;
+}
+
+const HTML_FILE: SaveFileType = {
+    description: 'HTML file',
+    mime: 'text/html',
+    extension: '.html',
+};
+
 export async function pickSaveTarget(
     suggestedName: string,
+    type: SaveFileType = HTML_FILE,
 ): Promise<SaveTarget | null> {
     const picker = (window as Window & {
         showSaveFilePicker?: SaveFilePicker;
@@ -41,8 +54,8 @@ export async function pickSaveTarget(
             const handle = await picker({
                 suggestedName,
                 types: [{
-                    description: 'HTML file',
-                    accept: { 'text/html': ['.html'] },
+                    description: type.description,
+                    accept: { [type.mime]: [type.extension] },
                 }],
             });
 
@@ -51,7 +64,7 @@ export async function pickSaveTarget(
                     const writable = await handle.createWritable();
 
                     await writable.write(
-                        new Blob([content], { type: 'text/html' }),
+                        new Blob([content], { type: type.mime }),
                     );
                     await writable.close();
                 },
@@ -68,7 +81,7 @@ export async function pickSaveTarget(
     return {
         async write(content) {
             const url = URL.createObjectURL(
-                new Blob([content], { type: 'text/html' }),
+                new Blob([content], { type: type.mime }),
             );
 
             const link = document.createElement('a');

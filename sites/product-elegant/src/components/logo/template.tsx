@@ -2,15 +2,14 @@ import './style.css';
 
 
 type LogoProps = {
-    theme?: string;
-    highlight?: string;
+    theme?: 'light' | 'dark';
     link?: string;
     pjax?: boolean;
 };
 
+
 export function Template({
-    theme,
-    highlight = 'rgb(236, 27, 111)',
+    theme = 'dark',
     link = '',
     pjax = false,
 }: LogoProps) {

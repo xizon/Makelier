@@ -27,7 +27,7 @@ export type TemplateFunction = (props: any) => any;
 export interface RenderBlockOptions {
     Template: TemplateFunction;
     attributes: AttributeValues;
-    slots?: Record<string, unknown>;
+    slots?: Record<string, unknown>;   // Store structured content data passed to a component
     config: BlockConfig;
 }
 

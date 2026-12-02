@@ -782,6 +782,52 @@ describe('analyzeBlockConfig', () => {
     });
 
 
+    it('should read defaults wrapped in `as const`, `satisfies` or `!`', () => {
+        const result = analyze(`
+        interface Props {
+            tags?: string[];
+            size?: 'sm' | 'md';
+            settings?: { speed: number };
+        }
+
+        export function Template({
+            tags = ['a', 'b'] as const,
+            size = 'md' as const,
+            settings = { speed: 2 } satisfies { speed: number },
+        }: Props) {
+            return <div />;
+        }
+    `);
+
+        expect(result.attributes.tags?.default).toEqual(['a', 'b']);
+        expect(result.attributes.size?.default).toBe('md');
+        expect(result.attributes.settings?.default).toEqual({ speed: 2 });
+    });
+
+    it('should not invent a default for values it cannot evaluate', () => {
+        const result = analyze(`
+        const base = 'x';
+
+        interface Props {
+            a?: string;
+            b?: string;
+            c?: number;
+        }
+
+        export function Template({
+            a = base,
+            b = \`v-\${base}\`,
+            c = 1 + 1,
+        }: Props) {
+            return <div />;
+        }
+    `);
+
+        expect(result.attributes.a?.default).toBeUndefined();
+        expect(result.attributes.b?.default).toBeUndefined();
+        expect(result.attributes.c?.default).toBeUndefined();
+    });
+
     it('should extract array and object defaults from destructured parameters', () => {
         const result = analyze(`
         interface Props {

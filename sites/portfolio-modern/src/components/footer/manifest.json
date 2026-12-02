@@ -1,0 +1,8 @@
+{
+    "name": "footer",
+    "version": "1.0.0",
+    "type": "component",
+    "description": "Page footer displaying tagline, copyright information, brand link, and external social/contact links.",
+    "dependencies": {},
+    "assets": []
+}

@@ -15,7 +15,50 @@
       },
       "config": {
         "name": "hero-parallax",
-        "attributes": {}
+        "attributes": {
+          "sectionId": {
+            "type": "string",
+            "default": "sec-hero",
+            "optional": true
+          },
+          "badgeText": {
+            "type": "string",
+            "default": "FOUNDERS EDITION // LIMITED BATCH OF 500 NUMBERED DECKS",
+            "optional": true
+          },
+          "headingLine1": {
+            "type": "string",
+            "default": "CARVE THE",
+            "optional": true
+          },
+          "headingLine2": {
+            "type": "string",
+            "default": "CONCRETE WAVE",
+            "optional": true
+          },
+          "typewriterPrompt": {
+            "type": "string",
+            "default": ">",
+            "optional": true
+          },
+          "typewriterInitialText": {
+            "type": "string",
+            "default": "7-Ply North American Hard Rock Maple x Bidirectional Carbon",
+            "optional": true
+          },
+          "typewriterPhrases": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "optional": true
+          },
+          "deckModelLabel": {
+            "type": "string",
+            "default": "KINETIC // 01",
+            "optional": true
+          }
+        }
       }
     },
     {
@@ -34,7 +77,52 @@
       },
       "config": {
         "name": "metrics-counter",
-        "attributes": {}
+        "attributes": {
+          "sectionId": {
+            "type": "string",
+            "default": "sec-metrics",
+            "optional": true
+          },
+          "eyebrow": {
+            "type": "string",
+            "default": "03 // ENGINEERED TELEMETRY",
+            "optional": true
+          },
+          "heading": {
+            "type": "string",
+            "default": "Tuned for Every Pop and Landing",
+            "optional": true
+          },
+          "description": {
+            "type": "textarea",
+            "default": "Hot-pressed carbon prepreg bonded with high-density maple plies boosts structural snap resistance by 38% without sacrificing boardfeel.",
+            "optional": true
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "number"
+                },
+                "decimals": {
+                  "type": "number"
+                },
+                "suffix": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "bar": {
+                  "type": "string"
+                }
+              }
+            },
+            "optional": true
+          }
+        }
       }
     },
     {
@@ -51,7 +139,55 @@
       },
       "config": {
         "name": "preorder-cta",
-        "attributes": {}
+        "attributes": {
+          "sectionId": {
+            "type": "string",
+            "default": "sec-preorder",
+            "optional": true
+          },
+          "batchBadge": {
+            "type": "string",
+            "default": "BATCH 01 // 74 OF 500 REMAINING",
+            "optional": true
+          },
+          "heading": {
+            "type": "string",
+            "default": "KINETIC-01 Pre-Order",
+            "optional": true
+          },
+          "description": {
+            "type": "textarea",
+            "default": "Pick your deck width to lock in a laser-etched serial number and lifetime half-price deck replacements.",
+            "optional": true
+          },
+          "sizes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "optional": true
+          },
+          "defaultSelectedIndex": {
+            "type": "number",
+            "default": 1,
+            "optional": true
+          },
+          "retailPrice": {
+            "type": "string",
+            "default": "Retail $219",
+            "optional": true
+          },
+          "salePrice": {
+            "type": "string",
+            "default": "$179",
+            "optional": true
+          },
+          "reserveButtonLabel": {
+            "type": "string",
+            "default": "Reserve Deck (8.25\")",
+            "optional": true
+          }
+        }
       }
     },
     {
@@ -85,7 +221,48 @@
       },
       "config": {
         "name": "spec-accordion",
-        "attributes": {}
+        "attributes": {
+          "sectionId": {
+            "type": "string",
+            "default": "sec-specs",
+            "optional": true
+          },
+          "eyebrow": {
+            "type": "string",
+            "default": "05 // SPECIFICATIONS & FAQ",
+            "optional": true
+          },
+          "heading": {
+            "type": "string",
+            "default": "Technical Specs & Pre-Order FAQ",
+            "optional": true
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "q": {
+                  "type": "string"
+                },
+                "a": {
+                  "type": "textarea"
+                }
+              }
+            },
+            "optional": true
+          },
+          "defaultOpenIndex": {
+            "type": "number",
+            "default": 0,
+            "optional": true
+          },
+          "toggleIcon": {
+            "type": "string",
+            "default": "+",
+            "optional": true
+          }
+        }
       }
     },
     {
@@ -102,7 +279,48 @@
       },
       "config": {
         "name": "story-nav",
-        "attributes": {}
+        "attributes": {
+          "brandName": {
+            "type": "string",
+            "default": "Makelier",
+            "optional": true
+          },
+          "brandHref": {
+            "type": "string",
+            "default": "#sec-hero",
+            "optional": true
+          },
+          "brandTargetId": {
+            "type": "string",
+            "default": "sec-hero",
+            "optional": true
+          },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "optional": true
+          },
+          "ctaLabel": {
+            "type": "string",
+            "default": "Reserve Now $179",
+            "optional": true
+          },
+          "ctaTargetId": {
+            "type": "string",
+            "default": "sec-preorder",
+            "optional": true
+          }
+        }
       }
     },
     {
@@ -119,7 +337,59 @@
       },
       "config": {
         "name": "velocity-showcase",
-        "attributes": {}
+        "attributes": {
+          "sectionId": {
+            "type": "string",
+            "default": "sec-velocity",
+            "optional": true
+          },
+          "eyebrow": {
+            "type": "string",
+            "default": "04 // KINETIC VELOCITY BLUR",
+            "optional": true
+          },
+          "heading": {
+            "type": "string",
+            "default": "Scroll Faster for Horizontal Blur",
+            "optional": true
+          },
+          "speedMeterLabel": {
+            "type": "string",
+            "default": "SPEED METER:",
+            "optional": true
+          },
+          "speedMeterInitialValue": {
+            "type": "string",
+            "default": "0 KM/H",
+            "optional": true
+          },
+          "specLabel": {
+            "type": "string",
+            "default": "TELEMETRY SPEC",
+            "optional": true
+          },
+          "slides": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "desc": {
+                  "type": "textarea"
+                },
+                "stat": {
+                  "type": "string"
+                }
+              }
+            },
+            "optional": true
+          }
+        }
       }
     },
     {
@@ -139,9 +409,34 @@
       "config": {
         "name": "viewer-360",
         "attributes": {
+          "sectionId": {
+            "type": "string",
+            "default": "sec-3d-viewer",
+            "optional": true
+          },
+          "eyebrow": {
+            "type": "string",
+            "default": "02 // 360° INTERACTIVE RIG",
+            "optional": true
+          },
+          "heading": {
+            "type": "string",
+            "default": "Inspect KINETIC-01 in 360° 3D",
+            "optional": true
+          },
+          "description": {
+            "type": "textarea",
+            "default": "Drag to orbit around the deck, trucks, and urethane wheels, or toggle auto-rotation and quick camera angles.",
+            "optional": true
+          },
           "modelUrl": {
             "type": "string",
             "default": "",
+            "optional": true
+          },
+          "demoGlbUrl": {
+            "type": "string",
+            "default": "./assets/3d/demo-skateboard.glb",
             "optional": true
           },
           "deckTexture": {
@@ -163,6 +458,61 @@
             "type": "boolean",
             "default": false,
             "optional": true
+          },
+          "yawLabel": {
+            "type": "string",
+            "default": "YAW:",
+            "optional": true
+          },
+          "initialYaw": {
+            "type": "string",
+            "default": "0°",
+            "optional": true
+          },
+          "pitchLabel": {
+            "type": "string",
+            "default": "PITCH:",
+            "optional": true
+          },
+          "initialPitch": {
+            "type": "string",
+            "default": "18°",
+            "optional": true
+          },
+          "orbitHint": {
+            "type": "string",
+            "default": "DRAG TO ORBIT 360°",
+            "optional": true
+          },
+          "cameraPresets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "preset": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "optional": true
+          },
+          "defaultActivePresetIndex": {
+            "type": "number",
+            "default": 0,
+            "optional": true
+          },
+          "autoSpinOnLabel": {
+            "type": "string",
+            "default": "Auto-Spin: ON",
+            "optional": true
+          },
+          "autoSpinDefaultPressed": {
+            "type": "boolean",
+            "default": true,
+            "optional": true
           }
         }
       }
@@ -180,43 +530,97 @@
         {
           "id": "story-nav-001",
           "name": "story-nav",
-          "attributes": {}
+          "attributes": {
+            "brandName": "Makelier",
+            "brandHref": "#sec-hero",
+            "brandTargetId": "sec-hero",
+            "ctaLabel": "Reserve Now $179",
+            "ctaTargetId": "sec-preorder"
+          }
         },
         {
           "id": "hero-parallax-001",
           "name": "hero-parallax",
-          "attributes": {}
+          "attributes": {
+            "sectionId": "sec-hero",
+            "badgeText": "FOUNDERS EDITION // LIMITED BATCH OF 500 NUMBERED DECKS",
+            "headingLine1": "CARVE THE",
+            "headingLine2": "CONCRETE WAVE",
+            "typewriterPrompt": ">",
+            "typewriterInitialText": "7-Ply North American Hard Rock Maple x Bidirectional Carbon",
+            "deckModelLabel": "KINETIC // 01"
+          }
         },
         {
           "id": "viewer-360-001",
           "name": "viewer-360",
           "attributes": {
+            "sectionId": "sec-3d-viewer",
+            "eyebrow": "02 // 360° INTERACTIVE RIG",
+            "heading": "Inspect KINETIC-01 in 360° 3D",
+            "description": "Drag to orbit around the deck, trucks, and urethane wheels, or toggle auto-rotation and quick camera angles.",
             "modelUrl": "",
+            "demoGlbUrl": "./assets/3d/demo-skateboard.glb",
             "deckTexture": "./assets/3d/demo-deck-graphic.png",
             "gripTexture": "./assets/3d/demo-grip-tape.png",
             "carbonTexture": "./assets/3d/demo-carbon-map.png",
-            "useDemoGlb": false
+            "useDemoGlb": false,
+            "yawLabel": "YAW:",
+            "initialYaw": "0°",
+            "pitchLabel": "PITCH:",
+            "initialPitch": "18°",
+            "orbitHint": "DRAG TO ORBIT 360°",
+            "defaultActivePresetIndex": 0,
+            "autoSpinOnLabel": "Auto-Spin: ON",
+            "autoSpinDefaultPressed": true
           }
         },
         {
           "id": "metrics-counter-001",
           "name": "metrics-counter",
-          "attributes": {}
+          "attributes": {
+            "sectionId": "sec-metrics",
+            "eyebrow": "03 // ENGINEERED TELEMETRY",
+            "heading": "Tuned for Every Pop and Landing",
+            "description": "Hot-pressed carbon prepreg bonded with high-density maple plies boosts structural snap resistance by 38% without sacrificing boardfeel."
+          }
         },
         {
           "id": "velocity-showcase-001",
           "name": "velocity-showcase",
-          "attributes": {}
+          "attributes": {
+            "sectionId": "sec-velocity",
+            "eyebrow": "04 // KINETIC VELOCITY BLUR",
+            "heading": "Scroll Faster for Horizontal Blur",
+            "speedMeterLabel": "SPEED METER:",
+            "speedMeterInitialValue": "0 KM/H",
+            "specLabel": "TELEMETRY SPEC"
+          }
         },
         {
           "id": "spec-accordion-001",
           "name": "spec-accordion",
-          "attributes": {}
+          "attributes": {
+            "sectionId": "sec-specs",
+            "eyebrow": "05 // SPECIFICATIONS & FAQ",
+            "heading": "Technical Specs & Pre-Order FAQ",
+            "defaultOpenIndex": 0,
+            "toggleIcon": "+"
+          }
         },
         {
           "id": "preorder-cta-001",
           "name": "preorder-cta",
-          "attributes": {}
+          "attributes": {
+            "sectionId": "sec-preorder",
+            "batchBadge": "BATCH 01 // 74 OF 500 REMAINING",
+            "heading": "KINETIC-01 Pre-Order",
+            "description": "Pick your deck width to lock in a laser-etched serial number and lifetime half-price deck replacements.",
+            "defaultSelectedIndex": 1,
+            "retailPrice": "Retail $219",
+            "salePrice": "$179",
+            "reserveButtonLabel": "Reserve Deck (8.25\")"
+          }
         }
       ]
     }

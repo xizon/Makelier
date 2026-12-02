@@ -5,7 +5,7 @@ import path from 'node:path';
 import type {
     SiteContext,
     PluginInfo,
-    BlockMetadata,
+    WordPressBlockManifest,
     ComponentManifest
 } from '../utils/types.ts';
 
@@ -61,10 +61,10 @@ function createBlockMetadata(
     componentName: string,
     manifest: ComponentManifest,
     plugin: PluginInfo,
-): BlockMetadata {
+): WordPressBlockManifest {
     const name = manifest.name?.trim() || componentName;
 
-    const metadata: BlockMetadata = {
+    const metadata: WordPressBlockManifest = {
         apiVersion: 3,
         name: `${plugin.blockNamespace}/${name}`,
         title: toTitle(name),

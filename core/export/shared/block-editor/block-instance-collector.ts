@@ -3,6 +3,8 @@ import { isValidElement } from 'preact';
 import type {
     AttributeValues,
     BlockConfig,
+    BlockSlotHtml,
+    BlockSlots,
 } from '../../../utils/types.ts';
 
 
@@ -15,18 +17,6 @@ export interface CollectedBlockInstance {
     attributes: AttributeValues;
 }
 
-/**
- * A JSON-safe encoding of a prop that is not an editable attribute.
- *
- * VNodes (JSX children, slides, ...) cannot be edited, but they must be
- * handed back to the Template when the Block is re-rendered. They are
- * stored as pre-rendered HTML: { "$html": "<svg>...</svg>" }.
- */
-export interface SlotHtml {
-    $html: string;
-}
-
-export type BlockSlots = Record<string, unknown>;
 
 const IGNORED_PROPS = new Set([
     'data-component',
@@ -37,6 +27,26 @@ const IGNORED_PROPS = new Set([
 ]);
 
 const MAX_SLOT_DEPTH = 8;
+
+/**
+ * True when a value is, or contains, a VNode (JSX).
+ *
+ * A VNode that has not been rendered yet can pass JSON.stringify, which
+ * would store its internals as if they were an editable attribute.
+ */
+function containsVNode(value: unknown, depth = 0): boolean {
+    if (isValidElement(value)) {
+        return true;
+    }
+
+    if (depth >= MAX_SLOT_DEPTH || typeof value !== 'object' || !value) {
+        return false;
+    }
+
+    return Object.values(value).some(
+        (item) => containsVNode(item, depth + 1),
+    );
+}
 
 /**
  * Collect Block instances during page rendering.
@@ -107,6 +117,11 @@ export class BlockInstanceCollector {
         for (const [name, attributeConfig] of Object.entries(
             config.attributes ?? {},
         )) {
+            // JSX is not an attribute value: it is kept as a slot.
+            if (containsVNode(attributes[name])) {
+                continue;
+            }
+
             // 1. Explicit instance value takes priority.
             const value = attributes[name] !== undefined
                 ? attributes[name]
@@ -263,7 +278,7 @@ export class BlockInstanceCollector {
         if (isValidElement(value)) {
             return {
                 $html: renderVNode(value),
-            } satisfies SlotHtml;
+            } satisfies BlockSlotHtml;
         }
 
         if (Array.isArray(value)) {

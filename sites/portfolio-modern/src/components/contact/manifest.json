@@ -1,0 +1,8 @@
+{
+    "name": "contact",
+    "version": "1.0.0",
+    "type": "component",
+    "description": "Call-to-action contact banner inviting inquiries and linking directly to an email address.",
+    "dependencies": {},
+    "assets": []
+}

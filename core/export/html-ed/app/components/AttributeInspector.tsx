@@ -23,7 +23,12 @@ interface AttributeInspectorProps {
     definition: EditorBlockDefinition | null;
     block: EditorBlockInstance | null;
     attributes: AttributeValues;
+
+    /** True when the Block differs from the exported site. */
+    edited?: boolean;
+
     onChange: (attributes: AttributeValues) => void;
+    onReset?: () => void;
 }
 
 const GROUPS: {
@@ -40,7 +45,9 @@ function AttributeInspector({
     definition,
     block,
     attributes,
+    edited = false,
     onChange,
+    onReset,
 }: AttributeInspectorProps) {
     if (!definition || !block) {
         return (
@@ -72,6 +79,17 @@ function AttributeInspector({
                     <strong>Inspector</strong>
                     <span>{definition.title}</span>
                 </div>
+
+                {edited && onReset && (
+                    <button
+                        type="button"
+                        class="ed-reset-button"
+                        title="Put this Block back to the exported values"
+                        onClick={onReset}
+                    >
+                        Reset
+                    </button>
+                )}
             </header>
 
             <div class="ed-inspector-body">

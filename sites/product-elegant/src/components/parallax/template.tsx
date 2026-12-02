@@ -20,6 +20,10 @@ type ParallaxProps = {
     textShow?: boolean;
     /** @control color */
     bgColor?: string;
+    /**
+     * @control range min=0 max=1 step=0.01
+     */
+    imageOpacity?: number;
 };
 
 export function Template({
@@ -32,6 +36,7 @@ export function Template({
     figure = '',
     textShow = true,
     bgColor = '',
+    imageOpacity = 1,
 }: ParallaxProps) {
     return (
         <section id={id || undefined} className="mkl-parallax" style={{background: bgColor ?? 'transparent' }}>
@@ -39,6 +44,7 @@ export function Template({
                 {image ? (
                     <img
                         className="mkl-parallax__media"
+                        style={{opacity: imageOpacity ?? 1 }}
                         data-parallax="1.2"
                         src={image}
                         alt={imageAlt}

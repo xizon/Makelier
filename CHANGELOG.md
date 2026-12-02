@@ -2,6 +2,24 @@
 
 
 
+#### = 1.2.11-alpha (December 2, 2026) =
+
+* core: Improvements html editor
+    1. **Prevented shared references to default values**  
+    Previously, `createDefaultAttributeValue` returned `config.default` directly, allowing modifications to the returned value to inadvertently mutate the original `Block` configuration. It now uses `structuredClone` to return an independent copy.
+    2. **Preserved default values in wrapped expressions**  
+    Default values in expressions using `as const`, `satisfies`, and non-null assertions (`!`) were previously treated as unsupported and discarded. The parser now unwraps these TypeScript expression wrappers to correctly extract the underlying default values.
+    3. **Prevented JSX from being stored as editable attributes**  
+    Unrendered JSX VNodes could pass `JSON.stringify` checks and end up as invalid editable attribute values. The system now detects JSX content and routes it to `slots` instead.
+    4. **Improved selection stability**
+    - Replaced the fixed 800ms scroll-lock timer, which could expire before smooth scrolling completed on long pages.
+    - Refined the active-block selection logic to prevent nested child blocks from consistently taking precedence over their parent containers.
+    - Fixed `scrollTo` so that the clicked element's ID is correctly registered as the currently selected item.
+
+* new: Added support for saving and restoring editing sessions.
+* new: **Automatic builds before HTML editor export**: `export:html-ed` now runs `runBuild` for each site before exporting by default. To skip the build step, use: `npm run export:html-ed -- --no-build`
+
+
 
 #### = 1.2.05-alpha (November 30, 2026) =
 

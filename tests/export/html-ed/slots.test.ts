@@ -86,6 +86,58 @@ describe('BlockInstanceCollector.encodeSlots', () => {
         expect(collector.getInstances()).toHaveLength(2);
     });
 
+    it('keeps JSX out of attributes, even for a configured attribute', () => {
+        const collector = new BlockInstanceCollector();
+
+        collector.registerTemplate('card', Card, {
+            name: 'card',
+            attributes: {
+                title: { type: 'string' },
+                children: { type: 'html' },
+            },
+        } as never);
+
+        withBlockInstanceCollection(
+            collector,
+            () => renderToString(
+                h(Card, { title: 'Hi' }, h('b', null, 'jsx')) as never,
+            ),
+        );
+
+        expect(collector.getInstances()[0].attributes).toEqual({
+            title: 'Hi',
+        });
+
+        expect(
+            collector.encodeSlots((v) => renderToString(v as never)),
+        ).toEqual({
+            'card-001': { children: { $html: '<b>jsx</b>' } },
+        });
+    });
+
+    it('stores schema defaults as attributes, an explicit value wins', () => {
+        const collector = new BlockInstanceCollector();
+
+        collector.registerTemplate('card', Card, {
+            name: 'card',
+            attributes: {
+                title: { type: 'string', default: 'Default' },
+                count: { type: 'number', default: 3 },
+                flag: { type: 'boolean' },
+            },
+        } as never);
+
+        withBlockInstanceCollection(
+            collector,
+            () => renderToString(h(Card, { title: 'Mine' }) as never),
+        );
+
+        expect(collector.getInstances()[0].attributes).toEqual({
+            title: 'Mine',
+            count: 3,
+        });
+    });
+
     it('omits instances without slots', () => {
         const collector = collect(() => h(Card, { title: 'Hi' }));
 

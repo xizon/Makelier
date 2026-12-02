@@ -467,3 +467,20 @@
     font-size: 11px;
     line-height: 1.4;
 }
+
+
+.ed-reset-button {
+    margin-left: auto;
+    padding: 4px 10px;
+    color: #c4b5fd;
+    font-size: 11px;
+    background: none;
+    border: 1px solid #3b3b43;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.ed-reset-button:hover {
+    color: #fff;
+    border-color: #6366f1;
+}

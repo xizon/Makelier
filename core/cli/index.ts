@@ -5,6 +5,7 @@ import { runPreview } from "./commands/preview.ts";
 import { runExportReact } from "./commands/export-react.ts";
 import { runExportWP } from './commands/export-wp.ts';
 import { runExportHtmlEd } from './commands/export-html-ed.ts';
+import { parseArgs } from './parse-args.ts';
 import { discoverSites } from "./discover-sites.ts";
 import { resolveSites } from "./resolve-site.ts";
 
@@ -22,13 +23,15 @@ Usage:
     npm run preview -- [site-name]
     npm run export:react -- [site-name|all]
     npm run export:wp -- [site-name]
-    npm run export:html-ed -- [site-name|all]
+    npm run export:html-ed -- [site-name|all] [--no-build]
 
 
 Rules:
     - A single discovered Site is selected automatically.
     - Multiple Sites require an explicit Site name.
     - "all" is supported only by build and export:react.
+    - export:html-ed runs "build" first, so the Editor always matches the
+      current source. Use --no-build to reuse the existing dist/.
 `);
 }
 
@@ -56,12 +59,21 @@ async function main() {
         return;
     }
 
-    if (args.length > 1) {
-        throw new Error(`[Makelier] Expected at most one Site argument, received: ${args.join(" ")}`);
+    const { positional, flags } = parseArgs(args);
+
+    if (positional.length > 1) {
+        throw new Error(`[Makelier] Expected at most one Site argument, received: ${positional.join(" ")}`);
+    }
+
+    const knownFlags = command === 'export:html-ed' ? ['no-build'] : [];
+    const unknownFlags = [...flags].filter((flag) => !knownFlags.includes(flag));
+
+    if (unknownFlags.length > 0) {
+        throw new Error(`[Makelier] Unknown option for ${command}: ${unknownFlags.map((flag) => `--${flag}`).join(" ")}`);
     }
 
     const sites = await discoverSites();
-    const selected = resolveSites(command, args[0], sites);
+    const selected = resolveSites(command, positional[0], sites);
 
     switch (command) {
         case "dev":
@@ -80,7 +92,9 @@ async function main() {
             await runExportWP(selected);
             break;
         case 'export:html-ed':
-            await runExportHtmlEd(selected);
+            await runExportHtmlEd(selected, {
+                build: !flags.has('no-build'),
+            });
             break;    
 
             

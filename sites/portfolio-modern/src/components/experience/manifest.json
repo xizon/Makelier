@@ -1,0 +1,8 @@
+{
+    "name": "experience",
+    "version": "1.0.0",
+    "type": "component",
+    "description": "Two-column career timeline section covering work experience, education background, and a personal philosophy card.",
+    "dependencies": {},
+    "assets": []
+}

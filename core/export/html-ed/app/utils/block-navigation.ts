@@ -19,7 +19,10 @@
 
 /*
 Usage:
----------
+
+---------------------------
+Base:
+---------------------------
 const navigation = createScrollNavigation(window, {
     getTargetIds: () => {
         return Array.from(
@@ -46,21 +49,38 @@ const navigation = createScrollNavigation(window, {
     threshold: 0.3,
 });
 
-CLICK:
----------
+
+---------------------------
+Click event:
+---------------------------
 navigation.scrollTo(sectionId);
 
 
-REFRESH:
----------
+---------------------------
+Refresh:
+---------------------------
 const handleResize = () => {
     scrollNavigation.refresh();
 };
 window.addEventListener('resize', handleResize);
 
-DESTROY:
----------
+
+---------------------------
+Destroy:
+---------------------------
 navigation.destroy();
+
+
+---------------------------
+Update current "active id":
+// It only updates the "currently active ID" recorded internally by the navigation component; 
+// it does not trigger `onActiveChange`, nor does it perform any scrolling.
+---------------------------
+const navigation = createScrollNavigation(...);
+
+// The selection is generated in some other way (for example, by clicking on a block inside an iframe):
+navigation.setActive('carousel-001');   // Tell the navigation system, "This is the currently selected item."
+navigation.setActive(null);             // Clear
 */
 
 export interface ScrollNavigationOptions {
@@ -97,6 +117,13 @@ export interface ScrollNavigation {
      */
     refresh: (force?: boolean, silent?: boolean) => void;
 
+    /**
+     * Tell the navigation which target is active without notifying
+     * `onActiveChange` (the selection was made by something else, such
+     * as a click inside the preview).
+     */
+    setActive: (id: string | null) => void;
+
     /** Remove event listeners and cancel pending tasks. */
     destroy: () => void;
 }
@@ -129,7 +156,13 @@ export function createScrollNavigation(
     let cancelled = false;
 
     let scrollFrame: number | null = null;
-    let scrollUnlockTimer: number | null = null;
+    let scrollIdleTimer: number | null = null;
+    let scrollMaxTimer: number | null = null;
+
+    // Last time the user themselves scrolled or pressed a key / button
+    // in the preview. Only scrolling that follows such input may change
+    // the active target.
+    let lastUserInputAt = 0;
     let settleTimer: number | null = null;
     let maxWaitTimer: number | null = null;
 
@@ -180,6 +213,55 @@ export function createScrollNavigation(
         }
     }
 
+    // Scroll events that no one asked for (animations, layout changes,
+    // the settling of a smooth scroll) must never change the selection.
+    const USER_INPUT_WINDOW = 1500;
+
+    // Dragging the scrollbar produces scroll events without any other
+    // input event, for as long as the button is held.
+    let isDraggingScrollbar = false;
+
+    function isUserDriven(): boolean {
+        return (
+            isDraggingScrollbar
+            || Date.now() - lastUserInputAt < USER_INPUT_WINDOW
+        );
+    }
+
+    function endProgrammaticScroll(): void {
+        isProgrammaticScroll = false;
+
+        if (scrollIdleTimer !== null) {
+            win.clearTimeout(scrollIdleTimer);
+            scrollIdleTimer = null;
+        }
+
+        if (scrollMaxTimer !== null) {
+            win.clearTimeout(scrollMaxTimer);
+            scrollMaxTimer = null;
+        }
+    }
+
+    // The programmatic scroll is over once the scroll position stops
+    // changing (or `scrollend` fires), however long the smooth scroll
+    // takes. A fixed timer was too short for long pages.
+    function armScrollIdleTimer(delay = 150): void {
+        if (scrollIdleTimer !== null) {
+            win.clearTimeout(scrollIdleTimer);
+        }
+
+        scrollIdleTimer = win.setTimeout(endProgrammaticScroll, delay);
+    }
+
+    function handleUserInput(): void {
+        lastUserInputAt = Date.now();
+
+        // The user takes over: stop ignoring scroll events.
+        if (isProgrammaticScroll) {
+            endProgrammaticScroll();
+        }
+    }
+
     // Determine the active target from the current scroll position.
     function updateActiveTarget(): void {
         if (
@@ -213,11 +295,21 @@ export function createScrollNavigation(
 
     // Throttle scroll handling with requestAnimationFrame.
     function handleScroll(): void {
+        if (cancelled) {
+            return;
+        }
+
+        if (isProgrammaticScroll) {
+            // Still scrolling towards the clicked target.
+            armScrollIdleTimer();
+
+            return;
+        }
+
         if (
-            cancelled
-            || isProgrammaticScroll
-            || !hasRecordedInitialCache
+            !hasRecordedInitialCache
             || scrollFrame !== null
+            || !isUserDriven()
         ) {
             return;
         }
@@ -252,21 +344,26 @@ export function createScrollNavigation(
                     win.scrollY + element.getBoundingClientRect().top,
                 );
 
+        // The requested target is the active one, whatever is scrolled
+        // into view next to it (for example a nested Block that starts
+        // at the same position as its container).
+        currentActiveId = id;
         isProgrammaticScroll = true;
-
-        if (scrollUnlockTimer !== null) {
-            win.clearTimeout(scrollUnlockTimer);
-        }
+        lastUserInputAt = 0;
 
         win.scrollTo({
             top: Math.max(0, rawTop - getScrollOffset()),
             behavior: reduceMotion ? 'auto' : 'smooth',
         });
 
-        scrollUnlockTimer = win.setTimeout(() => {
-            isProgrammaticScroll = false;
-            scrollUnlockTimer = null;
-        }, reduceMotion ? 50 : 800);
+        // No scroll event follows when the target is already in place.
+        armScrollIdleTimer(reduceMotion ? 50 : 200);
+
+        if (scrollMaxTimer !== null) {
+            win.clearTimeout(scrollMaxTimer);
+        }
+
+        scrollMaxTimer = win.setTimeout(endProgrammaticScroll, 4000);
     }
 
     // Refresh cached coordinates after viewport changes.
@@ -437,8 +534,56 @@ export function createScrollNavigation(
 
     win.addEventListener('resize', handleResize);
 
+    // A press on the scrollbar targets the root element; a press on
+    // content (which is how a Block is clicked) does not count.
+    function handlePointerDown(event: PointerEvent): void {
+        const root = win.document.documentElement;
+
+        if (
+            event.target === root
+            && event.clientX >= 0
+        ) {
+            isDraggingScrollbar = true;
+            handleUserInput();
+        }
+    }
+
+    function handlePointerUp(): void {
+        if (isDraggingScrollbar) {
+            isDraggingScrollbar = false;
+            lastUserInputAt = Date.now();
+        }
+    }
+
+    win.addEventListener('pointerdown', handlePointerDown, {
+        passive: true,
+    });
+    win.addEventListener('pointerup', handlePointerUp, {
+        passive: true,
+    });
+    win.addEventListener('pointercancel', handlePointerUp, {
+        passive: true,
+    });
+
+    const userInputEvents = [
+        'wheel',
+        'touchstart',
+        'touchmove',
+        'keydown',
+    ] as const;
+
+    for (const type of userInputEvents) {
+        win.addEventListener(type, handleUserInput, {
+            passive: true,
+        });
+    }
+
     return {
         scrollTo,
+
+        setActive(id: string | null): void {
+            currentActiveId = id;
+        },
 
         refresh(force = false, silent = false): void {
             captureTopCache(force, silent);
@@ -461,9 +606,15 @@ export function createScrollNavigation(
                 win.clearTimeout(maxWaitTimer);
             }
 
-            if (scrollUnlockTimer !== null) {
-                win.clearTimeout(scrollUnlockTimer);
+            endProgrammaticScroll();
+
+            for (const type of userInputEvents) {
+                win.removeEventListener(type, handleUserInput);
             }
+
+            win.removeEventListener('pointerdown', handlePointerDown);
+            win.removeEventListener('pointerup', handlePointerUp);
+            win.removeEventListener('pointercancel', handlePointerUp);
 
             win.removeEventListener('scroll', handleScroll);
             win.removeEventListener('resize', handleResize);

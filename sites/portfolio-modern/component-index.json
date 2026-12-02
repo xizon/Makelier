@@ -5,8 +5,43 @@
   },
   "components": [
     {
-      "name": "sample-page-2-main",
-      "description": "Empty placeholder component for sample page 2.",
+      "name": "about",
+      "description": "About section introducing personal background, design and engineering focus, and narrative copy.",
+      "type": "component"
+    },
+    {
+      "name": "contact",
+      "description": "Call-to-action contact banner inviting inquiries and linking directly to an email address.",
+      "type": "component"
+    },
+    {
+      "name": "experience",
+      "description": "Two-column career timeline section covering work experience, education background, and a personal philosophy card.",
+      "type": "component"
+    },
+    {
+      "name": "footer",
+      "description": "Page footer displaying tagline, copyright information, brand link, and external social/contact links.",
+      "type": "component"
+    },
+    {
+      "name": "hero",
+      "description": "Landing hero section featuring the interactive profile summary card, key metrics, availability status, headline, CTA buttons, and discipline badges.",
+      "type": "component"
+    },
+    {
+      "name": "navigation",
+      "description": "Sticky top navigation bar combining the site logo and primary menu with configurable theme, logo link, and navigation items.",
+      "type": "component"
+    },
+    {
+      "name": "projects",
+      "description": "Featured projects showcase with category filter tabs and four project cards.",
+      "type": "component"
+    },
+    {
+      "name": "skills",
+      "description": "Skills section displaying grouped capability tags for frontend development and design.",
       "type": "component"
     }
   ]

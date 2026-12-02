@@ -47,6 +47,17 @@ function evaluateStaticDefault(
         return evaluateStaticDefault(node.getExpression());
     }
 
+    // Type-only wrappers do not change the value:
+    // `['a'] as const`, `{ ... } satisfies Foo`, `value!`, `<T>value`.
+    if (
+        Node.isAsExpression(node)
+        || Node.isSatisfiesExpression(node)
+        || Node.isNonNullExpression(node)
+        || Node.isTypeAssertion(node)
+    ) {
+        return evaluateStaticDefault(node.getExpression());
+    }
+
     if (
         Node.isStringLiteral(node)
         || Node.isNoSubstitutionTemplateLiteral(node)

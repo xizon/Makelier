@@ -16,6 +16,7 @@ import {
 
 import type {
     DiscoveredSite,
+    ExportHtmlEdOptions
 } from '../../utils/types.ts';
 
 
@@ -23,14 +24,28 @@ import {
     buildHtmlEditor,
 } from '../../export/html-ed/editor-build.ts';
 
+import { runBuild } from './build.ts';
 
 export async function runExportHtmlEd(
     sites: DiscoveredSite[],
+    options: ExportHtmlEdOptions = {},
 ): Promise<void> {
+    const { build = true } = options;
+
     for (const item of sites) {
         console.log(
             `\n[Makelier] Exporting HTML Editor project: ${item.name}`,
         );
+
+        // 0. Build the site, so dist/ and the Block configs are current.
+        if (build) {
+            console.log(
+                '[Makelier] Building the site first '
+                + '(use --no-build to skip).',
+            );
+
+            await runBuild([item]);
+        }
 
         const site = loadSite(item.root);
 

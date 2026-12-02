@@ -36,6 +36,9 @@ Effect of the image background.
 | `figure` | `string` | `""` | - | Decorative figure index, e.g. `Fig. 01`. |
 | `textShow` | `boolean` | `true` | - | Display text. |
 | `bgColor` | `string` | `""` | - | Section background. |
+| `imageOpacity` | `number` | `1 | - | Image opacity. |
+
+
 
 
 ## Dependencies

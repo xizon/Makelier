@@ -331,6 +331,12 @@ export type CliCommand =
 | 'export:html-ed'
 ; 
 
+export interface ParsedArgs {
+    positional: string[];
+    flags: Set<string>;
+}
+
+
 
 /**
  * ------------------------------------
@@ -680,7 +686,7 @@ export interface ParsedTemplate {
 }
 
 
-// for Editor
+// for Block parser and analyzer
 // --------
 export type AnalyzerWarn = (message: string) => void;
 
@@ -832,6 +838,22 @@ export type EditorBlockSettings = NonNullable<
     Parameters<typeof registerBlockType>[1]
 >;
 
+
+/**
+ * A JSON-safe encoding of a prop that is not an editable attribute.
+ *
+ * VNodes (JSX children, slides, ...) cannot be edited, but they must be
+ * handed back to the Template when the Block is re-rendered. They are
+ * stored as pre-rendered HTML: { "$html": "<svg>...</svg>" }.
+ */
+export interface BlockSlotHtml {
+    $html: string;
+}
+
+export type BlockSlots = Record<string, unknown>;
+
+
+
 /**
  * ------------------------------------
  * For Export
@@ -865,6 +887,7 @@ export interface CollectDependenciesResult {
     dependencies: ComponentDependency[];
 }
 
+
 export interface RewriteComponentImportsOptions {
     source: string;
     fileName: string;
@@ -879,6 +902,19 @@ export interface ExportComponentOptions {
 }
 
 
+export interface ExportHtmlEdOptions {
+    /**
+     * Run the normal build first (default: true).
+     *
+     * The Editor reads the built `dist/`: the page bundles must contain the
+     * runtime bridge and the Block configs must be current. The build also
+     * clears `dist/`, so the Editor has to be exported after it.
+     */
+    build?: boolean;
+}
+
+
+
 /**
  * ------------------------------------
  * For WordPress Block
@@ -887,7 +923,7 @@ export interface ExportComponentOptions {
 
 export type WordPressBlockMetadata = Record<string, unknown>;
 
-export type BlockMetadata = {
+export type WordPressBlockManifest = {
     apiVersion: number;
     name: string;
     title: string;

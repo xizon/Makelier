@@ -1,0 +1,8 @@
+{
+    "name": "about",
+    "version": "1.0.0",
+    "type": "component",
+    "description": "About section introducing personal background, design and engineering focus, and narrative copy.",
+    "dependencies": {},
+    "assets": []
+}

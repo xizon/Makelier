@@ -1,0 +1,8 @@
+{
+    "name": "hero",
+    "version": "1.0.0",
+    "type": "component",
+    "description": "Landing hero section featuring the interactive profile summary card, key metrics, availability status, headline, CTA buttons, and discipline badges.",
+    "dependencies": {},
+    "assets": []
+}

@@ -1,9 +1,35 @@
 import './style.css';
 
-export function Template() {
+export interface TemplateProps {
+    sectionId?: string;
+    badgeText?: string;
+    headingLine1?: string;
+    headingLine2?: string;
+    typewriterPrompt?: string;
+    typewriterInitialText?: string;
+    typewriterPhrases?: string[];
+    deckModelLabel?: string;
+}
+
+const DEFAULT_PHRASES = [
+    '7-Ply North American Hard Rock Maple x Bidirectional Carbon',
+    'Instant pop and zero lag built for high-drop street and transition',
+    'Save $40 on Batch 01 pre-orders with custom titanium truck bolts',
+];
+
+export function Template({
+    sectionId = 'sec-hero',
+    badgeText = 'FOUNDERS EDITION // LIMITED BATCH OF 500 NUMBERED DECKS',
+    headingLine1 = 'CARVE THE',
+    headingLine2 = 'CONCRETE WAVE',
+    typewriterPrompt = '>',
+    typewriterInitialText = '7-Ply North American Hard Rock Maple x Bidirectional Carbon',
+    typewriterPhrases = DEFAULT_PHRASES,
+    deckModelLabel = 'KINETIC // 01',
+}: TemplateProps) {
     return (
         <section
-            id="sec-hero"
+            id={sectionId}
             className="mkl-hero-parallax mkl:relative mkl:min-h-[115vh] mkl:pt-28 mkl:pb-24 mkl:flex mkl:flex-col mkl:justify-between mkl:overflow-hidden mkl:select-none"
         >
             <div className="mkl:absolute mkl:inset-0 mkl:pointer-events-none">
@@ -12,24 +38,24 @@ export function Template() {
 
             <div className="mkl:relative mkl:z-20 mkl:max-w-5xl mkl:mx-auto mkl:px-6 mkl:text-center">
                 <div className="mkl:inline-flex mkl:items-center mkl:gap-2 mkl:px-3.5 mkl:py-1 mkl:rounded-full mkl:border mkl:border-white/15 mkl:bg-white/5 mkl:text-xs mkl:font-mono mkl:text-[#d4ff00] mkl:mb-6">
-                    <span>FOUNDERS EDITION // LIMITED BATCH OF 500 NUMBERED DECKS</span>
+                    <span>{badgeText}</span>
                 </div>
 
                 <h1 className="mkl:text-5xl mkl:sm:text-7xl mkl:md:text-8xl mkl:tracking-tight mkl:leading-[0.98] mkl:text-white">
-                    CARVE THE
+                    {headingLine1}
                     <br />
                     <span className="mkl:text-transparent mkl:bg-clip-text mkl:bg-gradient-to-r mkl:from-white mkl:via-[#d4ff00] mkl:to-emerald-300">
-                        CONCRETE WAVE
+                        {headingLine2}
                     </span>
                 </h1>
 
                 <div className="mkl:mt-6 mkl:h-8 mkl:flex mkl:items-center mkl:justify-center mkl:text-base mkl:sm:text-xl mkl:font-mono mkl:text-zinc-300">
-                    <span className="mkl:text-[#d4ff00] mkl:mr-2">&gt;</span>
+                    <span className="mkl:text-[#d4ff00] mkl:mr-2">{typewriterPrompt}</span>
                     <span
                         id="mkl-hero-typewriter"
-                        data-phrases='["7-Ply North American Hard Rock Maple x Bidirectional Carbon","Instant pop and zero lag built for high-drop street and transition","Save $40 on Batch 01 pre-orders with custom titanium truck bolts"]'
+                        data-phrases={JSON.stringify(typewriterPhrases)}
                     >
-                        7-Ply North American Hard Rock Maple x Bidirectional Carbon
+                        {typewriterInitialText}
                     </span>
                     <span className="mkl-type-cursor" aria-hidden="true" />
                 </div>
@@ -113,7 +139,7 @@ export function Template() {
                             letterSpacing="6"
                             style={{ fontFamily: 'var(--mkl-font-display)' }}
                         >
-                            KINETIC // 01
+                            {deckModelLabel}
                         </text>
 
                         {/* Mounting bolt pattern (front & rear truck holes) */}

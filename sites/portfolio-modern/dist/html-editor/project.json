@@ -2,19 +2,915 @@
   "version": 1,
   "blocks": [
     {
-      "name": "sample-page-2-main",
-      "title": "Sample page 2 main",
+      "name": "about",
+      "title": "About",
       "manifest": {
-        "name": "sample-page-2-main",
+        "name": "about",
         "version": "1.0.0",
         "type": "component",
-        "description": "Empty placeholder component for sample page 2.",
+        "description": "About section introducing personal background, design and engineering focus, and narrative copy.",
         "dependencies": {},
         "assets": []
       },
       "config": {
-        "name": "sample-page-2-main",
-        "attributes": {}
+        "name": "about",
+        "attributes": {
+          "aboutEyebrow": {
+            "type": "string",
+            "plain": true,
+            "default": "01 / About Me",
+            "optional": true
+          },
+          "aboutTitleLine1": {
+            "type": "string",
+            "plain": true,
+            "default": "A little bit",
+            "optional": true
+          },
+          "aboutTitleLine2": {
+            "type": "string",
+            "plain": true,
+            "default": "about myself.",
+            "optional": true
+          },
+          "aboutParagraph1": {
+            "type": "textarea",
+            "default": "I’m a multidisciplinary developer who enjoys bringing ideas to life through design and technology. I care about the details — from the first sketch to the final interaction.",
+            "optional": true
+          },
+          "aboutParagraph2": {
+            "type": "textarea",
+            "default": "My work sits at the intersection of user experience, visual design, and front-end engineering. I enjoy solving complex problems, exploring emerging technologies, and building products that are both useful and delightful.",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "contact",
+      "title": "Contact",
+      "manifest": {
+        "name": "contact",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Call-to-action contact banner inviting inquiries and linking directly to an email address.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "contact",
+        "attributes": {
+          "contactEyebrow": {
+            "type": "string",
+            "plain": true,
+            "default": "05 / Get In Touch",
+            "optional": true
+          },
+          "contactTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "Have a project in mind?",
+            "optional": true
+          },
+          "contactDescription": {
+            "type": "textarea",
+            "default": "I'm always open to discussing new ideas, creative collaborations, and interesting opportunities.",
+            "optional": true
+          },
+          "contactButtonLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "Say Hello",
+            "optional": true
+          },
+          "contactEmail": {
+            "type": "string",
+            "plain": true,
+            "default": "mailto:hello@example.com",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "experience",
+      "title": "Experience",
+      "manifest": {
+        "name": "experience",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Two-column career timeline section covering work experience, education background, and a personal philosophy card.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "experience",
+        "attributes": {
+          "experienceEyebrow": {
+            "type": "string",
+            "plain": true,
+            "default": "03 / Career Journey",
+            "optional": true
+          },
+          "experienceTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "Experience & Education",
+            "optional": true
+          },
+          "workExperienceTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "Work Experience",
+            "optional": true
+          },
+          "job1Date": {
+            "type": "string",
+            "plain": true,
+            "default": "2022 — PRESENT",
+            "optional": true
+          },
+          "job1Title": {
+            "type": "string",
+            "plain": true,
+            "default": "Senior Frontend Developer",
+            "optional": true
+          },
+          "job1Company": {
+            "type": "string",
+            "plain": true,
+            "default": "Digital Studio · London",
+            "optional": true
+          },
+          "job1Description": {
+            "type": "textarea",
+            "default": "Leading front-end development, building reusable interfaces, and collaborating with designers to deliver polished digital products.",
+            "optional": true
+          },
+          "job2Date": {
+            "type": "string",
+            "plain": true,
+            "default": "2019 — 2022",
+            "optional": true
+          },
+          "job2Title": {
+            "type": "string",
+            "plain": true,
+            "default": "UI / UX Developer",
+            "optional": true
+          },
+          "job2Company": {
+            "type": "string",
+            "plain": true,
+            "default": "PixelWorks · Remote",
+            "optional": true
+          },
+          "job2Description": {
+            "type": "textarea",
+            "default": "Designed and developed responsive web experiences, design systems, and interactive prototypes for international clients.",
+            "optional": true
+          },
+          "job3Date": {
+            "type": "string",
+            "plain": true,
+            "default": "2017 — 2019",
+            "optional": true
+          },
+          "job3Title": {
+            "type": "string",
+            "plain": true,
+            "default": "Junior Web Designer",
+            "optional": true
+          },
+          "job3Company": {
+            "type": "string",
+            "plain": true,
+            "default": "Creative Lab · Manchester",
+            "optional": true
+          },
+          "job3Description": {
+            "type": "textarea",
+            "default": "Created visual concepts, landing pages, and marketing websites while developing a strong foundation in front-end technologies.",
+            "optional": true
+          },
+          "educationTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "Education",
+            "optional": true
+          },
+          "education1Date": {
+            "type": "string",
+            "plain": true,
+            "default": "2014 — 2017",
+            "optional": true
+          },
+          "education1Title": {
+            "type": "string",
+            "plain": true,
+            "default": "BSc in Computer Science",
+            "optional": true
+          },
+          "education1School": {
+            "type": "string",
+            "plain": true,
+            "default": "University of Manchester",
+            "optional": true
+          },
+          "education1Description": {
+            "type": "textarea",
+            "default": "Focused on software engineering, human-computer interaction, and web technologies.",
+            "optional": true
+          },
+          "education2Date": {
+            "type": "string",
+            "plain": true,
+            "default": "2020",
+            "optional": true
+          },
+          "education2Title": {
+            "type": "string",
+            "plain": true,
+            "default": "Advanced UI Design",
+            "optional": true
+          },
+          "education2School": {
+            "type": "string",
+            "plain": true,
+            "default": "Online Professional Program",
+            "optional": true
+          },
+          "education2Description": {
+            "type": "textarea",
+            "default": "Further study in interface systems, prototyping, accessibility, and design thinking.",
+            "optional": true
+          },
+          "philosophyTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "My Philosophy",
+            "optional": true
+          },
+          "philosophyQuote": {
+            "type": "textarea",
+            "default": "\"Great digital products happen when thoughtful design meets purposeful engineering.\"",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "footer",
+      "title": "Footer",
+      "manifest": {
+        "name": "footer",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Page footer displaying tagline, copyright information, brand link, and external social/contact links.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "footer",
+        "attributes": {
+          "footerTagline": {
+            "type": "string",
+            "plain": true,
+            "default": "A web creation toolkit for developers",
+            "optional": true
+          },
+          "copyrightYear": {
+            "type": "number",
+            "default": 2026,
+            "optional": true
+          },
+          "brandName": {
+            "type": "string",
+            "plain": true,
+            "default": "Makelier",
+            "optional": true
+          },
+          "brandUrl": {
+            "type": "string",
+            "plain": true,
+            "default": "https://makelier.com",
+            "optional": true
+          },
+          "githubUrl": {
+            "type": "string",
+            "plain": true,
+            "default": "#",
+            "optional": true
+          },
+          "linkedinUrl": {
+            "type": "string",
+            "plain": true,
+            "default": "#",
+            "optional": true
+          },
+          "contactEmail": {
+            "type": "string",
+            "plain": true,
+            "default": "mailto:hello@example.com",
+            "optional": true
+          },
+          "footerGithubLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "GitHub ↗",
+            "optional": true
+          },
+          "footerLinkedinLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "LinkedIn ↗",
+            "optional": true
+          },
+          "footerEmailLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "Email ↗",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "hero",
+      "title": "Hero",
+      "manifest": {
+        "name": "hero",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Landing hero section featuring the interactive profile summary card, key metrics, availability status, headline, CTA buttons, and discipline badges.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "hero",
+        "attributes": {
+          "profileCode": {
+            "type": "string",
+            "plain": true,
+            "default": "PROFILE / 001",
+            "optional": true
+          },
+          "profileBadge": {
+            "type": "string",
+            "plain": true,
+            "default": "CREATIVE MIND",
+            "optional": true
+          },
+          "profileInitials": {
+            "type": "string",
+            "plain": true,
+            "default": "AM",
+            "optional": true
+          },
+          "profileName": {
+            "type": "string",
+            "plain": true,
+            "default": "Makelier",
+            "optional": true
+          },
+          "profileRole": {
+            "type": "string",
+            "plain": true,
+            "default": "Creative Developer & UI Engineer",
+            "optional": true
+          },
+          "experienceYears": {
+            "type": "number",
+            "default": 8,
+            "optional": true
+          },
+          "projectsCount": {
+            "type": "number",
+            "default": 42,
+            "optional": true
+          },
+          "clientsCount": {
+            "type": "number",
+            "default": 18,
+            "optional": true
+          },
+          "experienceLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "YEARS EXP.",
+            "optional": true
+          },
+          "projectsStatLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "PROJECTS",
+            "optional": true
+          },
+          "clientsStatLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "CLIENTS",
+            "optional": true
+          },
+          "availabilityText": {
+            "type": "string",
+            "plain": true,
+            "default": "AVAILABLE FOR SELECT PROJECTS",
+            "optional": true
+          },
+          "heroEyebrow": {
+            "type": "string",
+            "plain": true,
+            "default": "Hello, I'm Makelier",
+            "optional": true
+          },
+          "heroTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "I build digital",
+            "optional": true
+          },
+          "heroTitleAccent": {
+            "type": "string",
+            "plain": true,
+            "default": "experiences.",
+            "optional": true
+          },
+          "heroDescription": {
+            "type": "textarea",
+            "default": "Creative developer and UI engineer focused on crafting thoughtful interfaces, interactive websites, and digital products that make technology feel human.",
+            "optional": true
+          },
+          "primaryButtonLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "Explore My Work",
+            "optional": true
+          },
+          "primaryButtonUrl": {
+            "type": "string",
+            "plain": true,
+            "default": "#projects",
+            "optional": true
+          },
+          "secondaryButtonLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "More About Me",
+            "optional": true
+          },
+          "secondaryButtonUrl": {
+            "type": "string",
+            "plain": true,
+            "default": "#about",
+            "optional": true
+          },
+          "avatarLabel1": {
+            "type": "string",
+            "plain": true,
+            "default": "UI",
+            "optional": true
+          },
+          "avatarLabel2": {
+            "type": "string",
+            "plain": true,
+            "default": "UX",
+            "optional": true
+          },
+          "avatarLabel3": {
+            "type": "string",
+            "plain": true,
+            "default": "DEV",
+            "optional": true
+          },
+          "locationCaption": {
+            "type": "string",
+            "plain": true,
+            "default": "Design-minded developer",
+            "optional": true
+          },
+          "locationText": {
+            "type": "string",
+            "plain": true,
+            "default": "Based in London, UK",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "navigation",
+      "title": "Navigation",
+      "manifest": {
+        "name": "navigation",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Sticky top navigation bar combining the site logo and primary menu with configurable theme, logo link, and navigation items.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "navigation",
+        "attributes": {
+          "navTheme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ],
+            "default": "light",
+            "optional": true
+          },
+          "logoLink": {
+            "type": "string",
+            "plain": true,
+            "default": "./home.html",
+            "optional": true
+          },
+          "navLinks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "href": {
+                  "type": "string"
+                },
+                "page": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            },
+            "default": [
+              {
+                "href": "#home",
+                "page": "home",
+                "label": "Home"
+              },
+              {
+                "href": "#about",
+                "page": "about",
+                "label": "About"
+              },
+              {
+                "href": "#projects",
+                "page": "projects",
+                "label": "Projects"
+              },
+              {
+                "href": "#experience",
+                "page": "experience",
+                "label": "Experience"
+              },
+              {
+                "href": "#skills",
+                "page": "skills",
+                "label": "Skills"
+              },
+              {
+                "href": "#contact",
+                "page": "contact",
+                "label": "Contact"
+              }
+            ],
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "projects",
+      "title": "Projects",
+      "manifest": {
+        "name": "projects",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Featured projects showcase with category filter tabs and four project cards.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "projects",
+        "attributes": {
+          "projectsEyebrow": {
+            "type": "string",
+            "plain": true,
+            "default": "02 / Selected Work",
+            "optional": true
+          },
+          "projectsTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "Featured Projects",
+            "optional": true
+          },
+          "projectsDescription": {
+            "type": "textarea",
+            "default": "A selection of things I've designed and built.",
+            "optional": true
+          },
+          "filterAllLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "All",
+            "optional": true
+          },
+          "filterProductLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "Product",
+            "optional": true
+          },
+          "filterCreativeLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "Creative",
+            "optional": true
+          },
+          "filterExperimentLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "Experiment",
+            "optional": true
+          },
+          "project1Category": {
+            "type": "string",
+            "enum": [
+              "product",
+              "creative",
+              "experiment"
+            ],
+            "control": "radio",
+            "default": "product",
+            "optional": true
+          },
+          "project1Badge": {
+            "type": "string",
+            "plain": true,
+            "default": "UI Design",
+            "optional": true
+          },
+          "project1Title": {
+            "type": "string",
+            "plain": true,
+            "default": "Product 1",
+            "optional": true
+          },
+          "project1Description": {
+            "type": "textarea",
+            "default": "This is the description text for the work; feel free to express yourself as you wish..",
+            "optional": true
+          },
+          "project1Tag1": {
+            "type": "string",
+            "plain": true,
+            "default": "UI Design",
+            "optional": true
+          },
+          "project1Tag2": {
+            "type": "string",
+            "plain": true,
+            "default": "React",
+            "optional": true
+          },
+          "project1Tag3": {
+            "type": "string",
+            "plain": true,
+            "default": "Dashboard",
+            "optional": true
+          },
+          "project2Category": {
+            "type": "string",
+            "enum": [
+              "product",
+              "creative",
+              "experiment"
+            ],
+            "control": "radio",
+            "default": "creative",
+            "optional": true
+          },
+          "project2Badge": {
+            "type": "string",
+            "plain": true,
+            "default": "Software",
+            "optional": true
+          },
+          "project2Title": {
+            "type": "string",
+            "plain": true,
+            "default": "Product 2",
+            "optional": true
+          },
+          "project2Description": {
+            "type": "textarea",
+            "default": "This is the description text for the work; feel free to express yourself as you wish..",
+            "optional": true
+          },
+          "project2Tag1": {
+            "type": "string",
+            "plain": true,
+            "default": "Branding",
+            "optional": true
+          },
+          "project2Tag2": {
+            "type": "string",
+            "plain": true,
+            "default": "Three.js",
+            "optional": true
+          },
+          "project2Tag3": {
+            "type": "string",
+            "plain": true,
+            "default": "Animation",
+            "optional": true
+          },
+          "project3Category": {
+            "type": "string",
+            "enum": [
+              "product",
+              "creative",
+              "experiment"
+            ],
+            "control": "radio",
+            "default": "product",
+            "optional": true
+          },
+          "project3Badge": {
+            "type": "string",
+            "plain": true,
+            "default": "UI Design",
+            "optional": true
+          },
+          "project3Title": {
+            "type": "string",
+            "plain": true,
+            "default": "Product 3",
+            "optional": true
+          },
+          "project3Description": {
+            "type": "textarea",
+            "default": "This is the description text for the work; feel free to express yourself as you wish..",
+            "optional": true
+          },
+          "project3Tag1": {
+            "type": "string",
+            "plain": true,
+            "default": "TypeScript",
+            "optional": true
+          },
+          "project3Tag2": {
+            "type": "string",
+            "plain": true,
+            "default": "Next.js",
+            "optional": true
+          },
+          "project3Tag3": {
+            "type": "string",
+            "plain": true,
+            "default": "UX",
+            "optional": true
+          },
+          "project3PreviewTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "TaskFlow",
+            "optional": true
+          },
+          "project3PreviewBadge": {
+            "type": "string",
+            "plain": true,
+            "default": "MY WORKSPACE",
+            "optional": true
+          },
+          "project4Category": {
+            "type": "string",
+            "enum": [
+              "product",
+              "creative",
+              "experiment"
+            ],
+            "control": "radio",
+            "default": "experiment",
+            "optional": true
+          },
+          "project4Badge": {
+            "type": "string",
+            "plain": true,
+            "default": "Web Development",
+            "optional": true
+          },
+          "project4Title": {
+            "type": "string",
+            "plain": true,
+            "default": "Product",
+            "optional": true
+          },
+          "project4Description": {
+            "type": "textarea",
+            "default": "This is the description text for the work; feel free to express yourself as you wish..",
+            "optional": true
+          },
+          "project4Tag1": {
+            "type": "string",
+            "plain": true,
+            "default": "AI",
+            "optional": true
+          },
+          "project4Tag2": {
+            "type": "string",
+            "plain": true,
+            "default": "RAG",
+            "optional": true
+          },
+          "project4Tag3": {
+            "type": "string",
+            "plain": true,
+            "default": "Node.js",
+            "optional": true
+          },
+          "project4VisualLabel": {
+            "type": "string",
+            "plain": true,
+            "default": "AI",
+            "optional": true
+          }
+        }
+      }
+    },
+    {
+      "name": "skills",
+      "title": "Skills",
+      "manifest": {
+        "name": "skills",
+        "version": "1.0.0",
+        "type": "component",
+        "description": "Skills section displaying grouped capability tags for frontend development and design.",
+        "dependencies": {},
+        "assets": []
+      },
+      "config": {
+        "name": "skills",
+        "attributes": {
+          "skillsEyebrow": {
+            "type": "string",
+            "plain": true,
+            "default": "04 / My Toolkit",
+            "optional": true
+          },
+          "skillsTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "Skills",
+            "optional": true
+          },
+          "skillsDescription": {
+            "type": "textarea",
+            "default": "A combination of creative thinking, technical knowledge, and a passion for continuous learning.",
+            "optional": true
+          },
+          "frontendSkillsTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "Frontend",
+            "optional": true
+          },
+          "frontendSkills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "HTML / CSS",
+              "JavaScript",
+              "TypeScript",
+              "React",
+              "Next.js"
+            ],
+            "optional": true
+          },
+          "designSkillsTitle": {
+            "type": "string",
+            "plain": true,
+            "default": "Design",
+            "optional": true
+          },
+          "designSkills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [
+              "UI / UX",
+              "Figma",
+              "Prototyping",
+              "Design Systems"
+            ],
+            "optional": true
+          }
+        }
       }
     }
   ],
@@ -23,9 +919,213 @@
       "path": "home.html",
       "blocks": [
         {
-          "id": "sample-page-2-main-001",
-          "name": "sample-page-2-main",
-          "attributes": {}
+          "id": "navigation-001",
+          "name": "navigation",
+          "attributes": {
+            "navTheme": "light",
+            "logoLink": "./home.html",
+            "navLinks": [
+              {
+                "href": "#home",
+                "page": "home",
+                "label": "Home"
+              },
+              {
+                "href": "#about",
+                "page": "about",
+                "label": "About"
+              },
+              {
+                "href": "#projects",
+                "page": "projects",
+                "label": "Projects"
+              },
+              {
+                "href": "#experience",
+                "page": "experience",
+                "label": "Experience"
+              },
+              {
+                "href": "#skills",
+                "page": "skills",
+                "label": "Skills"
+              },
+              {
+                "href": "#contact",
+                "page": "contact",
+                "label": "Contact"
+              }
+            ]
+          }
+        },
+        {
+          "id": "hero-001",
+          "name": "hero",
+          "attributes": {
+            "profileCode": "PROFILE / 001",
+            "profileBadge": "CREATIVE MIND",
+            "profileInitials": "AM",
+            "profileName": "Makelier",
+            "profileRole": "Creative Developer & UI Engineer",
+            "experienceYears": 8,
+            "projectsCount": 42,
+            "clientsCount": 18,
+            "experienceLabel": "YEARS EXP.",
+            "projectsStatLabel": "PROJECTS",
+            "clientsStatLabel": "CLIENTS",
+            "availabilityText": "AVAILABLE FOR SELECT PROJECTS",
+            "heroEyebrow": "Hello, I'm Makelier",
+            "heroTitle": "I build digital",
+            "heroTitleAccent": "experiences.",
+            "heroDescription": "Creative developer and UI engineer focused on crafting thoughtful interfaces, interactive websites, and digital products that make technology feel human.",
+            "primaryButtonLabel": "Explore My Work",
+            "primaryButtonUrl": "#projects",
+            "secondaryButtonLabel": "More About Me",
+            "secondaryButtonUrl": "#about",
+            "avatarLabel1": "UI",
+            "avatarLabel2": "UX",
+            "avatarLabel3": "DEV",
+            "locationCaption": "Design-minded developer",
+            "locationText": "Based in London, UK"
+          }
+        },
+        {
+          "id": "about-001",
+          "name": "about",
+          "attributes": {
+            "aboutEyebrow": "01 / About Me",
+            "aboutTitleLine1": "A little bit",
+            "aboutTitleLine2": "about myself.",
+            "aboutParagraph1": "I’m a multidisciplinary developer who enjoys bringing ideas to life through design and technology. I care about the details — from the first sketch to the final interaction.",
+            "aboutParagraph2": "My work sits at the intersection of user experience, visual design, and front-end engineering. I enjoy solving complex problems, exploring emerging technologies, and building products that are both useful and delightful."
+          }
+        },
+        {
+          "id": "projects-001",
+          "name": "projects",
+          "attributes": {
+            "projectsEyebrow": "02 / Selected Work",
+            "projectsTitle": "Featured Projects",
+            "projectsDescription": "A selection of things I've designed and built.",
+            "filterAllLabel": "All",
+            "filterProductLabel": "Product",
+            "filterCreativeLabel": "Creative",
+            "filterExperimentLabel": "Experiment",
+            "project1Category": "product",
+            "project1Badge": "UI Design",
+            "project1Title": "Product 1",
+            "project1Description": "This is the description text for the work; feel free to express yourself as you wish..",
+            "project1Tag1": "UI Design",
+            "project1Tag2": "React",
+            "project1Tag3": "Dashboard",
+            "project2Category": "creative",
+            "project2Badge": "Software",
+            "project2Title": "Product 2",
+            "project2Description": "This is the description text for the work; feel free to express yourself as you wish..",
+            "project2Tag1": "Branding",
+            "project2Tag2": "Three.js",
+            "project2Tag3": "Animation",
+            "project3Category": "product",
+            "project3Badge": "UI Design",
+            "project3Title": "Product 3",
+            "project3Description": "This is the description text for the work; feel free to express yourself as you wish..",
+            "project3Tag1": "TypeScript",
+            "project3Tag2": "Next.js",
+            "project3Tag3": "UX",
+            "project3PreviewTitle": "TaskFlow",
+            "project3PreviewBadge": "MY WORKSPACE",
+            "project4Category": "experiment",
+            "project4Badge": "Web Development",
+            "project4Title": "Product",
+            "project4Description": "This is the description text for the work; feel free to express yourself as you wish..",
+            "project4Tag1": "AI",
+            "project4Tag2": "RAG",
+            "project4Tag3": "Node.js",
+            "project4VisualLabel": "AI"
+          }
+        },
+        {
+          "id": "experience-001",
+          "name": "experience",
+          "attributes": {
+            "experienceEyebrow": "03 / Career Journey",
+            "experienceTitle": "Experience & Education",
+            "workExperienceTitle": "Work Experience",
+            "job1Date": "2022 — PRESENT",
+            "job1Title": "Senior Frontend Developer",
+            "job1Company": "Digital Studio · London",
+            "job1Description": "Leading front-end development, building reusable interfaces, and collaborating with designers to deliver polished digital products.",
+            "job2Date": "2019 — 2022",
+            "job2Title": "UI / UX Developer",
+            "job2Company": "PixelWorks · Remote",
+            "job2Description": "Designed and developed responsive web experiences, design systems, and interactive prototypes for international clients.",
+            "job3Date": "2017 — 2019",
+            "job3Title": "Junior Web Designer",
+            "job3Company": "Creative Lab · Manchester",
+            "job3Description": "Created visual concepts, landing pages, and marketing websites while developing a strong foundation in front-end technologies.",
+            "educationTitle": "Education",
+            "education1Date": "2014 — 2017",
+            "education1Title": "BSc in Computer Science",
+            "education1School": "University of Manchester",
+            "education1Description": "Focused on software engineering, human-computer interaction, and web technologies.",
+            "education2Date": "2020",
+            "education2Title": "Advanced UI Design",
+            "education2School": "Online Professional Program",
+            "education2Description": "Further study in interface systems, prototyping, accessibility, and design thinking.",
+            "philosophyTitle": "My Philosophy",
+            "philosophyQuote": "\"Great digital products happen when thoughtful design meets purposeful engineering.\""
+          }
+        },
+        {
+          "id": "skills-001",
+          "name": "skills",
+          "attributes": {
+            "skillsEyebrow": "04 / My Toolkit",
+            "skillsTitle": "Skills",
+            "skillsDescription": "A combination of creative thinking, technical knowledge, and a passion for continuous learning.",
+            "frontendSkillsTitle": "Frontend",
+            "frontendSkills": [
+              "HTML / CSS",
+              "JavaScript",
+              "TypeScript",
+              "React",
+              "Next.js"
+            ],
+            "designSkillsTitle": "Design",
+            "designSkills": [
+              "UI / UX",
+              "Figma",
+              "Prototyping",
+              "Design Systems"
+            ]
+          }
+        },
+        {
+          "id": "contact-001",
+          "name": "contact",
+          "attributes": {
+            "contactEyebrow": "05 / Get In Touch",
+            "contactTitle": "Have a project in mind?",
+            "contactDescription": "I'm always open to discussing new ideas, creative collaborations, and interesting opportunities.",
+            "contactButtonLabel": "Say Hello",
+            "contactEmail": "mailto:hello@example.com"
+          }
+        },
+        {
+          "id": "footer-001",
+          "name": "footer",
+          "attributes": {
+            "footerTagline": "A web creation toolkit for developers",
+            "copyrightYear": 2026,
+            "brandName": "Makelier",
+            "brandUrl": "https://makelier.com",
+            "githubUrl": "#",
+            "linkedinUrl": "#",
+            "contactEmail": "mailto:hello@example.com",
+            "footerGithubLabel": "GitHub ↗",
+            "footerLinkedinLabel": "LinkedIn ↗",
+            "footerEmailLabel": "Email ↗"
+          }
         }
       ]
     }

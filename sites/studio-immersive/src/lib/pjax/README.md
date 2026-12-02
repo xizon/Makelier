@@ -24,7 +24,7 @@ src/
 │     ├─ index.ts      ← Copy this file to use it in any project
 │     └─ README.md
 └─ components/
-   └─ sample-page-3-main/
+   └─ main/
       └─ controller.ts ← Only handles integration: fonts, WebGL stage, navigation state
 ```
 

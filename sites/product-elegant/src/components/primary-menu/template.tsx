@@ -10,7 +10,7 @@ type PrimaryMenuLink = {
 };
 
 type PrimaryMenuProps = {
-    theme?: 'light' | 'dark' | string;
+    theme?: 'light' | 'dark';
     links?: PrimaryMenuLink[];
     className?: string;
     style?: Record<string, string | number>;

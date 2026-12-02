@@ -1,6 +1,24 @@
 import './style.css';
 
-const SLIDES = [
+export interface VelocitySlideItem {
+    tag: string;
+    title: string;
+    /** @control textarea */
+    desc: string;
+    stat: string;
+}
+
+export interface TemplateProps {
+    sectionId?: string;
+    eyebrow?: string;
+    heading?: string;
+    speedMeterLabel?: string;
+    speedMeterInitialValue?: string;
+    specLabel?: string;
+    slides?: VelocitySlideItem[];
+}
+
+const DEFAULT_SLIDES: VelocitySlideItem[] = [
     {
         tag: 'STAGE 01 // CONCAVE PROFILE',
         title: 'Progressive Lock-In Concave',
@@ -27,10 +45,18 @@ const SLIDES = [
     },
 ];
 
-export function Template() {
+export function Template({
+    sectionId = 'sec-velocity',
+    eyebrow = '04 // KINETIC VELOCITY BLUR',
+    heading = 'Scroll Faster for Horizontal Blur',
+    speedMeterLabel = 'SPEED METER:',
+    speedMeterInitialValue = '0 KM/H',
+    specLabel = 'TELEMETRY SPEC',
+    slides = DEFAULT_SLIDES,
+}: TemplateProps) {
     return (
         <section
-            id="sec-velocity"
+            id={sectionId}
             className="mkl-velocity-showcase mkl:relative mkl:h-[260vh]"
         >
             <svg className="mkl:sr-only" aria-hidden="true">
@@ -45,16 +71,16 @@ export function Template() {
                 <div className="mkl:max-w-7xl mkl:mx-auto mkl:w-full mkl:mb-10 mkl:flex mkl:items-center mkl:justify-between">
                     <div>
                         <p className="mkl:text-xs mkl:font-mono mkl:tracking-widest mkl:text-[#d4ff00]">
-                            04 // KINETIC VELOCITY BLUR
+                            {eyebrow}
                         </p>
                         <h2 className="mkl:text-3xl mkl:sm:text-5xl mkl:text-white mkl:mt-2">
-                            Scroll Faster for Horizontal Blur
+                            {heading}
                         </h2>
                     </div>
                     <div className="mkl:hidden mkl:sm:flex mkl:items-center mkl:gap-2 mkl:text-xs mkl:font-mono mkl:text-zinc-400">
-                        <span>SPEED METER:</span>
+                        <span>{speedMeterLabel}</span>
                         <span id="mkl-velocity-readout" className="mkl:text-[#d4ff00] mkl:w-16">
-                            0 KM/H
+                            {speedMeterInitialValue}
                         </span>
                     </div>
                 </div>
@@ -64,7 +90,7 @@ export function Template() {
                     className="mkl-velocity-track mkl:flex mkl:gap-8 mkl:max-w-7xl mkl:mx-auto mkl:w-full"
                     style={{ filter: 'url(#mkl-horizontal-motion-blur)' }}
                 >
-                    {SLIDES.map((slide, i) => (
+                    {slides.map((slide, i) => (
                         <article
                             key={i}
                             className="mkl-velocity-card mkl:shrink-0 mkl:w-[85vw] mkl:md:w-[540px] mkl:p-8 mkl:sm:p-10 mkl:rounded-3xl mkl:bg-gradient-to-br mkl:from-zinc-900 mkl:to-zinc-950 mkl:border mkl:border-white/10 mkl:relative mkl:overflow-hidden"
@@ -112,7 +138,7 @@ export function Template() {
                             </p>
 
                             <div className="mkl:mt-8 mkl:pt-4 mkl:border-t mkl:border-white/10 mkl:flex mkl:items-center mkl:justify-between mkl:text-xs mkl:font-mono">
-                                <span className="mkl:text-zinc-500">TELEMETRY SPEC</span>
+                                <span className="mkl:text-zinc-500">{specLabel}</span>
                                 <span className="mkl:text-white mkl:font-bold">{slide.stat}</span>
                             </div>
                         </article>
