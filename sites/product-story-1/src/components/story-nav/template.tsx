@@ -24,7 +24,7 @@ const DEFAULT_CHAPTERS: ChapterItem[] = [
 ];
 
 export function Template({
-    brandName = 'Makelier',
+    brandName = 'Freelancer',
     brandHref = '#sec-hero',
     brandTargetId = 'sec-hero',
     chapters = DEFAULT_CHAPTERS,

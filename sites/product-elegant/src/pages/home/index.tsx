@@ -366,8 +366,8 @@ export default function HomePage() {
                 eyebrow="Elsewhere"
                 title="UI-First, Always"
                 links={[
-                    { label: 'GitHub', href: 'https://github.com/xizon/Makelier' },
-                    { label: 'Website', href: 'https://uiux.cc' },
+                    { label: 'GitHub', href: '#' },
+                    { label: 'Website', href: '#' },
                 ]}
                 copyright="&copy; 2026 Makelier."
             />

@@ -20,13 +20,13 @@ export default function ContactPage() {
             ]}
             footer={{
                 text: '&copy; 2026 Makelier.',
-                href: 'https://github.com/xizon/Makelier',
+                href: '#',
             }}
             contact={{
                 title: 'Let’s build something that moves.',
                 seal: 'Open for new projects',
                 links: [
-                    { label: 'GitHub', note: 'Makelier', href: '#' },
+                    { label: 'GitHub', note: 'Open Source', href: '#' },
                     { label: 'X', note: 'Community Updates', href: '#' },
                     { label: 'Email', note: 'Work with me', href: '#' },
                 ],

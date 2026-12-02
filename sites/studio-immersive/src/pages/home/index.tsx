@@ -20,7 +20,7 @@ export default function HomePage() {
             ]}
             footer={{
                 text: '&copy; 2026 Makelier.',
-                href: 'https://github.com/xizon/Makelier',
+                href: '#',
             }}
             hero={{
                 title: 'Makelier',

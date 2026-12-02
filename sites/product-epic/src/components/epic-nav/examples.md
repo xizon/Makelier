@@ -12,7 +12,7 @@ Pass the navigation content from the page.
 
 ```tsx
 <EpicNav
-    brandMain="Makelier"
+    brandMain="Your Brand"
     brandHref="#top"
     links={[
         { label: 'NARRATIVE', href: '#ch1' },
@@ -28,7 +28,7 @@ Set `solidThresholdPx` to change when the solid navigation background appears.
 
 ```tsx
 <EpicNav
-    brandMain="Makelier"
+    brandMain="Your Brand"
     brandSub="Studio"
     brandHref="#top"
     solidThresholdPx={100}

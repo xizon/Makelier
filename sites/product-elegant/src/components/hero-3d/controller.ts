@@ -236,7 +236,7 @@ export function mount(
     scene.add(points);
 
     // --------------------------------------------------
-    // Makelier Logo 3D Model
+    // Logo 3D Model
     // --------------------------------------------------
 
     const logoGroup = new THREE.Group();

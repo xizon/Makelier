@@ -46,7 +46,7 @@ Set `frescoImageUrl` to provide a background image for the closing content.
         { key: 'DISPLAY', value: 'DUAL 8K' },
         { key: 'REFRESH RATE', value: '120 Hz' },
     ]}
-    footerCopyright="© 2026 Makelier."
+    footerCopyright="© 2026 Your Name."
 />
 ```
 

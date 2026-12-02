@@ -10,7 +10,7 @@ Fixed top navigation. Each item links to a scene by element id; its line fills a
 
 ```tsx
 <ScrollNav
-    logo="Makelier"
+    logo="Your Brand"
     items={[
         { id: 'mkl-scene-1', label: '01 Cold open' },
         { id: 'mkl-scene-2', label: '02 The street' },
@@ -24,7 +24,7 @@ Fixed top navigation. Each item links to a scene by element id; its line fills a
 
 | Parameter | Type | Default | Required | Description |
 |---|---|---|---|---|
-| `logo` | `string` | `'Makelier'` | - | Wordmark at the left. |
+| `logo` | `string` | `'Youre Brand'` | - | Wordmark at the left. |
 | `items` | `{ id: string; label: string }[]` | one item | - | Timeline steps. `id` is the target element id (without `#`). |
 | `ctaLabel` | `string` | `'Preorder'` | - | Pill button text. |
 | `ctaHref` | `string` | `'#mkl-preorder'` | - | Pill button target (element id). |

@@ -19,8 +19,8 @@ export interface TemplateProps {
 export function Template({
     footerTagline = 'A web creation toolkit for developers',
     copyrightYear = 2026,
-    brandName = 'Makelier',
-    brandUrl = 'https://makelier.com',
+    brandName = 'Your Brand',
+    brandUrl = '#',
     githubUrl = '#',
     linkedinUrl = '#',
     contactEmail = 'mailto:hello@example.com',

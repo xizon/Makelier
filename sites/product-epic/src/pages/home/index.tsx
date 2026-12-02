@@ -189,7 +189,7 @@ export default function HomePage() {
                     approvalNote="MACHINA VISIONIS · APPROVED BY THE SENATE OF PLAY"
                     footerLatin="SENATVS · POPVLVSQVE · GAMERQVE"
                     footerTagline="Rome was not built in a day — nor seen in one glance."
-                    footerCopyright={<>&copy; 2026 <a href="https://makelier.com" target="_blank">Makelier</a>.</>}
+                    footerCopyright={<>&copy; 2026 <a href="#" target="_blank">Makelier</a>.</>}
                 />
             </main>
 

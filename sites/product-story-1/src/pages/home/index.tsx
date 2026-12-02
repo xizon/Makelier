@@ -41,7 +41,7 @@ export default function HomePage() {
             </main>
 
             <footer className="mkl:py-12 mkl:px-6 mkl:border-t mkl:border-white/10 mkl:text-center mkl:text-xs mkl:font-mono mkl:text-zinc-500">
-                &copy; 2026 <a href="https://makelier.com" target="_blank">Makelier</a>.
+                &copy; 2026 <a href="#" target="_blank">Makelier</a>.
             </footer>
         </div>
     );

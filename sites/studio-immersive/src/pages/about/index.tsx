@@ -20,7 +20,7 @@ export default function AboutPage() {
             ]}
             footer={{
                 text: '&copy; 2026 Makelier.',
-                href: 'https://github.com/xizon/Makelier',
+                href: '#',
             }}
             about={{
                 title: 'About Makelier',

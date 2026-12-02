@@ -77,7 +77,7 @@ export default function HomePage() {
                 ]}
             />
             <footer className="mkl-home__footer">
-                <p className="mkl:mx-auto mkl:max-w-400 mkl:px-[clamp(20px,6vw,96px)]">&copy; 2026 <a href="https://makelier.com" target="_blank">Makelier</a>.</p>
+                <p className="mkl:mx-auto mkl:max-w-400 mkl:px-[clamp(20px,6vw,96px)]">&copy; 2026 <a href="#" target="_blank">Makelier</a>.</p>
             </footer>
         </main>
     );

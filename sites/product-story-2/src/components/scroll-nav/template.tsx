@@ -10,7 +10,7 @@ type Props = {
 };
 
 export function Template({
-    logo = 'Makelier',
+    logo = 'Your Brand',
     items = [{ id: 'mkl-scene-1', label: '01 Cold open' }],
     ctaLabel = 'Preorder',
     ctaHref = '#mkl-preorder',

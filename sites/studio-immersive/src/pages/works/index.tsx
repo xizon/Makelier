@@ -20,7 +20,7 @@ export default function WorksPage() {
             ]}
             footer={{
                 text: '&copy; 2026 Makelier.',
-                href: 'https://github.com/xizon/Makelier',
+                href: '#',
             }}
             works={[
                 { title: 'Product 1', kind: 'UI Design', h1: 212, h2: 268, angle: 160, ratio: 'a', motif: 0, image: '' },

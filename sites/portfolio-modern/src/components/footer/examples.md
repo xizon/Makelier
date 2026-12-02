@@ -17,8 +17,8 @@ Page footer displaying tagline, copyright information, brand link, and external 
 ```tsx
 <Footer
     copyrightYear={2026}
-    brandName="Makelier"
-    brandUrl="https://makelier.com"
+    brandName="Your Brand"
+    brandUrl="#"
     contactEmail="mailto:alex@example.com"
 />
 ```
@@ -29,8 +29,8 @@ Page footer displaying tagline, copyright information, brand link, and external 
 |---|---|---|---|---|
 | `footerTagline` | `string` | `'A web creation toolkit for developers'` | - | Footer tagline. |
 | `copyrightYear` | `number` | `2026` | - | Copyright year. |
-| `brandName` | `string` | `'Makelier'` | - | Footer brand name. |
-| `brandUrl` | `string` | `'https://makelier.com'` | - | Footer brand URL. |
+| `brandName` | `string` | `'Your Brand'` | - | Footer brand name. |
+| `brandUrl` | `string` | `'#'` | - | Footer brand URL. |
 | `githubUrl` | `string` | `'#'` | - | GitHub profile URL. |
 | `linkedinUrl` | `string` | `'#'` | - | LinkedIn profile URL. |
 | `contactEmail` | `string` | `'mailto:hello@example.com'` | - | Contact email URL. |
