@@ -16,6 +16,7 @@ export default function HomePage() {
         <main>
             {`<!-- Fixed nav: scene timeline + smooth scroll -->`}
             <ScrollNav
+                logo='Makelier'
                 items={[
                     { id: 'mkl-scene-1', label: '01 Cold open' },
                     { id: 'mkl-scene-2', label: '02 The street' },

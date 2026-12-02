@@ -282,7 +282,7 @@
         "attributes": {
           "brandName": {
             "type": "string",
-            "default": "Makelier",
+            "default": "Freelancer",
             "optional": true
           },
           "brandHref": {

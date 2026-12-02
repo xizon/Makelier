@@ -51,9 +51,32 @@ export function discoverBlockDefinitions(
         withFileTypes: true,
     }).filter((entry) => entry.isDirectory());
 
+
+    // FIX: Resolve the issue where imported type objects are not correctly parsed
+    /*
+    DO NOT USE:
+
     const project = new Project({
         useInMemoryFileSystem: true,
     });
+
+    // Create an independent TypeScript project that uses an in-memory file system, 
+    // without automatically loading files or configurations from any existing project.
+    // !!!IMPORTANT: ONLY "template.tsx", Cannot include types or interfaces imported within the file.
+    */
+    const siteRoot = path.resolve(
+        componentsDir,
+        '../..',
+    );
+
+    const project = new Project({
+        tsConfigFilePath: path.resolve(
+            siteRoot,
+            'tsconfig.json',
+        ),
+    });
+
+    // -----
 
     const blocks: DiscoveredBlock[] = [];
 
@@ -95,13 +118,29 @@ export function discoverBlockDefinitions(
         }
 
         try {
-            const sourceFile = project.createSourceFile(
+            
+            // FIX: Resolve the issue where imported type objects are not correctly parsed
+            /*
+            DO NOT USE:
+
+
+            project.createSourceFile(
                 templatePath,
                 fs.readFileSync(templatePath, 'utf8'),
-                {
-                    overwrite: true,
-                },
+                { overwrite: true },
             );
+            */
+            const sourceFile = project.getSourceFile(
+                templatePath,
+            );
+
+            if (!sourceFile) {
+                throw new Error(
+                    `Template source not found: ${templatePath}`,
+                );
+            }
+
+            // ------
 
             const config = analyzeBlockConfig(
                 sourceFile,

@@ -18,9 +18,167 @@
       "config": {
         "name": "main",
         "attributes": {
+          "view": {
+            "type": "string",
+            "enum": [
+              "home",
+              "works",
+              "about",
+              "contact"
+            ],
+            "default": "home",
+            "optional": true
+          },
           "logoLink": {
             "type": "string",
             "default": "",
+            "optional": true
+          },
+          "nav": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string",
+                  "enum": [
+                    "home",
+                    "works",
+                    "about",
+                    "contact"
+                  ]
+                },
+                "label": {
+                  "type": "string"
+                },
+                "href": {
+                  "type": "string"
+                }
+              }
+            },
+            "default": [],
+            "optional": true
+          },
+          "footer": {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string",
+                "optional": true
+              },
+              "href": {
+                "type": "string",
+                "optional": true
+              }
+            },
+            "default": {},
+            "optional": true
+          },
+          "hero": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "optional": true
+              },
+              "subtitle": {
+                "type": "string",
+                "optional": true
+              }
+            },
+            "optional": true
+          },
+          "works": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "optional": true
+                },
+                "kind": {
+                  "type": "string",
+                  "optional": true
+                },
+                "h1": {
+                  "type": "number"
+                },
+                "h2": {
+                  "type": "number"
+                },
+                "angle": {
+                  "type": "number"
+                },
+                "ratio": {
+                  "type": "string",
+                  "enum": [
+                    "a",
+                    "b",
+                    "c",
+                    "d",
+                    "e"
+                  ]
+                },
+                "motif": {
+                  "type": "number"
+                },
+                "image": {
+                  "type": "string",
+                  "optional": true
+                }
+              }
+            },
+            "optional": true
+          },
+          "about": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "optional": true
+              },
+              "lines": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "optional": true
+              }
+            },
+            "optional": true
+          },
+          "contact": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "optional": true
+              },
+              "seal": {
+                "type": "string",
+                "optional": true
+              },
+              "links": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string",
+                      "optional": true
+                    },
+                    "href": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "optional": true
+              }
+            },
             "optional": true
           }
         }
@@ -35,10 +193,8 @@
           "id": "main-001",
           "name": "main",
           "attributes": {
-            "logoLink": "./home.html"
-          },
-          "slots": {
             "view": "about",
+            "logoLink": "./home.html",
             "nav": [
               {
                 "key": "home",
@@ -62,8 +218,8 @@
               }
             ],
             "footer": {
-              "text": "&copy; 2026 Makelier.",
-              "href": "https://github.com/xizon/Makelier"
+              "text": "© 2026 Makelier.",
+              "href": "#"
             },
             "about": {
               "title": "About Makelier",
@@ -85,10 +241,8 @@
           "id": "main-001",
           "name": "main",
           "attributes": {
-            "logoLink": "./home.html"
-          },
-          "slots": {
             "view": "contact",
+            "logoLink": "./home.html",
             "nav": [
               {
                 "key": "home",
@@ -112,8 +266,8 @@
               }
             ],
             "footer": {
-              "text": "&copy; 2026 Makelier.",
-              "href": "https://github.com/xizon/Makelier"
+              "text": "© 2026 Makelier.",
+              "href": "#"
             },
             "contact": {
               "title": "Let’s build something that moves.",
@@ -121,7 +275,7 @@
               "links": [
                 {
                   "label": "GitHub",
-                  "note": "Makelier",
+                  "note": "Open Source",
                   "href": "#"
                 },
                 {
@@ -147,10 +301,8 @@
           "id": "main-001",
           "name": "main",
           "attributes": {
-            "logoLink": "./home.html"
-          },
-          "slots": {
             "view": "home",
+            "logoLink": "./home.html",
             "nav": [
               {
                 "key": "home",
@@ -174,8 +326,8 @@
               }
             ],
             "footer": {
-              "text": "&copy; 2026 Makelier.",
-              "href": "https://github.com/xizon/Makelier"
+              "text": "© 2026 Makelier.",
+              "href": "#"
             },
             "hero": {
               "title": "Makelier",
@@ -192,10 +344,8 @@
           "id": "main-001",
           "name": "main",
           "attributes": {
-            "logoLink": "./home.html"
-          },
-          "slots": {
             "view": "works",
+            "logoLink": "./home.html",
             "nav": [
               {
                 "key": "home",
@@ -219,8 +369,8 @@
               }
             ],
             "footer": {
-              "text": "&copy; 2026 Makelier.",
-              "href": "https://github.com/xizon/Makelier"
+              "text": "© 2026 Makelier.",
+              "href": "#"
             },
             "works": [
               {

@@ -377,7 +377,7 @@
           "arenaActs": {
             "type": "object",
             "properties": {
-              "__@unscopables@221": {
+              "__@unscopables@220": {
                 "type": "object",
                 "properties": {
                   "length": {
@@ -781,7 +781,7 @@
           },
           "slots": {
             "footerCopyright": {
-              "$html": "© 2026 <a href=\"https://makelier.com\" target=\"_blank\">Makelier</a>."
+              "$html": "© 2026 <a href=\"#\" target=\"_blank\">Makelier</a>."
             }
           }
         },

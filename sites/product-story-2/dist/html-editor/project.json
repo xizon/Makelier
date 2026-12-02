@@ -186,7 +186,7 @@
         "attributes": {
           "logo": {
             "type": "string",
-            "default": "Makelier",
+            "default": "Your Brand",
             "optional": true
           },
           "items": {

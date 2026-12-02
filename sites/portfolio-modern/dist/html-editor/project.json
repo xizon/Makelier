@@ -17,19 +17,16 @@
         "attributes": {
           "aboutEyebrow": {
             "type": "string",
-            "plain": true,
             "default": "01 / About Me",
             "optional": true
           },
           "aboutTitleLine1": {
             "type": "string",
-            "plain": true,
             "default": "A little bit",
             "optional": true
           },
           "aboutTitleLine2": {
             "type": "string",
-            "plain": true,
             "default": "about myself.",
             "optional": true
           },
@@ -62,13 +59,11 @@
         "attributes": {
           "contactEyebrow": {
             "type": "string",
-            "plain": true,
             "default": "05 / Get In Touch",
             "optional": true
           },
           "contactTitle": {
             "type": "string",
-            "plain": true,
             "default": "Have a project in mind?",
             "optional": true
           },
@@ -79,13 +74,11 @@
           },
           "contactButtonLabel": {
             "type": "string",
-            "plain": true,
             "default": "Say Hello",
             "optional": true
           },
           "contactEmail": {
             "type": "string",
-            "plain": true,
             "default": "mailto:hello@example.com",
             "optional": true
           }
@@ -108,37 +101,31 @@
         "attributes": {
           "experienceEyebrow": {
             "type": "string",
-            "plain": true,
             "default": "03 / Career Journey",
             "optional": true
           },
           "experienceTitle": {
             "type": "string",
-            "plain": true,
             "default": "Experience & Education",
             "optional": true
           },
           "workExperienceTitle": {
             "type": "string",
-            "plain": true,
             "default": "Work Experience",
             "optional": true
           },
           "job1Date": {
             "type": "string",
-            "plain": true,
             "default": "2022 — PRESENT",
             "optional": true
           },
           "job1Title": {
             "type": "string",
-            "plain": true,
             "default": "Senior Frontend Developer",
             "optional": true
           },
           "job1Company": {
             "type": "string",
-            "plain": true,
             "default": "Digital Studio · London",
             "optional": true
           },
@@ -149,19 +136,16 @@
           },
           "job2Date": {
             "type": "string",
-            "plain": true,
             "default": "2019 — 2022",
             "optional": true
           },
           "job2Title": {
             "type": "string",
-            "plain": true,
             "default": "UI / UX Developer",
             "optional": true
           },
           "job2Company": {
             "type": "string",
-            "plain": true,
             "default": "PixelWorks · Remote",
             "optional": true
           },
@@ -172,19 +156,16 @@
           },
           "job3Date": {
             "type": "string",
-            "plain": true,
             "default": "2017 — 2019",
             "optional": true
           },
           "job3Title": {
             "type": "string",
-            "plain": true,
             "default": "Junior Web Designer",
             "optional": true
           },
           "job3Company": {
             "type": "string",
-            "plain": true,
             "default": "Creative Lab · Manchester",
             "optional": true
           },
@@ -195,25 +176,21 @@
           },
           "educationTitle": {
             "type": "string",
-            "plain": true,
             "default": "Education",
             "optional": true
           },
           "education1Date": {
             "type": "string",
-            "plain": true,
             "default": "2014 — 2017",
             "optional": true
           },
           "education1Title": {
             "type": "string",
-            "plain": true,
             "default": "BSc in Computer Science",
             "optional": true
           },
           "education1School": {
             "type": "string",
-            "plain": true,
             "default": "University of Manchester",
             "optional": true
           },
@@ -224,19 +201,16 @@
           },
           "education2Date": {
             "type": "string",
-            "plain": true,
             "default": "2020",
             "optional": true
           },
           "education2Title": {
             "type": "string",
-            "plain": true,
             "default": "Advanced UI Design",
             "optional": true
           },
           "education2School": {
             "type": "string",
-            "plain": true,
             "default": "Online Professional Program",
             "optional": true
           },
@@ -247,12 +221,11 @@
           },
           "philosophyTitle": {
             "type": "string",
-            "plain": true,
             "default": "My Philosophy",
             "optional": true
           },
           "philosophyQuote": {
-            "type": "textarea",
+            "type": "html",
             "default": "\"Great digital products happen when thoughtful design meets purposeful engineering.\"",
             "optional": true
           }
@@ -275,7 +248,6 @@
         "attributes": {
           "footerTagline": {
             "type": "string",
-            "plain": true,
             "default": "A web creation toolkit for developers",
             "optional": true
           },
@@ -286,49 +258,41 @@
           },
           "brandName": {
             "type": "string",
-            "plain": true,
-            "default": "Makelier",
+            "default": "Your Brand",
             "optional": true
           },
           "brandUrl": {
             "type": "string",
-            "plain": true,
-            "default": "https://makelier.com",
+            "default": "#",
             "optional": true
           },
           "githubUrl": {
             "type": "string",
-            "plain": true,
             "default": "#",
             "optional": true
           },
           "linkedinUrl": {
             "type": "string",
-            "plain": true,
             "default": "#",
             "optional": true
           },
           "contactEmail": {
             "type": "string",
-            "plain": true,
             "default": "mailto:hello@example.com",
             "optional": true
           },
           "footerGithubLabel": {
             "type": "string",
-            "plain": true,
             "default": "GitHub ↗",
             "optional": true
           },
           "footerLinkedinLabel": {
             "type": "string",
-            "plain": true,
             "default": "LinkedIn ↗",
             "optional": true
           },
           "footerEmailLabel": {
             "type": "string",
-            "plain": true,
             "default": "Email ↗",
             "optional": true
           }
@@ -351,31 +315,26 @@
         "attributes": {
           "profileCode": {
             "type": "string",
-            "plain": true,
             "default": "PROFILE / 001",
             "optional": true
           },
           "profileBadge": {
             "type": "string",
-            "plain": true,
             "default": "CREATIVE MIND",
             "optional": true
           },
           "profileInitials": {
             "type": "string",
-            "plain": true,
             "default": "AM",
             "optional": true
           },
           "profileName": {
             "type": "string",
-            "plain": true,
-            "default": "Makelier",
+            "default": "Freelancer",
             "optional": true
           },
           "profileRole": {
             "type": "string",
-            "plain": true,
             "default": "Creative Developer & UI Engineer",
             "optional": true
           },
@@ -396,43 +355,36 @@
           },
           "experienceLabel": {
             "type": "string",
-            "plain": true,
             "default": "YEARS EXP.",
             "optional": true
           },
           "projectsStatLabel": {
             "type": "string",
-            "plain": true,
             "default": "PROJECTS",
             "optional": true
           },
           "clientsStatLabel": {
             "type": "string",
-            "plain": true,
             "default": "CLIENTS",
             "optional": true
           },
           "availabilityText": {
             "type": "string",
-            "plain": true,
             "default": "AVAILABLE FOR SELECT PROJECTS",
             "optional": true
           },
           "heroEyebrow": {
             "type": "string",
-            "plain": true,
-            "default": "Hello, I'm Makelier",
+            "default": "Hello, I'm Freelancer",
             "optional": true
           },
           "heroTitle": {
             "type": "string",
-            "plain": true,
             "default": "I build digital",
             "optional": true
           },
           "heroTitleAccent": {
             "type": "string",
-            "plain": true,
             "default": "experiences.",
             "optional": true
           },
@@ -443,55 +395,46 @@
           },
           "primaryButtonLabel": {
             "type": "string",
-            "plain": true,
             "default": "Explore My Work",
             "optional": true
           },
           "primaryButtonUrl": {
             "type": "string",
-            "plain": true,
             "default": "#projects",
             "optional": true
           },
           "secondaryButtonLabel": {
             "type": "string",
-            "plain": true,
             "default": "More About Me",
             "optional": true
           },
           "secondaryButtonUrl": {
             "type": "string",
-            "plain": true,
             "default": "#about",
             "optional": true
           },
           "avatarLabel1": {
             "type": "string",
-            "plain": true,
             "default": "UI",
             "optional": true
           },
           "avatarLabel2": {
             "type": "string",
-            "plain": true,
             "default": "UX",
             "optional": true
           },
           "avatarLabel3": {
             "type": "string",
-            "plain": true,
             "default": "DEV",
             "optional": true
           },
           "locationCaption": {
             "type": "string",
-            "plain": true,
             "default": "Design-minded developer",
             "optional": true
           },
           "locationText": {
             "type": "string",
-            "plain": true,
             "default": "Based in London, UK",
             "optional": true
           }
@@ -523,7 +466,6 @@
           },
           "logoLink": {
             "type": "string",
-            "plain": true,
             "default": "./home.html",
             "optional": true
           },
@@ -596,13 +538,11 @@
         "attributes": {
           "projectsEyebrow": {
             "type": "string",
-            "plain": true,
             "default": "02 / Selected Work",
             "optional": true
           },
           "projectsTitle": {
             "type": "string",
-            "plain": true,
             "default": "Featured Projects",
             "optional": true
           },
@@ -613,25 +553,21 @@
           },
           "filterAllLabel": {
             "type": "string",
-            "plain": true,
             "default": "All",
             "optional": true
           },
           "filterProductLabel": {
             "type": "string",
-            "plain": true,
             "default": "Product",
             "optional": true
           },
           "filterCreativeLabel": {
             "type": "string",
-            "plain": true,
             "default": "Creative",
             "optional": true
           },
           "filterExperimentLabel": {
             "type": "string",
-            "plain": true,
             "default": "Experiment",
             "optional": true
           },
@@ -648,13 +584,11 @@
           },
           "project1Badge": {
             "type": "string",
-            "plain": true,
             "default": "UI Design",
             "optional": true
           },
           "project1Title": {
             "type": "string",
-            "plain": true,
             "default": "Product 1",
             "optional": true
           },
@@ -665,19 +599,16 @@
           },
           "project1Tag1": {
             "type": "string",
-            "plain": true,
             "default": "UI Design",
             "optional": true
           },
           "project1Tag2": {
             "type": "string",
-            "plain": true,
             "default": "React",
             "optional": true
           },
           "project1Tag3": {
             "type": "string",
-            "plain": true,
             "default": "Dashboard",
             "optional": true
           },
@@ -694,13 +625,11 @@
           },
           "project2Badge": {
             "type": "string",
-            "plain": true,
             "default": "Software",
             "optional": true
           },
           "project2Title": {
             "type": "string",
-            "plain": true,
             "default": "Product 2",
             "optional": true
           },
@@ -711,19 +640,16 @@
           },
           "project2Tag1": {
             "type": "string",
-            "plain": true,
             "default": "Branding",
             "optional": true
           },
           "project2Tag2": {
             "type": "string",
-            "plain": true,
             "default": "Three.js",
             "optional": true
           },
           "project2Tag3": {
             "type": "string",
-            "plain": true,
             "default": "Animation",
             "optional": true
           },
@@ -740,13 +666,11 @@
           },
           "project3Badge": {
             "type": "string",
-            "plain": true,
             "default": "UI Design",
             "optional": true
           },
           "project3Title": {
             "type": "string",
-            "plain": true,
             "default": "Product 3",
             "optional": true
           },
@@ -757,31 +681,26 @@
           },
           "project3Tag1": {
             "type": "string",
-            "plain": true,
             "default": "TypeScript",
             "optional": true
           },
           "project3Tag2": {
             "type": "string",
-            "plain": true,
             "default": "Next.js",
             "optional": true
           },
           "project3Tag3": {
             "type": "string",
-            "plain": true,
             "default": "UX",
             "optional": true
           },
           "project3PreviewTitle": {
             "type": "string",
-            "plain": true,
             "default": "TaskFlow",
             "optional": true
           },
           "project3PreviewBadge": {
             "type": "string",
-            "plain": true,
             "default": "MY WORKSPACE",
             "optional": true
           },
@@ -798,13 +717,11 @@
           },
           "project4Badge": {
             "type": "string",
-            "plain": true,
             "default": "Web Development",
             "optional": true
           },
           "project4Title": {
             "type": "string",
-            "plain": true,
             "default": "Product",
             "optional": true
           },
@@ -815,25 +732,21 @@
           },
           "project4Tag1": {
             "type": "string",
-            "plain": true,
             "default": "AI",
             "optional": true
           },
           "project4Tag2": {
             "type": "string",
-            "plain": true,
             "default": "RAG",
             "optional": true
           },
           "project4Tag3": {
             "type": "string",
-            "plain": true,
             "default": "Node.js",
             "optional": true
           },
           "project4VisualLabel": {
             "type": "string",
-            "plain": true,
             "default": "AI",
             "optional": true
           }
@@ -856,13 +769,11 @@
         "attributes": {
           "skillsEyebrow": {
             "type": "string",
-            "plain": true,
             "default": "04 / My Toolkit",
             "optional": true
           },
           "skillsTitle": {
             "type": "string",
-            "plain": true,
             "default": "Skills",
             "optional": true
           },
@@ -873,7 +784,6 @@
           },
           "frontendSkillsTitle": {
             "type": "string",
-            "plain": true,
             "default": "Frontend",
             "optional": true
           },
@@ -893,7 +803,6 @@
           },
           "designSkillsTitle": {
             "type": "string",
-            "plain": true,
             "default": "Design",
             "optional": true
           },
@@ -965,7 +874,7 @@
             "profileCode": "PROFILE / 001",
             "profileBadge": "CREATIVE MIND",
             "profileInitials": "AM",
-            "profileName": "Makelier",
+            "profileName": "Freelancer",
             "profileRole": "Creative Developer & UI Engineer",
             "experienceYears": 8,
             "projectsCount": 42,
@@ -974,7 +883,7 @@
             "projectsStatLabel": "PROJECTS",
             "clientsStatLabel": "CLIENTS",
             "availabilityText": "AVAILABLE FOR SELECT PROJECTS",
-            "heroEyebrow": "Hello, I'm Makelier",
+            "heroEyebrow": "Hello, I'm Freelancer",
             "heroTitle": "I build digital",
             "heroTitleAccent": "experiences.",
             "heroDescription": "Creative developer and UI engineer focused on crafting thoughtful interfaces, interactive websites, and digital products that make technology feel human.",
@@ -1118,7 +1027,7 @@
             "footerTagline": "A web creation toolkit for developers",
             "copyrightYear": 2026,
             "brandName": "Makelier",
-            "brandUrl": "https://makelier.com",
+            "brandUrl": "#",
             "githubUrl": "#",
             "linkedinUrl": "#",
             "contactEmail": "mailto:hello@example.com",

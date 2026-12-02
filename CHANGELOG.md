@@ -4,6 +4,7 @@
 
 #### = 1.2.11-alpha (December 2, 2026) =
 
+* fix: resolve imported types when analyzing block attributes.
 * core: Improvements html editor
     1. **Prevented shared references to default values**  
     Previously, `createDefaultAttributeValue` returned `config.default` directly, allowing modifications to the returned value to inadvertently mutate the original `Block` configuration. It now uses `structuredClone` to return an independent copy.

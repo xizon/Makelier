@@ -39,7 +39,7 @@ export default function HomePage() {
             <Experience />
             <Skills />
             <Contact />
-            <Footer />
+            <Footer brandName='Makelier' />
         </div>
     );
 }

@@ -18,7 +18,7 @@ export default function HomePage() {
     return (
         <div className="mkl-story-root mkl:min-h-screen mkl:bg-[#0a0a0c] mkl:text-zinc-100">
             <SmoothScroller />
-            <StoryNav />
+            <StoryNav brandName='Makelier' />
 
             <main className="mkl-page-main">
                 <HeroParallax />
