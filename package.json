@@ -1,6 +1,6 @@
 {
     "name": "makelier",
-    "version": "1.2.11",
+    "version": "1.3.05",
     "type": "module",
     "engines": {
         "node": ">=22.12.0"
@@ -16,6 +16,7 @@
         "export:react": "tsx core/cli/index.ts export:react",
         "export:wp": "tsx core/cli/index.ts export:wp",
         "export:html-ed": "tsx core/cli/index.ts export:html-ed",
+        "export:wp-theme": "tsx core/cli/index.ts export:wp-theme",
         "typecheck": "tsc --noEmit",
         "prefix:tailwind": "tsx core/auto-cli/security/prefix-tailwind.ts",
         "create:component": "tsx core/auto-cli/create/component.ts",

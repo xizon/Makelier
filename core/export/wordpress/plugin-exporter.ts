@@ -42,7 +42,7 @@ function phpString(value: string): string {
  * Only dependencies supported by both EXTERNAL_GLOBALS
  * and EXTERNAL_LIB will be included.
  */
-function getExternalLibraries(siteRoot: string): ExternalLibraryList[] {
+export function getExternalLibraries(siteRoot: string): ExternalLibraryList[] {
     const packagePath = path.join(siteRoot, 'package.json');
 
     if (!fs.existsSync(packagePath)) {
@@ -67,7 +67,7 @@ function getExternalLibraries(siteRoot: string): ExternalLibraryList[] {
 /**
  * Copy external JavaScript libraries into the plugin.
  */
-function copyExternalScripts(
+export function copyExternalScripts(
     siteRoot: string,
     pluginDir: string,
 ): void {

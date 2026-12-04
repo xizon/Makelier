@@ -2,6 +2,15 @@
 
 
 
+#### = 1.3.05-alpha (December 4, 2026) =
+
+*  core: WordPress block theme export. New command `npm run export:wp-theme -- [site] [--no-build]`. Output goes to `sites/<site>/dist-wp-theme/<slug>/`.
+*  core: HTML Editor: mini HTML editor (new)
+*  core: Customizer: TinyMCE for `html` props.
+*  tweak:  Refactors and small edits to existing files.
+*  core: type checks on the new TypeScript; the preview script and the html-ed app bundle with Vite; every generated PHP file passes `php -l`; a mock-WordPress script exercised control registration, sanitizing, page rendering and the preview data.
+
+
 #### = 1.2.11-alpha (December 2, 2026) =
 
 * fix: resolve imported types when analyzing block attributes.

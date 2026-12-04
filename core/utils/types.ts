@@ -117,6 +117,14 @@ export type SiteConfig = {
         pluginName?: string;
         pluginSlug?: string;
         namespace?: string;
+
+        /**
+         * Optional overrides for the exported WordPress theme
+         * (`export:wp-theme`). Defaults: the Site title and
+         * "<prefix>-<site-name>".
+         */
+        themeName?: string;
+        themeSlug?: string;
     };
 };
 
@@ -258,6 +266,7 @@ export type CliCommand =
 | "export:react" 
 | "export:wp"
 | 'export:html-ed'
+| 'export:wp-theme'
 ; 
 
 export interface ParsedArgs {
@@ -1062,6 +1071,27 @@ export interface RenderEditorPagesOptions {
     site: SiteContext;
     pages: PageDefinition[];
     blocks: DiscoveredBlock[];
+
+    /**
+     * Called once per rendered page, after its Block IDs were injected.
+     * Lets other exporters (the WordPress theme) reuse the exact same
+     * render pass instead of parsing the written HTML files again.
+     */
+    onPageRendered?: (rendered: RenderedEditorPage) => void;
+}
+
+/**
+ * The result of rendering one page for the Editor.
+ */
+export interface RenderedEditorPage {
+    page: PageDefinition;
+
+    /** Page body, with `data-block-id` markers and resolved asset URLs. */
+    body: string;
+
+    /** Built stylesheets / scripts of the page, relative to dist/ ("./assets/..."). */
+    cssHrefs: string[];
+    jsHrefs: string[];
 }
 
 export interface WriteEditorProjectOptions {
@@ -1203,4 +1233,88 @@ export interface ScrollNavigation {
 
     /** Remove event listeners and cancel pending tasks. */
     destroy: () => void;
+}
+
+
+// ============================================================================
+// 17. Export: WordPress theme
+// ============================================================================
+
+/**
+ * Everything that makes an exported theme unique to one Site.
+ *
+ * Folder, text domain, PHP function prefix, constants and class names are
+ * all derived from the Site, so two exported themes never collide.
+ */
+export interface ThemeInfo {
+    /** Theme folder, text domain and block-pattern namespace. */
+    slug: string;
+
+    /** Human readable theme name. */
+    title: string;
+
+    /** Prefix for PHP functions, e.g. "mkl_product_elegant". */
+    phpPrefix: string;
+
+    /** Prefix for PHP constants, e.g. "MKL_PRODUCT_ELEGANT". */
+    constPrefix: string;
+
+    /** Prefix for PHP classes, e.g. "Mkl_Product_Elegant". */
+    classPrefix: string;
+
+    version: string;
+    description: string;
+    author: string;
+    authorUri?: string;
+
+    requiresWp: string;
+    requiresPhp: string;
+    testedUpTo: string;
+}
+
+export interface ExportWpThemeOptions {
+    /**
+     * Run the normal build first (default: true).
+     * The theme is made from the built `dist/`, like the HTML Editor.
+     */
+    build?: boolean;
+}
+
+/**
+ * Editor control used for one attribute in the Customizer.
+ * Decided once at export time, with the same rules as the HTML Editor.
+ */
+export type ThemeUiKind =
+    | 'text'
+    | 'textarea'
+    | 'html'
+    | 'number'
+    | 'range'
+    | 'checkbox'
+    | 'select'
+    | 'radio'
+    | 'color'
+    | 'image'
+    | 'video'
+    | 'icon'
+    | 'object'
+    | 'array';
+
+/** A meta tag of a page, taken from its SEO configuration. */
+export interface ThemePageMeta {
+    attr: 'name' | 'property';
+    key: string;
+    content: string;
+}
+
+/** What the theme needs to know about one page (written to inc/pages.php). */
+export interface ThemePage {
+    slug: string;
+    title: string;
+    file: string;
+    front: boolean;
+    bodyClass: string;
+    css: string[];
+    js: string[];
+    meta: ThemePageMeta[];
 }

@@ -8,7 +8,7 @@
 
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.2.11 alpha-green?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-v1.3.05 alpha-green?style=flat-square" alt="Version" />
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 </p>
 
 
-**Build AI-iterable HTML websites with native web tech. Turn components into production-ready WordPress blocks in one click.**
+**Build AI-iterable HTML websites with native web tech. Turn components into production-ready WordPress blocks or theme in one click.**
 
 AI can generate a website in seconds. Keeping it maintainable is the real challenge. Makelier organizes HTML, CSS, and JavaScript into structured source files, so AI-generated sites can keep evolving without starting over.
 
@@ -64,7 +64,7 @@ Makelier includes a built-in AI Agent that reads your component and page indexes
 **A good fit if you:**
 - build websites with AI and want code that's easy to customize, extend, and integrate into other systems
 - prefer native HTML/CSS/JS without a frontend framework runtime
-- build client websites or reusable WordPress blocks
+- build client websites or reusable WordPress blocks or theme
 
 
 ## Features

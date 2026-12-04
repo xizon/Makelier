@@ -5,6 +5,7 @@ import { runPreview } from "./commands/preview.ts";
 import { runExportReact } from "./commands/export-react.ts";
 import { runExportWP } from './commands/export-wp.ts';
 import { runExportHtmlEd } from './commands/export-html-ed.ts';
+import { runExportWpTheme } from './commands/export-wp-theme.ts';
 import { parseArgs } from './parse-args.ts';
 import { discoverSites } from "./discover-sites.ts";
 import { resolveSites } from "./resolve-site.ts";
@@ -24,12 +25,15 @@ Usage:
     npm run export:react -- [site-name|all]
     npm run export:wp -- [site-name]
     npm run export:html-ed -- [site-name] [--no-build]
+    npm run export:wp-theme -- [site-name] [--no-build]
 
 
 Rules:
     - A single discovered Site is selected automatically.
     - Multiple Sites require an explicit Site name.
     - "all" is supported only by build and export:react.
+    - export:wp-theme exports a block theme (Twenty Twenty-Five layout) whose
+      pages are edited in the Customizer. Like export:html-ed it builds first.
     - export:html-ed runs "build" first, so the Editor always matches the
       current source. Use --no-build to reuse the existing dist/.
 `);
@@ -50,6 +54,7 @@ async function main() {
         "export:react",
         "export:wp",
         'export:html-ed',
+        'export:wp-theme',
     ];
 
     if (!supported.includes(command)) {
@@ -65,7 +70,7 @@ async function main() {
         throw new Error(`[Makelier] Expected at most one Site argument, received: ${positional.join(" ")}`);
     }
 
-    const knownFlags = command === 'export:html-ed' ? ['no-build'] : [];
+    const knownFlags = (command === 'export:html-ed' || command === 'export:wp-theme') ? ['no-build'] : [];
     const unknownFlags = [...flags].filter((flag) => !knownFlags.includes(flag));
 
     if (unknownFlags.length > 0) {
@@ -95,7 +100,12 @@ async function main() {
             await runExportHtmlEd(selected, {
                 build: !flags.has('no-build'),
             });
-            break;    
+            break;
+        case 'export:wp-theme':
+            await runExportWpTheme(selected, {
+                build: !flags.has('no-build'),
+            });
+            break;
 
             
     }

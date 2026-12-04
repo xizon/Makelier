@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.2.11 alpha-green?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-v1.3.05 alpha-green?style=flat-square" alt="Version" />
 </p>
 
 
@@ -17,7 +17,7 @@
 
 
 
-**使用原生 Web 技术构建可由 AI 持续迭代的 HTML 网站，并将组件一键转换为可交付的 WordPress 区块。**
+**使用原生 Web 技术构建可由 AI 持续迭代的 HTML 网站，并将组件一键转换为可交付的 WordPress 区块或主题。**
 
 AI 可以在几秒钟内生成一个网站，但真正的挑战在于如何让它保持可维护性。Makelier 将 HTML、CSS 和 JavaScript 组织成结构清晰的源文件，让 AI 生成的网站能够持续迭代，而不必每次都从头开始。
 
@@ -64,7 +64,7 @@ Makelier 内置 AI Agent，可读取组件和页面索引，在你的 Site 中�
 
 - 使用 AI 构建 HTML 静态网站，并希望获得易于定制、扩展以及集成到其他系统中的代码
 - 偏好原生 HTML/CSS/JS，而不是依赖前端框架运行时
-- 为客户开发网站，或构建可复用的 WordPress 区块
+- 为客户开发网站，或构建可复用的 WordPress 区块或主题
 
 
 

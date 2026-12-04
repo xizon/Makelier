@@ -176,6 +176,7 @@ export async function renderEditorPages(
         site,
         pages,
         blocks,
+        onPageRendered,
     } = options;
 
     const outDir = site.paths.dist;
@@ -343,6 +344,13 @@ export async function renderEditorPages(
             editorPages.push({
                 path: page.htmlFileName,
                 blocks: instances,
+            });
+
+            onPageRendered?.({
+                page,
+                body: resolveAssetUrls(editorBody),
+                cssHrefs: assets.css,
+                jsHrefs: assets.js,
             });
 
             console.log(

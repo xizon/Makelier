@@ -16,6 +16,7 @@ import {
 
 import { resolvePreviewUrl } from '../utils/asset-url.ts';
 
+import HtmlEditor from './HtmlEditor.tsx';
 import MediaUpload from './MediaUpload.tsx';
 import ObjectControl from './ObjectControl.tsx';
 import ArrayControl from './ArrayControl.tsx';
@@ -167,12 +168,20 @@ function AttributeControl({
                 }}
             />
         );
-    } else if (type === 'textarea' || type === 'html') {
+    } else if (type === 'html') {
+        control = (
+            <HtmlEditor
+                label={title}
+                value={stringValue}
+                onChange={(next) => onChange(next)}
+            />
+        );
+    } else if (type === 'textarea') {
         control = (
             <textarea
                 class="ed-control-input ed-control-textarea"
                 value={stringValue}
-                rows={type === 'html' ? 6 : 4}
+                rows={4}
                 onInput={(event) => onChange(event.currentTarget.value)}
             />
         );
