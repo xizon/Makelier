@@ -1,6 +1,8 @@
 import { createHash } from 'node:crypto';
 
+import { loadSysConfig } from '../../core/config/load-config.ts';
 import { discoverPages } from '../../core/discovery/pages.ts';
+import { formatHtmlFragment } from '../../core/utils/renderer.ts';
 
 import {
     discoverBlockDefinitions,
@@ -49,6 +51,18 @@ export interface ThemeProject {
 
     /** Changes whenever the exported pages or Blocks change. */
     hash: string;
+}
+
+/**
+ * Format the page body with Makelier's HTML formatter, so data/pages/<slug>.html
+ * is readable instead of one compressed line.
+ */
+function formatBody(html: string, beautify: boolean): string {
+    if (!beautify) {
+        return html;
+    }
+
+    return `${formatHtmlFragment(html).trimEnd()}\n`;
 }
 
 /** Localize the default values of an attribute config tree. */
@@ -162,9 +176,13 @@ export async function collectThemeProject(options: {
         })),
     };
 
+    // Same switch as the Site build (`build.html.beautify`, default on).
+    const config = await loadSysConfig(projectRoot);
+    const beautify = config.build?.html?.beautify ?? true;
+
     const sources = rendered.map((item) => ({
         page: item.page,
-        body: localizeHtml(item.body, context),
+        body: formatBody(localizeHtml(item.body, context), beautify),
         cssHrefs: item.cssHrefs,
         jsHrefs: item.jsHrefs,
     }));

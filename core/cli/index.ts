@@ -40,6 +40,7 @@ function printHelp(registry: PluginRegistry) {
         "    npm run dev -- [site-name]",
         "    npm run build -- [site-name|all]",
         "    npm run preview -- [site-name]",
+        "    npm run mkl -- help",
     ];
 
     const exporters = [...registry.commands.values()];
@@ -47,7 +48,7 @@ function printHelp(registry: PluginRegistry) {
     for (const command of exporters) {
         const flags = (command.options ?? []).map((o) => ` [${o.flags}]`).join("");
         const target = command.allowAll ? "[site-name|all]" : "[site-name]";
-        lines.push(`    npm run ${command.name} -- ${target}${flags}`);
+        lines.push(`    npm run mkl -- ${command.name} ${target}${flags}`);
     }
 
     lines.push("", "Rules:");

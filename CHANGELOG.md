@@ -4,8 +4,12 @@
 
 #### = 1.3.5-alpha (December 5, 2026) =
 
+*  core: One generic CLI entry, `npm run mkl -- <command> [site]`. The per-plugin `export:*` scripts in `package.json` are removed; plugin commands never need a `package.json` change. List them with `npm run mkl -- help`.
+*  wp-blocks: `export:wp-blocks` now writes to `dist-wp-blocks` (was `dist-wp`).
+*  wp-theme: creates the Posts page ("Blog") on activation; adds `load_theme_textdomain()`, `Domain Path` and a generated `languages/<slug>.pot` (no language bundled); `data/pages/*.html` is formatted with Makelier's HTML formatter.
+*  docs: Contributing now covers only Site PRs and links to the plugin guide.
 *  core: Exporter plugin system. Every `export:*` command now lives in the project-root `plugins/` folder and is registered automatically from its `makelier.plugin.json`; the CLI no longer hard-codes any export command.
-*  core: WordPress block theme export. New command `npm run export:wp-theme -- [site] [--no-build]`. Output goes to `sites/<site>/dist-wp-theme/<slug>/`.
+*  core: WordPress block theme export. New command `npm run mkl -- export:wp-theme [site] [--no-build]`. Output goes to `sites/<site>/dist-wp-theme/<slug>/`.
 *  core: HTML Editor: mini HTML editor (new)
 *  core: Customizer: TinyMCE for `html` props.
 *  tweak:  Refactors and small edits to existing files.

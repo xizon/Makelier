@@ -17,7 +17,7 @@ the newly generated `assets/tailwind.css` file will be deleted by `exportWordPre
 */
 
 /**
- * Export a Site as a WordPress block plugin. Output: `<site>/dist-wp/<slug>`.
+ * Export a Site as a WordPress block plugin. Output: `<site>/dist-wp-blocks/<slug>`.
  */
 export async function exportWordPressBlocks(site: SiteContext): Promise<void> {
     // STEP 0] Clean temporary WordPress entries
@@ -42,6 +42,6 @@ export async function exportWordPressBlocks(site: SiteContext): Promise<void> {
     // STEP 5] Shared Tailwind CSS
     await runBuildWordPressTailwind(
         site.root,
-        path.join(site.root, 'dist-wp', plugin.slug),
+        path.join(site.root, 'dist-wp-blocks', plugin.slug),
     );
 }

@@ -143,27 +143,19 @@ On first use, run `npm run build` to generate TypeScript configuration and compo
 
 All sites are located in `sites/`, with each subdirectory representing an independent website.
 
-> The project includes `product-elegant` as an example. The directory name, `name` in `site.json`, and `name` in `package.json` must match.
+> The directory name, `name` in `site.json`, and `name` in `package.json` must match.
 
 | Task | Command |
 |---|---|
-| Develop a site | `npm run dev -- my-site` |
-| Build a site | `npm run build -- my-site` |
-| Preview a site | `npm run preview -- my-site` |
-| Check TypeScript | `npm run typecheck` |
-| Export a React app | `npm run export:react -- my-site` |
-| Export a WordPress plugin | `npm run export:wp-blocks -- my-site` |
-| Export an HTML Editor | `npm run export:html-ed -- my-site` |
-| Build all sites | `npm run build -- all` |
-| Export React apps for all sites | `npm run export:react -- all` |
+| Develop a Site | `npm run dev -- my-site` |
+| Build a Site | `npm run build -- my-site` # Build a specific Site <br>`npm run build -- all` # Build all Sites |
+| Preview a Site | `npm run preview -- my-site` |
+| TypeScript Type Checking | `npm run typecheck` |
+| Export React App | `npm run mkl -- export:react my-site` # Export a specific Site <br>`npm run mkl -- export:react all` # Export all Sites <blockquote>Output directory: `dist-react/`</blockquote> |
+| Export WordPress Blocks | `npm run mkl -- export:wp-blocks my-site` <blockquote>Output directory: `dist-wp-blocks/`</blockquote> |
+| Export WordPress Theme | `npm run mkl -- export:wp-theme my-site` <blockquote>Output directory: `dist-wp-theme/`</blockquote> |
+| Export HTML Editor | `npm run mkl -- export:html-ed my-site` <blockquote>Output directory: `dist/html-editor/`</blockquote> |
 
-**Notes**
-
-- Each site outputs to its own `dist/` directory.
-- `dev` and `preview` support only one site at a time and do not support `all`.
-- Both use port 3000 by default. Do not run them simultaneously.
-- `export:wp-blocks` supports one Site at a time (not `all`) and writes the plugin to `dist-wp`. See [13. Using Blocks in WordPress](./docs/en/wp-integration.md).
-- `export:html-ed` builds the Site first (add `--no-build` to reuse the existing `dist/`), supports one Site at a time (not `all`), and writes the Editor to `dist/html-editor`. See [Props and Editor Controls](./docs/en/editor-controls.md).
 
 ### 1.3 CLI Commands (Quick Setup)
 
@@ -245,41 +237,13 @@ Makelier/
 
 ## 16. Contributing
 
-We welcome developers to contribute to Makelier by sharing their creations, reporting issues, suggesting improvements, and enhancing documentation.
-
 ### 16.1 Share Your Creations
 
-We welcome Sites created and shared by the community!
+We welcome Sites created and shared by the community! To contribute yours, submit a Pull Request that adds a new Site (`sites/{your-site-name}/`).
 
-If you would like to contribute your own creation to Makelier, you can submit a Pull Request for a new Site (`sites/{your-site-name}/`).
-
-Please follow the contribution workflow below.
-
-### 16.2 Report Issues & Suggestions
-
-If you encounter any problems or have ideas and suggestions, feel free to reach out through GitHub Issues.
-
-- **Bug Reports**: Describe the issue, steps to reproduce, and expected behavior.
-- **Feature Requests**: Suggest new features or improvements.
-- **Other Feedback**: Share your experience, observations, or any other valuable ideas.
-
-### 16.3 Contribution Workflow
-
-1. Fork and clone the repository.
-2. Install dependencies: `npm install`
-3. Make the necessary changes according to the contribution type.
-4. Test your changes locally to ensure everything works as expected.
-5. Submit a Pull Request with a clear description of the changes and their purpose.
-
-### 16.4 PR Checklist
-
-**General Checklist (Applies to All PRs)**
-
-- [ ] Changes align with the project's purpose and direction.
-- [ ] Code follows the existing project structure and conventions.
-- [ ] Build and type checks pass, where applicable.
-- [ ] No unrelated changes or unnecessary generated files are included.
-- [ ] The PR description clearly explains the changes and their purpose.
+1. Fork and clone the repository, then run `npm install`.
+2. Create your Site and test it locally.
+3. Submit a Pull Request with a clear description of the Site.
 
 **Site PR Checklist**
 
@@ -288,6 +252,10 @@ If you encounter any problems or have ideas and suggestions, feel free to reach 
 - [ ] The Site builds and passes type checks.
 - [ ] All dependencies are declared in the corresponding Site's `package.json`.
 - [ ] Generated files (`dist/`, `index.json` files, `tsconfig.json`) are excluded.
+
+### 16.2 [Creating Plugins](./docs/en/plugins.md)
+
+Add your own `mkl` commands, such as a custom exporter, by dropping a folder into `plugins/`. See [Exporter plugins](./docs/en/plugins.md).
 
 
 ## 17. Development Environment

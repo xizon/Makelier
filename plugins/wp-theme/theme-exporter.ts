@@ -13,6 +13,7 @@ import { buildCustomizerPreview } from './build-browser.ts';
 import { createSolidPng } from './png.ts';
 import { phpString, phpValue } from './php-export.ts';
 import { THEME_SITE_DIR } from './html-localizer.ts';
+import { generatePot } from './i18n.ts';
 import { resolveThemeInfo } from './theme-info.ts';
 
 import {
@@ -242,6 +243,8 @@ function generatePageTemplate(info: ThemeInfo, page: ThemePage): string {
 }
 
 function generateStyleCss(info: ThemeInfo): string {
+    const year = new Date().getFullYear();
+
     return `/*
 Theme Name: ${info.title}
 Author: ${info.author}
@@ -253,7 +256,10 @@ Version: ${info.version}
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: ${info.slug}
+Domain Path: /languages
 Tags: one-column, custom-colors, editor-style, full-site-editing, block-patterns, theme-options, translation-ready
+
+Copyright (C) ${year} ${info.author}
 */
 `;
 }
@@ -281,8 +287,9 @@ Pages: ${pages.map((page) => page.title).join(', ')}.
 == Installation ==
 
 1. Upload the theme folder (as a .zip) in Appearance > Themes > Add New Theme.
-2. Activate it. One page per exported page is created, and the home page becomes the front page.
+2. Activate it. One page per exported page is created, the home page becomes the front page, and a "Blog" page is set as the Posts page.
 3. Edit the content in Appearance > Customize.
+4. To translate the theme, copy languages/${info.slug}.pot to <locale>.po, translate it and save the <locale>.mo next to it.
 
 == Changelog ==
 
@@ -391,7 +398,13 @@ export async function writeTheme(options: {
         );
     }
 
-    // 7. Theme files, as in Twenty Twenty-Five.
+    // 7. Translation template. Strings are English; no language is bundled.
+    write(
+        path.join(themeDir, 'languages', `${info.slug}.pot`),
+        generatePot(themeDir, info),
+    );
+
+    // 8. Theme files, as in Twenty Twenty-Five.
     write(path.join(themeDir, 'style.css'), generateStyleCss(info));
     write(path.join(themeDir, 'theme.json'), generateThemeJson());
     write(path.join(themeDir, 'readme.txt'), generateReadme(info, pages));

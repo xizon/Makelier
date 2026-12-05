@@ -7,8 +7,8 @@ Each prop of a component's `Template` becomes an editable field when the Site is
 
 | Target | Command | Where the controls appear |
 | :--- | :--- | :--- |
-| WordPress block editor | `npm run export:wp-blocks -- my-site` | The block's sidebar. See [13. Using Blocks in WordPress](./wp-integration.md) |
-| HTML Editor | `npm run export:html-ed -- my-site` | The editor's inspector panel. See [Visual Content Editor](#visual-content-editor-html-editor) |
+| WordPress block editor | `npm run mkl -- export:wp-blocks my-site` | The block's sidebar. See [13. Using Blocks in WordPress](./wp-integration.md) |
+| HTML Editor | `npm run mkl -- export:html-ed my-site` | The editor's inspector panel. See [Visual Content Editor](#visual-content-editor-html-editor) |
 
 The tags are plain comments: they have no effect when the component runs in a page.
 
@@ -107,10 +107,10 @@ The editors store these values as strings, so some controls need the template to
 The HTML Editor lets you change text, images and other prop values of the components on each page in the browser, and save the result as a standalone HTML file without touching the Site source.
 
 ```bash
-npm run export:html-ed -- my-site
+npm run mkl -- export:html-ed my-site
 ```
 
-- The command runs a normal build first, so the Editor always matches the current source. Add `--no-build` to reuse the existing `dist/`: `npm run export:html-ed -- my-site --no-build`.
+- The command runs a normal build first, so the Editor always matches the current source. Add `--no-build` to reuse the existing `dist/`: `npm run mkl -- export:html-ed my-site --no-build`.
 - Only **one Site** can be exported at a time. `all` is not supported.
 - The Editor is written to `dist/html-editor` inside the Site.
 - Uploads from `image` and `video` controls are embedded in the page by default. In Chromium-based browsers you can connect the Site's `dist/` folder once, and uploads are then saved to `dist/assets/uploads/`. The build clears `dist/`, so copy those files into the Site's `public/` folder if they must survive a rebuild.

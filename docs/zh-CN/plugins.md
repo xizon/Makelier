@@ -9,7 +9,12 @@
 | `export:wp-blocks` | `plugins/wp-blocks/` |
 | `export:wp-theme` | `plugins/wp-theme/` |
 
-> 需要手动加导出命令，如 `npm run export:x`。package.json 的 scripts 是静态 JSON，npm 不会从 plugins/ 自动生成条目
+> 所有插件命令都通过统一入口 `mkl` 调用，无需再修改 `package.json`：
+>
+> ```bash
+> npm run mkl -- help                      # 列出所有命令（含插件）
+> npm run mkl -- export:my-exporter my-site
+> ```
 
 ## 目录结构
 
@@ -32,7 +37,7 @@ plugins/my-exporter/
 若清单（manifest）中出现其他格式（例如 `--name <value>` 或 `-n`），则**整个插件将被忽略**，并会发出警告。 
 在运行时，若使用了未声明的标志，系统将报错“Unknown option”（未知选项）。
 - `requires`：用于列出其他插件的 ID；这些插件必须存在且有效，否则当前插件将被忽略。
-- `allowAll: true` 才允许 `npm run export:x -- all`。
+- `allowAll: true` 才允许 `npm run mkl -- export:x all`。
 
 清单无效、版本不兼容或缺少依赖的插件会**被跳过并给出警告**，不影响其他插件。
 

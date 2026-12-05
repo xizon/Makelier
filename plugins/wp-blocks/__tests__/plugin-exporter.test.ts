@@ -72,7 +72,7 @@ describe('exportWordPressPlugin', () => {
         const phpPrefix = `${prefix}_product_elegant_blocks`;
         const title = `${prefixLabel} Product Elegant Blocks`;
 
-        const pluginDir = path.join(site.root, 'dist-wp', slug);
+        const pluginDir = path.join(site.root, 'dist-wp-blocks', slug);
         const phpFile = path.join(pluginDir, `${slug}.php`);
 
         expect(info.slug).toBe(slug);
@@ -113,7 +113,7 @@ describe('exportWordPressPlugin', () => {
         const slug = `${prefix}-shop-blocks`;
         const phpPrefix = `${prefix}_shop_blocks`;
 
-        const pluginDir = path.join(site.root, 'dist-wp', slug);
+        const pluginDir = path.join(site.root, 'dist-wp-blocks', slug);
 
         expect(
             fs.readFileSync(
@@ -145,7 +145,7 @@ describe('exportWordPressPlugin', () => {
 
         const pluginDir = path.join(
             site.root,
-            'dist-wp',
+            'dist-wp-blocks',
             info.slug,
         );
 

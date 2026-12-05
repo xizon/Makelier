@@ -1,6 +1,6 @@
 # \[Additional Notes\] Exporter plugins
 
-Every `export:*` command is a plugin in the project-root `plugins/` folder. Core only keeps `dev`, `build` and `preview`. Drop a folder into `plugins/` and its commands show up in `npm run` / the CLI help automatically. There is no registration code to edit.
+Every `export:*` command is a plugin in the project-root `plugins/` folder. Core only keeps `dev`, `build` and `preview`. Drop a folder into `plugins/` and its commands show up in `npm run mkl -- help` automatically. There is no registration code to edit.
 
 | Command | Plugin folder |
 |---|---|
@@ -9,7 +9,12 @@ Every `export:*` command is a plugin in the project-root `plugins/` folder. Core
 | `export:wp-blocks` | `plugins/wp-blocks/` |
 | `export:wp-theme` | `plugins/wp-theme/` |
 
-> You need to manually add export commands, such as `npm run export:x`. The `scripts` section in `package.json` is static JSON; npm will not automatically generate entries from the `plugins/` directory.
+> All plugin commands run through one generic entry, `mkl`, so `package.json` never needs editing:
+>
+> ```bash
+> npm run mkl -- help                      # list all commands, including plugins
+> npm run mkl -- export:my-exporter my-site
+> ```
 
 ## Layout
 
@@ -57,7 +62,7 @@ plugins/my-exporter/
   Any other form in the manifest (e.g. `--name <value>`, `-n`) makes the **whole plugin be skipped** with a warning.
   At run time, flags that are not declared are rejected with "Unknown option".
 - `requires` lists ids of other plugins that must be present and valid; otherwise this plugin is skipped.
-- `allowAll: true` accepts `npm run export:x -- all`.
+- `allowAll: true` accepts `npm run mkl -- export:x all`.
 
 A plugin that is invalid, incompatible, or missing a required plugin is **skipped with a warning**; other plugins keep working.
 

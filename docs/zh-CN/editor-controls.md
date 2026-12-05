@@ -7,8 +7,8 @@
 
 | 导出目标 | 命令 | 控件出现的位置 |
 | :--- | :--- | :--- |
-| WordPress 区块编辑器 | `npm run export:wp-blocks -- my-site` | Block 的侧边栏，详见 [13. 在 WordPress 中使用 Block](./wp-integration.md) |
-| HTML 编辑器 | `npm run export:html-ed -- my-site` | 编辑器的属性面板，详见 [视觉内容编辑器](#视觉内容编辑器html-编辑器) |
+| WordPress 区块编辑器 | `npm run mkl -- export:wp-blocks my-site` | Block 的侧边栏，详见 [13. 在 WordPress 中使用 Block](./wp-integration.md) |
+| HTML 编辑器 | `npm run mkl -- export:html-ed my-site` | 编辑器的属性面板，详见 [视觉内容编辑器](#视觉内容编辑器html-编辑器) |
 
 标签只是普通注释，组件在页面里运行时不受任何影响。
 
@@ -107,10 +107,10 @@ type ParallaxProps = {
 HTML 编辑器让你在浏览器里直接修改每个页面上组件的文字、图片等 prop 值，并把结果保存为独立的 HTML 文件，不会改动 Site 的源码。
 
 ```bash
-npm run export:html-ed -- my-site
+npm run mkl -- export:html-ed my-site
 ```
 
-- 命令会先执行一次正常构建，保证编辑器与当前源码一致。加上 `--no-build` 可以沿用已有的 `dist/`：`npm run export:html-ed -- my-site --no-build`。
+- 命令会先执行一次正常构建，保证编辑器与当前源码一致。加上 `--no-build` 可以沿用已有的 `dist/`：`npm run mkl -- export:html-ed my-site --no-build`。
 - 目前仅支持导出**单个 Site**，不支持 `all`。
 - 编辑器输出到该 Site 的 `dist/html-editor` 目录。
 - `image`、`video` 控件上传的文件默认会嵌入页面。在基于 Chromium 的浏览器里，可以一次性连接 Site 的 `dist/` 文件夹，之后上传的文件会保存到 `dist/assets/uploads/`。构建会清空 `dist/`，如果这些文件需要在重新构建后保留，请复制到 Site 的 `public/` 目录。

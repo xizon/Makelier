@@ -10,11 +10,11 @@ Components in a Site can be exported as a WordPress Gutenberg plugin and used as
 
 ## 13.1 Export with a Command  (Recommended)
 
-> The exported package will be placed in the `dist-wp` directory.
+> The exported package will be placed in the `dist-wp-blocks` directory.
 
 Specify a Site:
 ```bash
-npm run export:wp-blocks -- my-site
+npm run mkl -- export:wp-blocks my-site
 ```
 
 ## 13.2 Use in WordPress

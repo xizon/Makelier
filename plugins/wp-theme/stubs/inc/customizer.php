@@ -570,3 +570,30 @@ if ( ! function_exists( '__PFX___enqueue_controls' ) ) :
 	}
 endif;
 add_action( 'customize_controls_enqueue_scripts', '__PFX___enqueue_controls' );
+
+if ( ! function_exists( '__PFX___print_editor_scripts' ) ) :
+	/**
+	 * Prints the TinyMCE scripts and settings in the Customizer pane.
+	 *
+	 * `wp_enqueue_editor()` only queues the scripts: the editor settings
+	 * (`tinyMCEPreInit`) are printed on `admin_print_footer_scripts`, which
+	 * `customize.php` does not fire (core fires it only from the widgets
+	 * component). Without them `wp.editor.initialize()` leaves a plain
+	 * textarea, so print them here and drop the admin hooks to avoid a
+	 * second output.
+	 *
+	 * @return void
+	 */
+	function __PFX___print_editor_scripts() {
+		if ( ! class_exists( '_WP_Editors' ) ) {
+			return;
+		}
+
+		remove_action( 'admin_print_footer_scripts', array( '_WP_Editors', 'force_uncompressed_tinymce' ), 1 );
+		remove_action( 'admin_print_footer_scripts', array( '_WP_Editors', 'print_default_editor_scripts' ), 45 );
+
+		_WP_Editors::force_uncompressed_tinymce();
+		_WP_Editors::print_default_editor_scripts();
+	}
+endif;
+add_action( 'customize_controls_print_footer_scripts', '__PFX___print_editor_scripts', 45 );

@@ -16,6 +16,9 @@ if ( ! function_exists( '__PFX___setup' ) ) :
 	 * @return void
 	 */
 	function __PFX___setup() {
+		// Translations: languages/<locale>.mo (see languages/__DOMAIN__.pot).
+		load_theme_textdomain( '__DOMAIN__', __CONST___DIR . '/languages' );
+
 		add_theme_support( 'wp-block-styles' );
 		add_theme_support( 'responsive-embeds' );
 		add_theme_support( 'post-thumbnails' );
@@ -30,8 +33,9 @@ add_action( 'after_setup_theme', '__PFX___setup' );
 
 if ( ! function_exists( '__PFX___create_pages' ) ) :
 	/**
-	 * Creates one WordPress page per exported page (same slug), and makes
-	 * the exported home page the static front page.
+	 * Creates one WordPress page per exported page (same slug), makes the
+	 * exported home page the static front page, and creates the "Posts page"
+	 * (Settings > Reading) so the blog keeps a place of its own.
 	 *
 	 * Existing pages are never changed.
 	 *
@@ -70,9 +74,70 @@ if ( ! function_exists( '__PFX___create_pages' ) ) :
 			update_option( 'show_on_front', 'page' );
 			update_option( 'page_on_front', $front_id );
 		}
+
+		__PFX___create_posts_page();
 	}
 endif;
 add_action( 'after_switch_theme', '__PFX___create_pages' );
+
+if ( ! function_exists( '__PFX___create_posts_page' ) ) :
+	/**
+	 * Creates the "Posts page" and selects it (Settings > Reading).
+	 *
+	 * Only needed when a static front page is used: without a Posts page the
+	 * blog would have no URL. A Posts page the site already has is kept.
+	 *
+	 * @return void
+	 */
+	function __PFX___create_posts_page() {
+		$front_id = (int) get_option( 'page_on_front' );
+
+		if ( ! $front_id || 'page' !== get_option( 'show_on_front' ) ) {
+			return;
+		}
+
+		$current = (int) get_option( 'page_for_posts' );
+
+		if ( $current && $current !== $front_id && 'page' === get_post_type( $current ) && 'trash' !== get_post_status( $current ) ) {
+			return;
+		}
+
+		// The first slug that is not taken by an exported page.
+		$exported = array_keys( __PFX___pages() );
+		$slug     = '';
+
+		foreach ( array( 'blog', 'posts', 'news', 'articles' ) as $candidate ) {
+			if ( ! in_array( $candidate, $exported, true ) ) {
+				$slug = $candidate;
+				break;
+			}
+		}
+
+		if ( '' === $slug ) {
+			return;
+		}
+
+		$existing = get_page_by_path( $slug );
+
+		if ( $existing && 'trash' !== $existing->post_status ) {
+			$posts_id = $existing->ID;
+		} else {
+			$posts_id = wp_insert_post(
+				array(
+					'post_type'    => 'page',
+					'post_status'  => 'publish',
+					'post_title'   => __( 'Blog', '__DOMAIN__' ),
+					'post_name'    => $slug,
+					'post_content' => '',
+				)
+			);
+		}
+
+		if ( $posts_id && ! is_wp_error( $posts_id ) && (int) $posts_id !== $front_id ) {
+			update_option( 'page_for_posts', $posts_id );
+		}
+	}
+endif;
 
 if ( ! function_exists( '__PFX___body_class' ) ) :
 	/**

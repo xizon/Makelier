@@ -11,11 +11,11 @@ Site 里的组件可以导出为 WordPress Gutenberg 插件，在区块编辑器
 
 ## 13.1 通过命令导出（推荐）
 
-> 导出的包会放到 `dist-wp` 目录中.
+> 导出的包会放到 `dist-wp-blocks` 目录中.
 
 指定 Site：
 ```bash
-npm run export:wp-blocks -- my-site
+npm run mkl -- export:wp-blocks my-site
 ```
 
 ## 13.2 在 WordPress 中使用

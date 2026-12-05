@@ -324,7 +324,7 @@ export function exportWordPressPlugin(site: SiteContext): PluginInfo {
     const info = resolvePluginInfo(site);
 
     const sourceDir = path.join(siteRoot, '.makelier', 'wp');
-    const outputRoot = path.join(siteRoot, 'dist-wp');
+    const outputRoot = path.join(siteRoot, 'dist-wp-blocks');
     const pluginDir = path.join(outputRoot, info.slug);
     const blocksDir = path.join(pluginDir, 'blocks');
     const assetsDir = path.join(pluginDir, 'assets');

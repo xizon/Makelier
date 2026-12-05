@@ -13,17 +13,17 @@ Because the system can export a React app that runs out of the box, you can also
 
 If there is only one Site:
 ```bash
-npm run export:react
+npm run mkl -- export:react
 ```
 
 Specify a Site:
 ```bash
-npm run export:react -- {your_site_name}
+npm run mkl -- export:react {your_site_name}
 ```
 
 Export all Sites:
 ```bash
-npm run export:react -- all
+npm run mkl -- export:react all
 ```
 
 

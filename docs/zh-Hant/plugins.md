@@ -9,7 +9,12 @@
 | `export:wp-blocks` | `plugins/wp-blocks/` |
 | `export:wp-theme` | `plugins/wp-theme/` |
 
-> 需要手動新增匯出命令，例如 `npm run export:x`。`package.json` 的 scripts 是靜態 JSON，npm 不會自動從 `plugins/` 產生對應的項目。
+> 所有外掛命令都透過統一入口 `mkl` 呼叫，無需再修改 `package.json`：
+>
+> ```bash
+> npm run mkl -- help                      # 列出所有命令（含外掛）
+> npm run mkl -- export:my-exporter my-site
+> ```
 
 ## 目錄結構
 
@@ -32,7 +37,7 @@ plugins/my-exporter/
 若清單（manifest）中出現其他格式（例如 `--name <value>` 或 `-n`），則**整個外掛程式將被忽略**，並發出警告。
 執行時，若使用了未宣告的標誌，系統將報錯「Unknown option」（未知選項）。
 - `requires`：用於列出其他外掛程式的 ID；這些外掛程式必須存在且有效，否則目前的外掛程式將被忽略。
-- `allowAll: true` 才允許 `npm run export:x -- all`。
+- `allowAll: true` 才允許 `npm run mkl -- export:x all`。
 
 清單無效、版本不相容或缺少相依外掛的外掛會**被略過並顯示警告**，不會影響其他外掛。
 

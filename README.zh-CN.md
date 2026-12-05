@@ -145,27 +145,20 @@ npm run dev     # http://localhost:3000
 
 所有 Site 都位于 `sites/` 目录中，每个子目录代表一个独立的网站项目。
 
-> 项目包含一个名为 `product-elegant` 的示例。目录名称、`site.json` 中的 `name` 和 `package.json` 中的 `name` 必须保持一致。
+> 目录名称、`site.json` 中的 `name` 和 `package.json` 中的 `name` 必须保持一致。
 
 | 任务 | 命令 |
 |---|---|
-| 开发指定 Site | `npm run dev -- my-site` |
-| 构建指定 Site | `npm run build -- my-site` |
+| 调试 Site | `npm run dev -- my-site` |
+| 构建 Site | `npm run build -- my-site` # 指定 Site <br>`npm run build -- all` # 所有 Site |
 | 预览指定 Site | `npm run preview -- my-site` |
 | 检查 TypeScript | `npm run typecheck` |
-| 导出 React 应用 | `npm run export:react -- my-site` |
-| 导出 WordPress 插件 | `npm run export:wp-blocks -- my-site` |
-| 导出 HTML 编辑器 | `npm run export:html-ed -- my-site` |
-| 构建所有 Site | `npm run build -- all` |
-| 为所有 Site 导出 React 应用 | `npm run export:react -- all` |
+| 导出 React 应用 | `npm run mkl -- export:react my-site` # 指定 Site <br>`npm run mkl -- export:react all` # 所有 Site<blockquote>导出目录： `dist-react/` </blockquote>|
+| 导出 WordPress 插件 | `npm run mkl -- export:wp-blocks my-site` <blockquote>导出目录： `dist-wp-blocks/` </blockquote>|
+| 导出 WordPress 主题 | `npm run mkl -- export:wp-theme my-site` <blockquote>导出目录： `dist-wp-theme/` </blockquote> |
+| 导出 HTML 自定义面板 | `npm run mkl -- export:html-ed my-site`<blockquote>导出目录： `dist/html-editor/` </blockquote> |
 
-**注意事项**
 
-- 每个 Site 的构建产物都会输出到各自的 `dist/` 目录。
-- `dev` 和 `preview` 每次仅支持运行一个 Site，不支持 `all`。
-- 两者默认使用 3000 端口，不要同时运行。
-- `export:wp-blocks` 每次仅支持一个 Site（不支持 `all`），插件输出到 `dist-wp`。详见 [13. 在 WordPress 中使用 Block](./docs/zh-CN/wp-integration.md)。
-- `export:html-ed` 会先构建该 Site（加 `--no-build` 可沿用已有的 `dist/`），每次仅支持一个 Site（不支持 `all`），编辑器输出到 `dist/html-editor`。详见 [属性与编辑器控件](./docs/zh-CN/editor-controls.md)。
 
 ### 1.3 CLI 命令（快速创建）
 
@@ -247,49 +240,25 @@ Makelier/
 
 ## 16. 参与贡献
 
-我们欢迎开发者通过分享创作、报告问题、提出建议和完善文档等方式参与 Makelier 的建设。
-
 ### 16.1 分享你的创作
 
-我们欢迎社区开发者创建并分享自己的 Site！
+我们欢迎社区开发者创建并分享自己的 Site！如果你希望贡献自己的创作，请提交 Pull Request 新增一个 Site（`sites/{your-site-name}/`）。
 
-如果你希望将自己的创作贡献给 Makelier，可以针对新站点（`sites/{your-site-name}/`）提交 Pull Request。
+1. Fork 并 Clone 项目仓库，然后执行 `npm install`。
+2. 创建你的 Site，并在本地测试。
+3. 提交 Pull Request，并清晰描述这个 Site。
 
-请按照下方的贡献工作流进行操作。
-
-### 16.2 报告问题与提出建议
-
-如果你在使用过程中遇到问题，或者对项目有任何想法和建议，欢迎通过 GitHub Issues 与我们交流。
-
-- **Bug 报告**：描述遇到的问题、复现步骤以及预期结果。
-- **功能建议**：提出你希望增加的功能或改进方向。
-- **其他反馈**：分享使用体验、发现的问题或任何有价值的想法。
-
-### 16.3 贡献工作流
-
-1. Fork 并 Clone 项目仓库。
-2. 安装依赖：`npm install`
-3. 根据贡献类型进行相应的开发或修改。
-4. 在本地进行测试，确保修改符合预期。
-5. 提交 Pull Request，并清晰描述本次修改的内容和目的。
-
-### 16.4 PR 检查清单
-
-**通用检查清单（适用于所有 PR）**
-
-- [ ] 修改内容符合项目定位和发展方向。
-- [ ] 代码遵循现有的项目结构和编码规范。
-- [ ] 构建和类型检查通过（适用时）。
-- [ ] 不包含无关修改或不必要的生成文件。
-- [ ] PR 描述清晰说明了修改内容和目的。
-
-**Site PR 专属检查清单**
+**Site PR 检查清单**
 
 - [ ] 所有变更严格限制在 `sites/{your-site-name}/` 目录内。
 - [ ] 目录名称使用 kebab-case，并与 `site.json` 和 `package.json` 中的 `name` 保持一致。
 - [ ] Site 构建和类型检查均通过。
 - [ ] 所有依赖均声明在对应 Site 的 `package.json` 中。
 - [ ] 不提交生成文件（`dist/`、`index.json` 文件、`tsconfig.json`）。
+
+### 16.2 [创建插件](./docs/zh-CN/plugins.md)
+
+把一个文件夹放进 `plugins/`，即可添加你自己的 `mkl` 命令（例如自定义导出器）。详见 [导出插件](./docs/zh-CN/plugins.md)。
 
 
 ## 17. 开发环境

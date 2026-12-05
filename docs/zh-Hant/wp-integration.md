@@ -11,11 +11,11 @@ Site 里的元件可以導出為 WordPress Gutenberg 外掛，在區塊編輯器
 
 ## 13.1 通過命令導出（推薦）
 
-> 導出的包會放到 `dist-wp` 目錄中.
+> 導出的包會放到 `dist-wp-blocks` 目錄中.
 
 指定 Site：
 ```bash
-npm run export:wp-blocks -- my-site
+npm run mkl -- export:wp-blocks my-site
 ```
 
 ## 13.2 在 WordPress 中使用

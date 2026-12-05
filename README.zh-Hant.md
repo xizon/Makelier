@@ -142,27 +142,19 @@ npm run dev     # http://localhost:3000
 
 所有 Site 都位於 `sites/` 目錄中，每個子目錄代表一個獨立的網站專案。
 
-> 專案包含一個名為 `product-elegant` 的示例。目錄名稱、`site.json` 中的 `name` 和 `package.json` 中的 `name` 必須保持一致。
+> 目錄名稱、`site.json` 中的 `name` 和 `package.json` 中的 `name` 必須保持一致。
 
 | 任務 | 命令 |
 |---|---|
-| 開發指定 Site | `npm run dev -- my-site` |
-| 建置指定 Site | `npm run build -- my-site` |
+| 開發 Site | `npm run dev -- my-site` |
+| 建置 Site | `npm run build -- my-site` # 建置指定 Site <br>`npm run build -- all` # 建置所有 Site |
 | 預覽指定 Site | `npm run preview -- my-site` |
-| 檢查 TypeScript | `npm run typecheck` |
-| 導出 React 應用 | `npm run export:react -- my-site` |
-| 導出 WordPress 外掛 | `npm run export:wp-blocks -- my-site` |
-| 導出 HTML 編輯器 | `npm run export:html-ed -- my-site` |
-| 建置所有 Site | `npm run build -- all` |
-| 為所有 Site 導出 React 應用 | `npm run export:react -- all` |
+| TypeScript 型別檢查 | `npm run typecheck` |
+| 匯出 React 應用程式 | `npm run mkl -- export:react my-site` # 匯出指定 Site <br>`npm run mkl -- export:react all` # 匯出所有 Site <blockquote>匯出目錄： `dist-react/`</blockquote> |
+| 匯出 WordPress 區塊外掛 | `npm run mkl -- export:wp-blocks my-site` <blockquote>匯出目錄： `dist-wp-blocks/`</blockquote> |
+| 匯出 WordPress 佈景主題 | `npm run mkl -- export:wp-theme my-site` <blockquote>匯出目錄： `dist-wp-theme/`</blockquote> |
+| 匯出 HTML 自訂面板 | `npm run mkl -- export:html-ed my-site` <blockquote>匯出目錄： `dist/html-editor/`</blockquote> |
 
-**注意事項**
-
-- 每個 Site 的建置產物都會輸出到各自的 `dist/` 目錄。
-- `dev` 和 `preview` 每次僅支援執行一個 Site，不支援 `all`。
-- 兩者默認使用 3000 端口，不要同時執行。
-- `export:wp-blocks` 每次僅支援一個 Site（不支援 `all`），外掛輸出到 `dist-wp`。詳見 [13. 在 WordPress 中使用 Block](./docs/zh-Hant/wp-integration.md)。
-- `export:html-ed` 會先建置該 Site（加 `--no-build` 可沿用已有的 `dist/`），每次僅支援一個 Site（不支援 `all`），編輯器輸出到 `dist/html-editor`。詳見 [屬性與編輯器控件](./docs/zh-Hant/editor-controls.md)。
 
 ### 1.3 CLI 命令（快速創建）
 
@@ -244,49 +236,25 @@ Makelier/
 
 ## 16. 參與貢獻
 
-我們歡迎開發者通過分享創作、報告問題、提出建議和完善文檔等方式參與 Makelier 的建設。
-
 ### 16.1 分享你的創作
 
-我們歡迎社區開發者創建並分享自己的 Site！
+我們歡迎社區開發者創建並分享自己的 Site！如果你希望貢獻自己的創作，請提交 Pull Request 新增一個 Site（`sites/{your-site-name}/`）。
 
-如果你希望將自己的創作貢獻給 Makelier，可以針對新站點（`sites/{your-site-name}/`）提交 Pull Request。
+1. Fork 並 Clone 專案倉庫，然後執行 `npm install`。
+2. 建立你的 Site，並在本地測試。
+3. 提交 Pull Request，並清晰描述這個 Site。
 
-請按照下方的貢獻工作流進行操作。
-
-### 16.2 報告問題與提出建議
-
-如果你在使用過程中遇到問題，或者對專案有任何想法和建議，歡迎通過 GitHub Issues 與我們交流。
-
-- **Bug 報告**：描述遇到的問題、復現步驟以及預期結果。
-- **功能建議**：提出你希望增加的功能或改進方向。
-- **其他反饋**：分享使用體驗、發現的問題或任何有價值的想法。
-
-### 16.3 貢獻工作流
-
-1. Fork 並 Clone 專案倉庫。
-2. 安裝依賴：`npm install`
-3. 根據貢獻類型進行相應的開發或修改。
-4. 在本地進行測試，確保修改符合預期。
-5. 提交 Pull Request，並清晰描述本次修改的內容和目的。
-
-### 16.4 PR 檢查清單
-
-**通用檢查清單（適用於所有 PR）**
-
-- [ ] 修改內容符合專案定位和發展方向。
-- [ ] 程式碼遵循現有的專案結構和編碼規範。
-- [ ] 建置和類型檢查通過（適用時）。
-- [ ] 不包含無關修改或不必要的產生檔案。
-- [ ] PR 描述清晰說明瞭修改內容和目的。
-
-**Site PR 專屬檢查清單**
+**Site PR 檢查清單**
 
 - [ ] 所有變更嚴格限制在 `sites/{your-site-name}/` 目錄內。
 - [ ] 目錄名稱使用 kebab-case，並與 `site.json` 和 `package.json` 中的 `name` 保持一致。
 - [ ] Site 建置和類型檢查均通過。
 - [ ] 所有依賴均聲明在對應 Site 的 `package.json` 中。
 - [ ] 不提交產生檔案（`dist/`、`index.json` 檔案、`tsconfig.json`）。
+
+### 16.2 [建立外掛](./docs/zh-Hant/plugins.md)
+
+把一個資料夾放進 `plugins/`，即可新增你自己的 `mkl` 指令（例如自訂匯出器）。詳見 [匯出外掛](./docs/zh-Hant/plugins.md)。
 
 
 ## 17. 開發環境

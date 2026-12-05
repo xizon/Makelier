@@ -67,7 +67,7 @@ Check these when the project layout changes:
   - `npm run create:site -- <site> [--prefix <p>]`
   - `npm run create:component -- "<Name>" --site <site> [--prefix <p>]`
   - `npm run create:page -- "<Name>" --site <site> [--prefix <p>]`
-  - `npm run export:react -- <site|all>` (only when the user asks for a React export)
+  - `npm run mkl -- export:react <site|all>` (only when the user asks for a React export)
   - `dev` and `preview` use port 3000, one Site at a time; agents do not start them unless asked.
 
 ## Maintenance

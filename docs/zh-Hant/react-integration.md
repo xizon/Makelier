@@ -14,17 +14,17 @@
 
 如果只有一個 Site：
 ```bash
-npm run export:react
+npm run mkl -- export:react
 ```
 
 指定 Site：
 ```bash
-npm run export:react -- {your_site_name}
+npm run mkl -- export:react {your_site_name}
 ```
 
 導出全部 Site：
 ```bash
-npm run export:react -- all
+npm run mkl -- export:react all
 ```
 
 
