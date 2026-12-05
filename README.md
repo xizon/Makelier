@@ -16,7 +16,7 @@
 </p>
 
 
-**Build AI-iterable HTML websites with native web tech. Turn components into production-ready WordPress blocks or theme in one click.**
+**Build maintainable, AI-iterable HTML websites with native web technologies. Export to WordPress blocks or themes with one click.**
 
 AI can generate a website in seconds. Keeping it maintainable is the real challenge. Makelier organizes HTML, CSS, and JavaScript into structured source files, so AI-generated sites can keep evolving without starting over.
 
@@ -79,7 +79,8 @@ Makelier includes a built-in AI Agent that reads your component and page indexes
 **Build & Delivery**
 - Visual Content Editor: Customize text and images directly in the browser. Export your edits as a standalone HTML file without modifying your Site source
 - Independent builds per Site with configurable image optimization
-- WordPress Block Plugin export for client projects or commercial distribution
+- Export WordPress Block Plugin for client projects or commercial distribution
+- Export WordPress themes with customizable panels for each page
 - React app export for component reuse in React projects
 - Standalone HTML output ready for CDNs, Nginx, or any static host
 

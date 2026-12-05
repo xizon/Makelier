@@ -17,7 +17,7 @@
 
 
 
-**使用原生 Web 技术构建可由 AI 持续迭代的 HTML 网站，并将组件一键转换为可交付的 WordPress 区块或主题。**
+**使用原生 Web 技术构建易于维护且可通过 AI 进行迭代的 HTML 网站。可一键导出为 WordPress 区块或主题。**
 
 AI 可以在几秒钟内生成一个网站，但真正的挑战在于如何让它保持可维护性。Makelier 将 HTML、CSS 和 JavaScript 组织成结构清晰的源文件，让 AI 生成的网站能够持续迭代，而不必每次都从头开始。
 
@@ -83,6 +83,7 @@ Makelier 内置 AI Agent，可读取组件和页面索引，在你的 Site 中�
 - 视觉内容编辑器：直接在浏览器中自定义文本和图片，并将修改后的内容导出为独立 HTML 文件，不会影响原始 Site 源码
 - 每个 Site 独立构建，并支持配置图片优化
 - 导出 WordPress Block Plugin，可用于客户项目或商业分发
+- 导出 WordPress 主题，并支持各页面的自定义面板
 - 导出 React 应用，方便在 React 项目中复用组件
 - 输出独立 HTML，可部署到 CDN、Nginx 或任何静态托管平台
 
