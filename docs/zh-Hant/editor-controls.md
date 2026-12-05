@@ -7,7 +7,7 @@
 
 | 導出目標 | 命令 | 控件出現的位置 |
 | :--- | :--- | :--- |
-| WordPress 區塊編輯器 | `npm run export:wp -- my-site` | Block 的側邊欄，詳見 [13. 在 WordPress 中使用 Block](./wp-integration.md) |
+| WordPress 區塊編輯器 | `npm run export:wp-blocks -- my-site` | Block 的側邊欄，詳見 [13. 在 WordPress 中使用 Block](./wp-integration.md) |
 | HTML 編輯器 | `npm run export:html-ed -- my-site` | 編輯器的屬性面板，詳見 [視覺內容編輯器](#視覺內容編輯器html-編輯器) |
 
 標籤只是普通注釋，元件在頁面里執行時不受任何影響。

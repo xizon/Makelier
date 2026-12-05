@@ -12,31 +12,31 @@ import type {
 
 import {
     writeBlockJson,
-} from '../export/wordpress/block-json-generator.ts';
+} from '../block-editor/wordpress-meta/block-json-generator.ts';
 
 import {
     writeBlockConfig,
-} from '../export/wordpress/block-config-generator.ts';
+} from '../block-editor/wordpress-meta/block-config-generator.ts';
 
 import {
     writeEditorEntry,
-} from '../export/wordpress/editor-entry-generator.ts';
+} from '../block-editor/wordpress-meta/editor-entry-generator.ts';
 
 import {
     writeViewEntry,
-} from '../export/wordpress/view-entry-generator.ts';
+} from '../block-editor/wordpress-meta/view-entry-generator.ts';
 
 
 import {
     resolvePluginInfo,
-} from '../export/wordpress/plugin-info.ts';
+} from '../block-editor/wordpress-meta/plugin-info.ts';
 
 
 import { CONSOLE_COLORS } from '../utils/const.ts';
 
 import {
     discoverBlockDefinitions,
-} from '../export/shared/block-editor/index.ts';
+} from '../block-editor/index.ts';
 
 const {
     GREEN,

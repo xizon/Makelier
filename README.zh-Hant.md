@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.3.05 alpha-green?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-v1.3.5 alpha-green?style=flat-square" alt="Version" />
 </p>
 
 <p align="center">
@@ -151,7 +151,7 @@ npm run dev     # http://localhost:3000
 | 預覽指定 Site | `npm run preview -- my-site` |
 | 檢查 TypeScript | `npm run typecheck` |
 | 導出 React 應用 | `npm run export:react -- my-site` |
-| 導出 WordPress 外掛 | `npm run export:wp -- my-site` |
+| 導出 WordPress 外掛 | `npm run export:wp-blocks -- my-site` |
 | 導出 HTML 編輯器 | `npm run export:html-ed -- my-site` |
 | 建置所有 Site | `npm run build -- all` |
 | 為所有 Site 導出 React 應用 | `npm run export:react -- all` |
@@ -161,7 +161,7 @@ npm run dev     # http://localhost:3000
 - 每個 Site 的建置產物都會輸出到各自的 `dist/` 目錄。
 - `dev` 和 `preview` 每次僅支援執行一個 Site，不支援 `all`。
 - 兩者默認使用 3000 端口，不要同時執行。
-- `export:wp` 每次僅支援一個 Site（不支援 `all`），外掛輸出到 `dist-wp`。詳見 [13. 在 WordPress 中使用 Block](./docs/zh-Hant/wp-integration.md)。
+- `export:wp-blocks` 每次僅支援一個 Site（不支援 `all`），外掛輸出到 `dist-wp`。詳見 [13. 在 WordPress 中使用 Block](./docs/zh-Hant/wp-integration.md)。
 - `export:html-ed` 會先建置該 Site（加 `--no-build` 可沿用已有的 `dist/`），每次僅支援一個 Site（不支援 `all`），編輯器輸出到 `dist/html-editor`。詳見 [屬性與編輯器控件](./docs/zh-Hant/editor-controls.md)。
 
 ### 1.3 CLI 命令（快速創建）

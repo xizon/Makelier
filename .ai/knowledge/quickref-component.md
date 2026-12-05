@@ -41,7 +41,7 @@ export function Template({ title = 'Gallery', children }: ProductGalleryProps) {
 
 ### Editor controls
 
-Add a `@control` JSDoc tag when a prop needs more than the default control of its type, so `export:wp` and `export:html-ed` give the right control:
+Add a `@control` JSDoc tag when a prop needs more than the default control of its type, so `export:wp-blocks` and `export:html-ed` give the right control:
 
 ```tsx
 interface HeroProps {

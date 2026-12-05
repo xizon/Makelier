@@ -1,0 +1,402 @@
+
+@import "tailwindcss";
+@import "./inspector.css";
+
+:root {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #e5e7eb;
+    background: #111113;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+button {
+    font: inherit;
+}
+
+.ed-workspace {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.ed-sidebar {
+    display: flex;
+    flex: 0 0 280px;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    background: #18181b;
+    border-right: 1px solid #303036;
+}
+
+.ed-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 18px;
+    border-bottom: 1px solid #303036;
+}
+
+.ed-header strong {
+    font-size: 15px;
+    color: #fff;
+}
+
+.ed-header span {
+    font-size: 12px;
+    color: #92929b;
+}
+
+.ed-section {
+    padding: 18px 12px 8px;
+}
+
+.ed-section h2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 6px 10px;
+    color: #92929b;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.ed-section h2 span {
+    color: #71717a;
+}
+
+.ed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ed-page-item,
+.ed-block-item {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    min-width: 0;
+    gap: 8px;
+    padding: 6px 10px;
+    color: #b4b4bd;
+    text-align: left;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px dotted #333;
+    border-left: 2px solid #6366f1;
+    cursor: pointer;
+}
+
+.ed-block-item.is-nested {
+    border-bottom: none;
+    border-left: none;
+}
+
+.ed-page-item {
+    font-size: 13px;
+}
+
+.ed-block-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+}
+
+.ed-page-item:hover,
+.ed-block-item:hover {
+    color: #fff;
+    background: #27272c;
+}
+
+.ed-page-item.is-active,
+.ed-block-item.is-active {
+    color: #fff;
+    background: #30303a;
+}
+
+.ed-block-name {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.ed-block-id {
+    color: #777782;
+    font-size: 10px;
+    display: none;
+}
+
+.ed-empty {
+    padding: 8px 10px;
+    color: #777782;
+    font-size: 12px;
+}
+
+.ed-preview {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: #222226;
+}
+
+.ed-preview-toolbar {
+    display: flex;
+    flex: 0 0 48px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    color: #a1a1aa;
+    font-size: 12px;
+    border-bottom: 1px solid #303036;
+}
+
+.ed-preview-frame {
+    flex: 1;
+    width: 100%;
+    min-height: 0;
+    background: #fff;
+    border: 0;
+}
+
+.ed-state {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #a1a1aa;
+    background: #18181b;
+    font-size: 13px;
+}
+
+.ed-state h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 18px;
+}
+
+.ed-state p {
+    margin: 0;
+}
+
+
+.ed-page-switcher {
+    padding: 12px 16px;
+}
+
+.ed-page-select {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid var(--ed-border);
+    border-radius: 6px;
+    background: var(--ed-surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Toolbar: status message and Save as button */
+
+.ed-preview-toolbar {
+    gap: 12px;
+}
+
+.ed-status {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ed-status.is-ok {
+    color: #4ade80;
+}
+
+.ed-status.is-error {
+    color: #f87171;
+}
+
+.ed-button {
+    flex: 0 0 auto;
+    height: 30px;
+    padding: 0 14px;
+    color: #fff;
+    font-size: 12px;
+    background: #6366f1;
+    border: 0;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.ed-button:hover:not(:disabled) {
+    background: #4f46e5;
+}
+
+.ed-button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+/* Blocks with unsaved edits */
+
+.ed-block-item.is-edited .ed-block-name::after {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 6px;
+    vertical-align: middle;
+    background: #6366f1;
+    border-radius: 50%;
+    content: "";
+}
+
+
+.ed-button.is-secondary {
+    color: #d4d4d8;
+    background: #2f2f36;
+}
+
+.ed-button.is-secondary:hover:not(:disabled) {
+    background: #3a3a43;
+}
+
+
+/* Session menu */
+
+.ed-menu {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.ed-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+}
+
+.ed-menu > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ed-menu > summary::after {
+    width: 0;
+    height: 0;
+    border-top: 4px solid currentColor;
+    border-right: 4px solid transparent;
+    border-left: 4px solid transparent;
+    content: "";
+}
+
+.ed-menu-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    min-width: 170px;
+    padding: 4px;
+    background: #222226;
+    border: 1px solid #3b3b43;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / .45);
+}
+
+.ed-menu-list button {
+    padding: 8px 10px;
+    color: #e5e7eb;
+    font: inherit;
+    font-size: 12px;
+    text-align: left;
+    background: none;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.ed-menu-list button:hover {
+    background: #2f2f36;
+}
+
+.ed-menu-list button.is-danger {
+    color: #f87171;
+}
+
+.ed-badge {
+    min-width: 18px;
+    padding: 1px 6px;
+    color: #fff;
+    font-size: 10px;
+    line-height: 16px;
+    text-align: center;
+    background: #6366f1;
+    border-radius: 999px;
+}
+
+/* Nested Blocks are indented under their container */
+
+.ed-block-item {
+    --depth: 0;
+
+    padding-left: calc(12px + var(--depth) * 16px);
+}
+
+.ed-block-item.is-nested {
+    position: relative;
+}
+
+.ed-block-item.is-nested::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(12px + (var(--depth) - 1) * 16px + 4px);
+    width: 1px;
+    background: #34343b;
+    content: "";
+}
+
+.ed-block-item.is-nested .ed-block-name {
+    font-size: 12px;
+    opacity: .9;
+}
+
+/* Toolbar: the path on the left, the actions grouped on the right */
+
+.ed-preview-toolbar {
+    justify-content: flex-start;
+}
+
+.ed-preview-toolbar > span:first-child {
+    margin-right: auto;
+}
+
+.ed-status {
+    margin-right: auto;
+}

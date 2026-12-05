@@ -15,7 +15,7 @@ Site 里的元件可以導出為 WordPress Gutenberg 外掛，在區塊編輯器
 
 指定 Site：
 ```bash
-npm run export:wp -- my-site
+npm run export:wp-blocks -- my-site
 ```
 
 ## 13.2 在 WordPress 中使用

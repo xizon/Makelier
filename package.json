@@ -1,6 +1,6 @@
 {
     "name": "makelier",
-    "version": "1.3.05",
+    "version": "1.3.5",
     "type": "module",
     "engines": {
         "node": ">=22.12.0"
@@ -10,11 +10,12 @@
     ],
     "scripts": {
         "test:core": "vitest run --config vitest.config.ts",
+        "test:plugin": "vitest run --config vitest.config.ts plugins/",
         "dev": "tsx core/cli/index.ts dev",
         "build": "tsx core/cli/index.ts build",
         "preview": "tsx core/cli/index.ts preview",
         "export:react": "tsx core/cli/index.ts export:react",
-        "export:wp": "tsx core/cli/index.ts export:wp",
+        "export:wp-blocks": "tsx core/cli/index.ts export:wp-blocks",
         "export:html-ed": "tsx core/cli/index.ts export:html-ed",
         "export:wp-theme": "tsx core/cli/index.ts export:wp-theme",
         "typecheck": "tsc --noEmit",
@@ -24,7 +25,7 @@
         "create:site": "tsx core/auto-cli/create/site.ts",
         "tmpl:build": "tsx tools/template-releases/scripts/build.ts",
         "tmpl:publish": "tsx tools/template-releases/scripts/publish.ts",
-        "build:wp-editor": "tsx core/export/wordpress/build-editor.ts",
+        "build:wp-editor": "tsx plugins/wp-blocks/build-editor.ts",
         "check:ai": "node tools/ai/check-ai.mjs"
         
     },

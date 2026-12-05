@@ -15,7 +15,7 @@ Site 里的组件可以导出为 WordPress Gutenberg 插件，在区块编辑器
 
 指定 Site：
 ```bash
-npm run export:wp -- my-site
+npm run export:wp-blocks -- my-site
 ```
 
 ## 13.2 在 WordPress 中使用

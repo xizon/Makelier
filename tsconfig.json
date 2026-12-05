@@ -21,6 +21,10 @@
   },
   "include": [
     "core",
+    "plugins",
     "vite.config.ts"
+  ],
+  "exclude": [
+    "plugins/*/__tests__"
   ]
 }

@@ -7,7 +7,7 @@ Each prop of a component's `Template` becomes an editable field when the Site is
 
 | Target | Command | Where the controls appear |
 | :--- | :--- | :--- |
-| WordPress block editor | `npm run export:wp -- my-site` | The block's sidebar. See [13. Using Blocks in WordPress](./wp-integration.md) |
+| WordPress block editor | `npm run export:wp-blocks -- my-site` | The block's sidebar. See [13. Using Blocks in WordPress](./wp-integration.md) |
 | HTML Editor | `npm run export:html-ed -- my-site` | The editor's inspector panel. See [Visual Content Editor](#visual-content-editor-html-editor) |
 
 The tags are plain comments: they have no effect when the component runs in a page.

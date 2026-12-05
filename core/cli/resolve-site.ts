@@ -3,9 +3,6 @@ import {
     CliCommand
 } from '../utils/types.ts';
 
-
-const ALL_SUPPORTED_COMMANDS: CliCommand[] = ["build", "export:react"];
-
 const colors = {
     cyan: "\x1b[96m",
     green: "\x1b[92m",
@@ -32,9 +29,11 @@ export function resolveSites(
     command: CliCommand,
     argument: string | undefined,
     sites: DiscoveredSite[],
+    /** Whether the command accepts "all" (Core: build; plugins: `allowAll`). */
+    allowAll = false,
 ): DiscoveredSite[] {
     if (argument === "all") {
-        if (!ALL_SUPPORTED_COMMANDS.includes(command)) {
+        if (!allowAll) {
             throw new Error(`[Makelier] "${command} all" is not supported.`);
         }
         return sites;
@@ -57,6 +56,6 @@ export function resolveSites(
         `${printAvailableSites(sites)}\n\n` +
         `Examples:\n` +
         `  npm run ${command} -- ${sites[0].name}` +
-        (ALL_SUPPORTED_COMMANDS.includes(command) ? `\n  npm run ${command} -- all` : ""),
+        (allowAll ? `\n  npm run ${command} -- all` : ""),
     );
 }

@@ -1,0 +1,22 @@
+{
+  "$schema": "../plugin.schema.json",
+  "id": "react",
+  "name": "React Exporter",
+  "version": "0.1.0",
+  "kind": "exporter",
+  "description": "Export Site components and pages as a standalone React app.",
+  "entry": "./index.ts",
+  "cli": {
+    "entry": "./cli.ts",
+    "commands": [
+      {
+        "name": "export:react",
+        "summary": "Export a Site as a standalone React app",
+        "allowAll": true
+      }
+    ]
+  },
+  "compat": {
+    "makelier": ">=1.3.5"
+  }
+}

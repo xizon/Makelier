@@ -1,0 +1,28 @@
+{
+  "$schema": "../plugin.schema.json",
+  "id": "html-ed",
+  "name": "HTML Editor Exporter",
+  "version": "0.1.0",
+  "kind": "exporter",
+  "description": "Export a built Site together with a standalone visual HTML Editor.",
+  "entry": "./index.ts",
+  "cli": {
+    "entry": "./cli.ts",
+    "commands": [
+      {
+        "name": "export:html-ed",
+        "summary": "Export a Site with the standalone HTML Editor",
+        "allowAll": false,
+        "options": [
+          {
+            "flags": "--no-build",
+            "description": "Reuse the existing dist/ instead of building first"
+          }
+        ]
+      }
+    ]
+  },
+  "compat": {
+    "makelier": ">=1.3.5"
+  }
+}

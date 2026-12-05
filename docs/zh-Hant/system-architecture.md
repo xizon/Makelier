@@ -38,6 +38,7 @@ Makelier/
 ├── vite.config.ts                     # VITE 建置設定
 ├── makelier.config.ts                 # 系統功能設定（如：圖片自適應/壓縮產生等，默認禁用）
 ├── core/                              # 系統核心工具鏈
+├── plugins/                           # 系統外掛
 ├── tools/ 
 ├── sites/                             # 獨立 Site 集合
 │   ├── {your_site_name}/

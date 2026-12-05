@@ -259,19 +259,22 @@ export interface DiscoveredSite {
     configPath: string;
 }
 
-export type CliCommand = 
-"dev" 
-| "build" 
-| "preview" 
-| "export:react" 
-| "export:wp"
-| 'export:html-ed'
-| 'export:wp-theme'
-; 
+/**
+ * Core commands are fixed; every `export:*` command is contributed by a
+ * plugin found in `plugins/` (see core/plugin-loader).
+ */
+export type CliCommand =
+    | "dev"
+    | "build"
+    | "preview"
+    | `export:${string}`;
 
 export interface ParsedArgs {
     positional: string[];
+    /** Every `--name` / `--name=value` seen. */
     flags: Set<string>;
+    /** Values of `--name=value` flags. */
+    values: Map<string, string>;
 }
 
 // ============================================================================

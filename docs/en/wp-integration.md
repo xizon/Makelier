@@ -14,7 +14,7 @@ Components in a Site can be exported as a WordPress Gutenberg plugin and used as
 
 Specify a Site:
 ```bash
-npm run export:wp -- my-site
+npm run export:wp-blocks -- my-site
 ```
 
 ## 13.2 Use in WordPress

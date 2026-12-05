@@ -8,7 +8,7 @@
 
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.3.05 alpha-green?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-v1.3.5 alpha-green?style=flat-square" alt="Version" />
 </p>
 
 <p align="center">
@@ -152,7 +152,7 @@ All sites are located in `sites/`, with each subdirectory representing an indepe
 | Preview a site | `npm run preview -- my-site` |
 | Check TypeScript | `npm run typecheck` |
 | Export a React app | `npm run export:react -- my-site` |
-| Export a WordPress plugin | `npm run export:wp -- my-site` |
+| Export a WordPress plugin | `npm run export:wp-blocks -- my-site` |
 | Export an HTML Editor | `npm run export:html-ed -- my-site` |
 | Build all sites | `npm run build -- all` |
 | Export React apps for all sites | `npm run export:react -- all` |
@@ -162,7 +162,7 @@ All sites are located in `sites/`, with each subdirectory representing an indepe
 - Each site outputs to its own `dist/` directory.
 - `dev` and `preview` support only one site at a time and do not support `all`.
 - Both use port 3000 by default. Do not run them simultaneously.
-- `export:wp` supports one Site at a time (not `all`) and writes the plugin to `dist-wp`. See [13. Using Blocks in WordPress](./docs/en/wp-integration.md).
+- `export:wp-blocks` supports one Site at a time (not `all`) and writes the plugin to `dist-wp`. See [13. Using Blocks in WordPress](./docs/en/wp-integration.md).
 - `export:html-ed` builds the Site first (add `--no-build` to reuse the existing `dist/`), supports one Site at a time (not `all`), and writes the Editor to `dist/html-editor`. See [Props and Editor Controls](./docs/en/editor-controls.md).
 
 ### 1.3 CLI Commands (Quick Setup)

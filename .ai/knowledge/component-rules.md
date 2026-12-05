@@ -46,7 +46,7 @@ For complete styling, prefix, naming, escaping, and isolation rules, see **[styl
 
 ### Editor controls (prop annotations)
 
-When a Site is exported with `export:wp` (WordPress) or `export:html-ed` (HTML Editor), each `Template` prop becomes an editable field, and its control comes from the TypeScript type (`string` → text field, `number` → number field, `boolean` → toggle, literal union → select). A type cannot say everything, so the prop can carry a `@control` JSDoc tag: `/** @control <tag> [key=value ...] */`.
+When a Site is exported with `export:wp-blocks` (WordPress) or `export:html-ed` (HTML Editor), each `Template` prop becomes an editable field, and its control comes from the TypeScript type (`string` → text field, `number` → number field, `boolean` → toggle, literal union → select). A type cannot say everything, so the prop can carry a `@control` JSDoc tag: `/** @control <tag> [key=value ...] */`.
 
 ```tsx
 type Props = {

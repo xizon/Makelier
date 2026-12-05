@@ -39,6 +39,7 @@ Makelier/
 ├── vite.config.ts                     # Vite build configuration
 ├── makelier.config.ts                 # Application configuration (e.g., image resizing/compression, disabled by default)
 ├── core/                              # Core engine
+├── plugins/                           # System plugins
 ├── tools/                  
 ├── sites/                             # Independent Site collection
 │   ├── {your_site_name}/

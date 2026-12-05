@@ -2,8 +2,9 @@
 
 
 
-#### = 1.3.05-alpha (December 4, 2026) =
+#### = 1.3.5-alpha (December 5, 2026) =
 
+*  core: Exporter plugin system. Every `export:*` command now lives in the project-root `plugins/` folder and is registered automatically from its `makelier.plugin.json`; the CLI no longer hard-codes any export command.
 *  core: WordPress block theme export. New command `npm run export:wp-theme -- [site] [--no-build]`. Output goes to `sites/<site>/dist-wp-theme/<slug>/`.
 *  core: HTML Editor: mini HTML editor (new)
 *  core: Customizer: TinyMCE for `html` props.
