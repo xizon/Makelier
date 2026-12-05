@@ -6,7 +6,7 @@ npx vitest run tests/wordpress/html-editor.test.ts
 
 import { describe, expect, it } from 'vitest';
 
-import { sanitizeHtml } from '../../core/export/wordpress/editor-controls/html-editor.ts';
+import { sanitizeHtml } from '../../core/block-editor/html-sanitize.ts';
 
 describe('sanitizeHtml', () => {
     it('keeps normal formatting untouched', () => {

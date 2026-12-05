@@ -18,7 +18,7 @@ import {
 import {
     generateBlockJson,
     writeBlockJson,
-} from '../../core/export/wordpress/block-json-generator.ts';
+} from '../../core/block-editor/wordpress-meta/block-json-generator.ts';
 
 import {
     GENERATED_META,

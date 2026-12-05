@@ -13,7 +13,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
     generateBlockConfig,
     writeBlockConfig,
-} from '../../core/export/wordpress/block-config-generator.ts';
+} from '../../core/block-editor/wordpress-meta/block-config-generator.ts';
 
 import type {
     BlockConfig,

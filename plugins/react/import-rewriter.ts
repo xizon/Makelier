@@ -11,11 +11,6 @@ dist-react/
     └── logo/
         └── index.tsx
 
-
------------
-
-import Logo from '@/site/product-elegant/components/logo'; ===>   import Logo from '../../core/export/product-elegant/logo';
-import Button from '@/components/button';  ===>    import Button from '../../core/export/button';
 */
 
 import path from 'node:path';
