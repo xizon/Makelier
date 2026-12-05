@@ -105,9 +105,10 @@ Makelier includes a built-in AI Agent that reads your component and page indexes
 - [14. Makelier Configuration](./docs/en/sys-configuration.md)
 - [15. Browser & Device Support](#15-browser--device-support)
 - [16. Contributing](#16-contributing)
-- [17. Development Environment](#17-development-environment)
-- [18. Support & Acknowledgements](#18-support--acknowledgements)
-- [19. License](#19-license)
+- [17. Plugins](#17-plugins)
+- [18. Development Environment](#18-development-environment)
+- [19. Support & Acknowledgements](#19-support--acknowledgements)
+- [20. License](#20-license)
 
 
 ## 1. Quick Start
@@ -238,7 +239,7 @@ Makelier/
 
 ## 16. Contributing
 
-### 16.1 Share Your Creations
+**Share Your Creations**
 
 We welcome Sites created and shared by the community! To contribute yours, submit a Pull Request that adds a new Site (`sites/{your-site-name}/`).
 
@@ -254,12 +255,12 @@ We welcome Sites created and shared by the community! To contribute yours, submi
 - [ ] All dependencies are declared in the corresponding Site's `package.json`.
 - [ ] Generated files (`dist/`, `index.json` files, `tsconfig.json`) are excluded.
 
-### 16.2 [Creating Plugins](./docs/en/plugins.md)
+## 17. Plugins
 
-Add your own `mkl` commands, such as a custom exporter, by dropping a folder into `plugins/`. See [Exporter plugins](./docs/en/plugins.md).
+Add your own `mkl` commands, such as a custom exporter, by dropping a folder into `plugins/`. See [Plugin Manual](./docs/en/plugins.md).
 
 
-## 17. Development Environment
+## 18. Development Environment
 
 - [Tailwind CSS](https://tailwindcss.com/) **4.x.x+**
 - [Vite](https://vite.dev/) **8.x.x+**
@@ -267,7 +268,7 @@ Add your own `mkl` commands, such as a custom exporter, by dropping a folder int
 - [Preact](https://preactjs.com/) **11.x.x+** (Not included in the generated output or browser runtime.)
 
 
-## 18. Support & Acknowledgements
+## 19. Support & Acknowledgements
 
 Makelier is an open-source project dedicated to bringing an engineering-driven approach to the development of purely static, creative, and interactive websites. It aims to make website template creation, customization, reuse, sharing, and delivery simpler and more efficient — bringing static website development back to the joy of creation.
 
@@ -278,6 +279,6 @@ If you find this project useful, your support will be a great motivation for us 
 Thank you!
 
 
-## 19. License
+## 20. License
 
 Licensed under the [MIT License](https://opensource.org/licenses/MIT).

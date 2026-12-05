@@ -109,9 +109,10 @@ Makelier 内置 AI Agent，可读取组件和页面索引，在你的 Site 中�
 - [14. Makelier 配置](./docs/zh-CN/sys-configuration.md)
 - [15. 浏览器与设备兼容性](#15-浏览器与设备兼容性)
 - [16. 参与贡献](#16-参与贡献)
-- [17. 开发环境](#17-开发环境)
-- [18. 支持与感谢](#18-支持与感谢)
-- [19. 许可证](#19-许可证)
+- [17. 插件](#17-插件)
+- [18. 开发环境](#18-开发环境)
+- [19. 支持与感谢](#19-支持与感谢)
+- [20. 许可证](#20-许可证)
 
 ## 1. 快速开始
 
@@ -241,7 +242,7 @@ Makelier/
 
 ## 16. 参与贡献
 
-### 16.1 分享你的创作
+**分享你的创作**
 
 我们欢迎社区开发者创建并分享自己的 Site！如果你希望贡献自己的创作，请提交 Pull Request 新增一个 Site（`sites/{your-site-name}/`）。
 
@@ -257,12 +258,12 @@ Makelier/
 - [ ] 所有依赖均声明在对应 Site 的 `package.json` 中。
 - [ ] 不提交生成文件（`dist/`、`index.json` 文件、`tsconfig.json`）。
 
-### 16.2 [创建插件](./docs/zh-CN/plugins.md)
+## 17. 插件
 
-把一个文件夹放进 `plugins/`，即可添加你自己的 `mkl` 命令（例如自定义导出器）。详见 [导出插件](./docs/zh-CN/plugins.md)。
+把一个文件夹放进 `plugins/`，即可添加你自己的 `mkl` 命令（例如自定义导出器）。详见 [插件手册](./docs/zh-CN/plugins.md)。
 
 
-## 17. 开发环境
+## 18. 开发环境
 
 - [Tailwind CSS](https://tailwindcss.com/) **4.x.x+**
 - [Vite](https://vite.dev/) **8.x.x+**
@@ -270,7 +271,7 @@ Makelier/
 - [Preact](https://preactjs.com/) **11.x.x+** （不包含在最终产物或浏览器运行时中。）
 
 
-## 18. 支持与感谢
+## 19. 支持与感谢
 
 Makelier 是一个开源项目，致力于将纯静态创意交互网站的开发流程工程化，让网站模板的创建、定制、复用、分享与交付变得更加简单高效，让静态网站开发回归创作本身。
 
@@ -282,7 +283,7 @@ Makelier 是一个开源项目，致力于将纯静态创意交互网站的开�
 
 **感谢你对 Makelier 的关注与支持！**
 
-## 19. 许可证
+## 20. 许可证
 
 Licensed under the [MIT](https://opensource.org/licenses/MIT).
 
