@@ -80,6 +80,10 @@ export default function SamplePage() {
 ```
 
 
+
+> **WordPress 主題範本**：要把頁面匯出為 `single`、`archive`、`404`、頁首頁尾等 WordPress 範本，請看 [語意化 Slot](./slots.md)。
+
+
 **4. 填寫資訊 `manifest.json`**
 
 每個頁面通過自己的 `manifest.json` 設定頁面資訊、輸出檔案名和 SEO 資訊。

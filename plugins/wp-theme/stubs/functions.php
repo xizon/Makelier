@@ -16,7 +16,9 @@ define( '__CONST___DIR', get_template_directory() );
 define( '__CONST___URI', get_template_directory_uri() );
 
 require_once __CONST___DIR . '/inc/pages.php';
+require_once __CONST___DIR . '/inc/semantic-pages.php';
 require_once __CONST___DIR . '/inc/content.php';
 require_once __CONST___DIR . '/inc/setup.php';
 require_once __CONST___DIR . '/inc/assets.php';
+require_once __CONST___DIR . '/inc/semantic.php';
 require_once __CONST___DIR . '/inc/customizer.php';

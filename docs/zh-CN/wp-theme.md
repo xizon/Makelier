@@ -30,3 +30,7 @@
 
 导出的页面内容使用 Makelier 自带的 HTML 格式化器（与 Site 构建相同）格式化，便于阅读和 diff。
 如需关闭，在 `makelier.config.ts` 中设置 `build.html.beautify: false`。
+
+## 模板与模板部件（data-slot）
+
+带 `data-slot` 的页面（文章页、归档页、404、页头页脚等）会被编译为 `templates/` 和 `parts/`，见 [语义化 Slot](./slots.md)。

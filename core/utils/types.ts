@@ -26,11 +26,13 @@
 14. Export: React app
 15. Export: WordPress plugin
 16. Export: HTML Editor
+17. Semantic HTML
 */
 
 import type { Project, SourceFile } from 'ts-morph';
 import type { DefaultTreeAdapterMap } from 'parse5';
 import type { registerBlockType } from '@wordpress/blocks';
+
 
 // ============================================================================
 // 1. System configuration (sys.config)
@@ -473,6 +475,8 @@ export interface ResolvedFormatHtmlOptions {
 
 // Parse5 AST node types.
 export type HtmlNode = DefaultTreeAdapterMap['node'];
+
+export type HtmlElement = DefaultTreeAdapterMap['element'];
 
 export type HtmlDocument = DefaultTreeAdapterMap['document'];
 
@@ -1313,6 +1317,12 @@ export interface ThemePageMeta {
 /** What the theme needs to know about one page (written to inc/pages.php). */
 export interface ThemePage {
     slug: string;
+
+    /** Slug of the WordPress page (differs from `slug` for "page-<slug>" folders). */
+    wpSlug: string;
+
+    /** Template file of the page, relative to the theme ("templates/page-about.html"). */
+    template: string;
     title: string;
     file: string;
     front: boolean;
@@ -1320,4 +1330,233 @@ export interface ThemePage {
     css: string[];
     js: string[];
     meta: ThemePageMeta[];
+}
+
+
+// ============================================================================
+// 17. Semantic HTML
+// ============================================================================
+
+export interface ParsedSlot {
+    name: string;
+    args: Record<string, string | true>;
+}
+
+// ---- Routes ----
+
+export interface RouteEntry {
+    /** Output file, relative to the theme: "templates/page-{slug}.html". */
+    template: string;
+
+    /** The page is the static front page (WordPress: front-page). */
+    front?: boolean;
+}
+
+/** `pages/` folder name pattern → route. Keys may end in `-{slug}`. */
+export type RouteTable = Record<string, RouteEntry>;
+
+export interface RouteMatch {
+    /** The key of the table that matched, e.g. "page-{slug}". */
+    key: string;
+
+    /** The `{slug}` part of the page name ("" for fixed keys). */
+    slug: string;
+
+    /** Resolved output file, e.g. "templates/page-home.html". */
+    template: string;
+
+    /** "templates" or "parts", from the first folder of `template`. */
+    kind: 'template' | 'part';
+
+    /** Template / part name without folder and extension. */
+    name: string;
+
+    front: boolean;
+}
+
+// ---- Slots -----
+
+export type ArgType = 'string' | 'number' | 'boolean';
+
+export interface ArgSpec {
+    type: ArgType;
+
+    /** Allowed values (string args). */
+    values?: string[];
+
+    /** Allowed shape (string args), e.g. "^grid-\\d+$". */
+    pattern?: string;
+
+    /**
+     * The argument is part of the shared vocabulary but this target cannot
+     * honour it. It is accepted, and a yellow warning says why.
+     */
+    unsupported?: string;
+}
+
+export interface SlotSpec {
+    args?: Record<string, ArgSpec>;
+
+    /** Only valid inside these scopes (default: everywhere). */
+    scopes?: string[];
+
+    /** A loop (`posts`): its pagination can live outside of it. */
+    loop?: boolean;
+
+    /** A pagination: it belongs to a loop. */
+    bindsToLoop?: boolean;
+}
+
+export type SlotArgs = Record<string, string | true>;
+
+export interface SlotContext {
+    slot: ParsedSlot;
+    el: HtmlElement;
+    tag: string;
+
+    /** `post`, `comment`, `page`, ... Decides what `author` or `date` mean. */
+    scope: string;
+
+    route: RouteMatch;
+    source: string;
+
+    /** Typed argument access. Unknown arguments were already rejected. */
+    str(name: string, fallback?: string): string | undefined;
+    num(name: string, fallback?: number): number | undefined;
+    bool(name: string, fallback?: boolean): boolean;
+    has(name: string): boolean;
+
+    classes: string[];
+    id: string | undefined;
+    attr(name: string): string | undefined;
+
+    /** Compile the children of this element (static parts and nested slots). */
+    children(scope?: string): string;
+
+    /** Compile the children of another element. */
+    childrenOf(el: HtmlElement, scope?: string): string;
+
+    /** Compile one element on its own (slot, structural or static). */
+    compileElement(el: HtmlElement, scope?: string): string;
+
+    /** Static text directly inside the element (no nested element text). */
+    ownText(): string;
+
+    /** Descendant elements that carry the slot `name`. */
+    find(name: string): HtmlElement[];
+
+    /** First descendant with slot `name`, else the first with one of `fallbackTags`. */
+    findItem(name: string, fallbackTags: string[]): HtmlElement | null;
+
+    /** Replace `el` by `markup()` wherever it is compiled below this slot. */
+    override(el: HtmlElement, markup: () => string): void;
+
+    /** Skip an element (a repeated item, a hoisted form). */
+    consume(el: HtmlElement): void;
+
+    /** Position of this loop among the loops of the page (unique query ids). */
+    loopIndex: number;
+
+    /** The loop's pagination lives outside of it, and a wrapper encloses both. */
+    wrappedByLoop: boolean;
+
+    /** This element sits inside a `permalink` that makes it a link. */
+    linked: boolean;
+
+    /** Make a child element a link (`permalink` around a title / image). */
+    link(el: HtmlElement): void;
+
+    /** Standalone `pagination` slots bound to this loop. */
+    paginations: HtmlElement[];
+
+    /** For a pagination: the slot name of the loop it belongs to. */
+    loopName: string | null;
+
+    /** Slot names seen in the page (e.g. "pagination" bound elsewhere). */
+    usedSlots: Set<string>;
+
+    /** Pass a fact to the exporter (e.g. posts per page of the main query). */
+    report(key: string, value: unknown): void;
+
+    warn(message: string): void;
+    fail(message: string): never;
+}
+
+export type SlotFn = (ctx: SlotContext) => string;
+
+export interface SlotDefinition {
+    spec: SlotSpec;
+    run: SlotFn;
+}
+
+// ---- Target ----
+
+/**
+ * One export target (WordPress, Shopify, ...). The engine knows nothing about
+ * blocks or Liquid: everything target specific is in here.
+ */
+export interface SlotTarget {
+    id: string;
+
+    /** Name of the `data-slot` attribute. */
+    slotAttribute: string;
+
+    /** Name of the map file in the Site root, e.g. "wp-theme-map.config.json". */
+    mapFile: string;
+
+    /** The default route table (the target's `routes.json`). */
+    routes: RouteTable;
+
+    /** Slot name → function. A missing name is a compile error. */
+    slots: Record<string, SlotDefinition>;
+
+    /** Static markup, as it is written in the template. */
+    wrapStatic(html: string): string;
+
+    /**
+     * An element that holds slots but is no slot itself. It keeps its tag and
+     * classes, and the compiled children go inside.
+     */
+    structural(el: HtmlElement, inner: string, ctx: StructuralContext): string;
+
+    /** Names of the shared parts wrapped around templates, in order. */
+    autoParts: { before: string; after: string };
+
+    /** Wrap a range of siblings in the loop's context (WordPress: wp:query). */
+    wrapLoop(loop: SlotContext, inner: string): string;
+
+    /** Reference to a part: `<!-- wp:template-part ... /-->`. */
+    partReference(name: string, route: RouteMatch): string;
+}
+
+export interface StructuralContext {
+    classes: string[];
+    id: string | undefined;
+    warn(message: string): void;
+}
+
+export interface CompileOptions {
+    target: SlotTarget;
+    route: RouteMatch;
+
+    /** For messages: the page the HTML comes from. */
+    source: string;
+
+    /** Wrap templates in the shared header and footer parts (default true). */
+    autoParts?: boolean;
+
+    onWarning?: (message: string) => void;
+
+    /** Override the slot attribute (map file `$slotAttribute`). */
+    slotAttribute?: string;
+}
+
+export interface CompileResult {
+    markup: string;
+
+    /** Slot names used, for reports and tests. */
+    slots: string[];
+
+    /** Facts the slots reported with `ctx.report()`. */
+    reports: Record<string, unknown>;
 }

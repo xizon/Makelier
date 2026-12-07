@@ -37,6 +37,7 @@ Principles:
 | `knowledge/site-rules.md` | Access scope, `site.json`, Tailwind prefix summary & pointer, `site.html`, External dependencies, cross-Site reuse pointer |
 | `knowledge/component-rules.md` | The six component files, **authoring forms (full three-layer default, lighter forms when requested)**, controller cleanup, component-specific styling highlights, manifest fields, `examples.md` documentation rules, checklist |
 | `knowledge/page-rules.md` | The three page files, the single `index.tsx` entry and its required structure, page-specific styling highlights, manifest and SEO fields (`bodyClass`, no `entry`), checklist |
+| `knowledge/wp-theme-slots.md` | WordPress theme templates from `data-slot`: folder → template table, authoring rules. Mirror changes in `docs/*/slots.md` and keep the slot list there in sync with `core/engines/semantic-html/targets/wp/slots.ts` |
 | `knowledge/cli.md` | Build, typecheck and create commands, single vs multi-Site usage, failure handling |
 | `skills/find-component/` | Find reusable components (indexes only), locally then across Sites |
 | `skills/reuse-cross-site/` | Use another Site's component or asset through `@/site/` |

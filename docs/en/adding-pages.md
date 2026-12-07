@@ -78,6 +78,8 @@ export default function SamplePage() {
 }
 ```
 
+> **WordPress theme templates**: to export a page as `single`, `archive`, `404`, header or footer, see [Semantic slots](./slots.md).
+
 
 **4. Add information `manifest.json`**
 
@@ -152,3 +154,4 @@ Use relative links directly. The path is the target page's output file name (`ma
 
 
 [🏠 Back to Main README](../../README.md#table-of-contents)
+

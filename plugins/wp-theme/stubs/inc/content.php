@@ -79,10 +79,11 @@ function __PFX___page_url( $slug ) {
 	if ( isset( $pages[ $slug ] ) && $pages[ $slug ]['front'] ) {
 		$url = home_url( '/' );
 	} else {
-		$page = get_page_by_path( $slug );
-		$url  = ( $page && 'publish' === $page->post_status )
+		$wp_slug = isset( $pages[ $slug ] ) ? $pages[ $slug ]['wp_slug'] : $slug;
+		$page    = get_page_by_path( $wp_slug );
+		$url     = ( $page && 'publish' === $page->post_status )
 			? get_permalink( $page )
-			: home_url( '/' . $slug . '/' );
+			: home_url( '/' . $wp_slug . '/' );
 	}
 
 	$cache[ $slug ] = $url;
@@ -214,8 +215,13 @@ function __PFX___current_page_slug() {
 	if ( is_page() ) {
 		$post = get_queried_object();
 
-		if ( $post instanceof WP_Post && isset( $pages[ $post->post_name ] ) ) {
-			return $post->post_name;
+		if ( $post instanceof WP_Post ) {
+			// An exported page whose folder is "page-<slug>" is the WordPress page "<slug>".
+			foreach ( $pages as $slug => $page ) {
+				if ( $page['wp_slug'] === $post->post_name ) {
+					return $slug;
+				}
+			}
 		}
 	}
 

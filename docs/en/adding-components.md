@@ -120,6 +120,10 @@ export function Template({
 
 > Exporting to WordPress or the HTML Editor? A prop (an image URL, a color, a number range ...) can pick its editor control with a JSDoc tag such as `/** @control image */`. See [Props and Editor Controls](./editor-controls.md).
 
+
+> **WordPress theme templates**: `template.tsx` may use `data-slot`; see [Semantic slots](./slots.md).
+
+
 **4. Write the interaction `controller.ts`**
 
 Only handle interaction inside the component's root node, and return a cleanup function that undoes every listener, animation, and observer you created:

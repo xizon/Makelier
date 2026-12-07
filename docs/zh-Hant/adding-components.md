@@ -120,6 +120,10 @@ export function Template({
 
 > 需要導出到 WordPress 或 HTML 編輯器？prop（圖片地址、顏色、數值範圍等）可以用 `/** @control image */` 這樣的 JSDoc 標籤指定編輯器控件，詳見 [屬性與編輯器控件](./editor-controls.md)。
 
+
+> **WordPress 主題範本**：元件的 `template.tsx` 裡可以使用 `data-slot`，規則見 [語意化 Slot](./slots.md)。
+
+
 **4. 編寫互動 `controller.ts`**
 
 只處理該元件根節點內的互動，並返回清除函數，撤銷所有創建的監聽器、動畫和觀察者：

@@ -43,3 +43,7 @@ export from the theme's PHP files.
 The exported page bodies are formatted with Makelier's own HTML formatter (the same one as the Site
 build), so they are readable and diff-friendly. Turn it off with `build.html.beautify: false` in
 `makelier.config.ts`.
+
+## Templates and parts (data-slot)
+
+Pages with `data-slot` (single, archive, 404, header, footer, ...) are compiled to `templates/` and `parts/`; see [Semantic slots](./slots.md).

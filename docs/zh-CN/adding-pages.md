@@ -79,6 +79,8 @@ export default function SamplePage() {
 }
 ```
 
+> **WordPress 主题模板**：要把页面导出为 `single`、`archive`、`404`、页头页脚等 WordPress 模板，请看 [语义化 Slot](./slots.md)。
+
 
 **4. 填写信息 `manifest.json`**
 
@@ -154,3 +156,4 @@ export default function SamplePage() {
 
 
 [🏠 返回项目主文档](../../README.zh-CN.md#table-of-contents)
+

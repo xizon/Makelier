@@ -120,6 +120,9 @@ export function Template({
 
 > 需要导出到 WordPress 或 HTML 编辑器？prop（图片地址、颜色、数值范围等）可以用 `/** @control image */` 这样的 JSDoc 标签指定编辑器控件，详见 [属性与编辑器控件](./editor-controls.md)。
 
+> **WordPress 主题模板**：组件的 `template.tsx` 里可以使用 `data-slot`，规则见 [语义化 Slot](./slots.md)。
+
+
 **4. 编写交互 `controller.ts`**
 
 只处理该组件根节点内的交互，并返回清理函数，撤销所有创建的监听器、动画和观察者：
@@ -390,3 +393,4 @@ export function Template({ text = 'New' }: { text?: string }) {
 
 
 [🏠 返回项目主文档](../../README.zh-CN.md#table-of-contents)
+

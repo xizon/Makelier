@@ -1,6 +1,10 @@
 # Changelog
 
 
+#### = 1.4.15-alpha (December 8, 2026) =
+
+*  core: Semantic HTML engine. Server-rendered HTML with `data-slot` is compiled to the templates and parts of an export target. 
+
 
 #### = 1.3.5-alpha (December 5, 2026) =
 

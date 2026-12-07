@@ -45,7 +45,7 @@ if ( ! function_exists( '__PFX___create_pages' ) ) :
 		$front_id = 0;
 
 		foreach ( __PFX___pages() as $slug => $page ) {
-			$existing = get_page_by_path( $slug );
+			$existing = get_page_by_path( $page['wp_slug'] );
 
 			if ( $existing && 'trash' !== $existing->post_status ) {
 				if ( $page['front'] ) {
@@ -60,7 +60,7 @@ if ( ! function_exists( '__PFX___create_pages' ) ) :
 					'post_type'    => 'page',
 					'post_status'  => 'publish',
 					'post_title'   => $page['title'],
-					'post_name'    => $slug,
+					'post_name'    => $page['wp_slug'],
 					'post_content' => '',
 				)
 			);
@@ -103,7 +103,7 @@ if ( ! function_exists( '__PFX___create_posts_page' ) ) :
 		}
 
 		// The first slug that is not taken by an exported page.
-		$exported = array_keys( __PFX___pages() );
+		$exported = array_values( wp_list_pluck( __PFX___pages(), 'wp_slug' ) );
 		$slug     = '';
 
 		foreach ( array( 'blog', 'posts', 'news', 'articles' ) as $candidate ) {
