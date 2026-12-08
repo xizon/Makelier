@@ -18,14 +18,18 @@ import { resolveThemeInfo } from './theme-info.ts';
 
 import {
     collectThemeProject,
-    type ThemeProject,
 } from './project-collector.ts';
+
+import {
+    generateWordPressDocumentation,
+} from '../../core/doc/wp/generator.ts';
 
 import type {
     SiteContext,
     ThemeInfo,
     ThemePage,
     ThemePageMeta,
+    ThemeProject
 } from '../../core/utils/types.ts';
 
 const stubsDir = path.resolve(
@@ -387,12 +391,22 @@ function generateThemeJson(): string {
  */
 export async function writeTheme(options: {
     siteRoot: string;
+    projectRoot: string;
+    site: SiteContext;
     distDir: string;
     info: ThemeInfo;
     themeDir: string;
     project: ThemeProject;
 }): Promise<void> {
-    const { siteRoot, distDir, info, themeDir, project } = options;
+    const {
+        siteRoot,
+        projectRoot,
+        site,
+        distDir,
+        info,
+        themeDir,
+        project,
+    } = options;
 
     // Remove the previous export to prevent stale files.
     fs.rmSync(themeDir, { recursive: true, force: true });
@@ -478,11 +492,23 @@ export async function writeTheme(options: {
         createSolidPng(1200, 900, [32, 32, 36]),
     );
 
+    // 9. Documentation.
+    await generateWordPressDocumentation({
+        projectRoot,
+        site,
+        info,
+        themeDir,
+        project,
+    });
+
+
     console.log(
         `[Makelier] Exported WordPress theme "${info.title}" `
         + `(${pages.length} page(s), ${project.templates.length} template(s)/part(s), `
         + `${fileCount} site file(s)) to: ${themeDir}`,
     );
+
+    
 }
 
 /**
@@ -501,6 +527,8 @@ export async function exportWordPressTheme(
 
     await writeTheme({
         siteRoot: site.root,
+        projectRoot,
+        site,
         distDir: site.paths.dist,
         info,
         themeDir,

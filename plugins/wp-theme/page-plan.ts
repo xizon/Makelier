@@ -5,26 +5,13 @@ import {
     type RouteTable,
 } from '../../core/engines/semantic-html/index.ts';
 
-/**
- * How one `pages/<name>/` folder becomes part of the theme.
- *
- *   customizer  The page is a normal WordPress page (as before): its HTML is
- *               kept in data/pages/, edited in the Customizer, and a template
- *               "page-<slug>" shows it.
- *   template    The page IS a WordPress template or template part. Its HTML is
- *               compiled by the Semantic HTML engine (data-slot -> blocks).
- */
-export interface PagePlan {
-    name: string;
-    mode: 'customizer' | 'template';
-    route: RouteMatch;
 
-    /** Slug of the WordPress page (customizer mode). */
-    wpSlug: string;
 
-    /** The folder matched a key of the route table (map file or default). */
-    matched: boolean;
-}
+import type {
+    PagePlan
+} from '../../core/utils/types.ts';
+
+
 
 /** Templates that show one particular page: they stay editable pages. */
 const PAGE_TEMPLATE = /^(page-.+|front-page)$/;

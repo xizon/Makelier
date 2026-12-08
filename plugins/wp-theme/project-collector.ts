@@ -26,7 +26,6 @@ import {
 
 import {
     planPage,
-    type PagePlan,
 } from './page-plan.ts';
 
 import {
@@ -42,53 +41,12 @@ import {
 import type {
     BlockAttributeConfig,
     EditorProject,
-    PageDefinition,
     RenderedEditorPage,
     SiteContext,
+    ThemeTemplateSource,
+    ThemeProject,    
 } from '../../core/utils/types.ts';
 
-export interface ThemePageSource {
-    page: PageDefinition;
-
-    /** Route and slug of the page (see page-plan.ts). */
-    plan: PagePlan;
-
-    /** Localized page body (URL tokens, `data-block-id` markers). */
-    body: string;
-
-    cssHrefs: string[];
-    jsHrefs: string[];
-}
-
-/** A page that became a WordPress template or template part. */
-export interface ThemeTemplateSource {
-    /** The `pages/` folder it comes from. */
-    page: PageDefinition;
-    route: RouteMatch;
-
-    /** Template markup (block comments + HTML). */
-    markup: string;
-
-    cssHrefs: string[];
-    jsHrefs: string[];
-
-    /** Posts per page of the main query, when the page sets one. */
-    mainQueryPerPage?: number;
-}
-
-export interface ThemeProject {
-    /** Same shape as the HTML Editor's project.json. */
-    project: EditorProject;
-
-    /** Pages edited in the Customizer (the old flow). */
-    pages: ThemePageSource[];
-
-    /** Pages compiled to templates / parts by the Semantic HTML engine. */
-    templates: ThemeTemplateSource[];
-
-    /** Changes whenever the exported pages or Blocks change. */
-    hash: string;
-}
 
 /**
  * Format the page body with Makelier's HTML formatter, so data/pages/<slug>.html

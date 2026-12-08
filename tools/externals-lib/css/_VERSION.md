@@ -1,1 +1,1 @@
-'bootstrap': {fileName: 'bootstrap.min.css', ver: '5.3.9'},
+'bootstrap': {fileName: 'bootstrap.min.css', ver: '5.3.9'}

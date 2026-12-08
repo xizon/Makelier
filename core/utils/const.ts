@@ -102,6 +102,8 @@ export const EXTERNAL_GLOBALS: ExternalGlobals = {
 
 
 export const EXTERNAL_LIB: ExternalLibrary = {
+
+    /*================= JS ======================= */
     // React
     'react': {fileName: 'react.production.min.js', ver: '19.2.4'},
     'react-dom': {fileName: 'react-dom.production.min.js', ver: '19.2.4'},
@@ -145,9 +147,40 @@ export const EXTERNAL_LIB: ExternalLibrary = {
     'modernizr': {fileName: 'modernizr.min.js', ver: '2.8.3'},
 
     // Media
-    'video.js': {fileName: 'video.min.js', ver: 'xxx8.24.2xxxxx'},
+    'video.js': {fileName: 'video.min.js', ver: '8.24.2'},
 
     // Interaction
     'jquery.waitforimages': {fileName: 'jquery.waitforimages.min.js', ver: '2.4.0'},
     'hammerjs': {fileName: 'hammer.min.js', ver: '2.0.8'},
+
+
+    /*================= CSS ======================= */
+    // Bootstrap
+    'bootstrap': {fileName: 'bootstrap.min.css', ver: '5.3.9'},
 };
+
+
+export const ADMIN_PATHS = [
+    'Appearance → Themes',
+    'Appearance → Customize',
+    'Appearance → Editor',
+    'Appearance → Editor → Styles',
+    'Appearance → Editor → Templates',
+    'Appearance → Editor → Template Parts',
+    'Pages → All Pages',
+    'Pages → Add New',
+    'Posts → All Posts',
+    'Posts → Add New',
+    'Settings → General',
+    'Settings → Reading',
+    'Settings → Discussion',
+    'Settings → Permalinks',
+    'Plugins → Installed Plugins',
+    'Plugins → Add New',
+    'Users → All Users',
+    'Users → Add New',
+    'Media → Library',
+    'Media → Add New',
+    'Tools → Export',
+    'Tools → Import',
+];

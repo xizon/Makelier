@@ -26,7 +26,9 @@
 14. Export: React app
 15. Export: WordPress plugin
 16. Export: HTML Editor
-17. Semantic HTML
+17. Export: WordPress theme
+18. Semantic HTML
+19. Documentation Generator
 */
 
 import type { Project, SourceFile } from 'ts-morph';
@@ -1333,8 +1335,75 @@ export interface ThemePage {
 }
 
 
+/**
+ * How one `pages/<name>/` folder becomes part of the theme.
+ *
+ *   customizer  The page is a normal WordPress page (as before): its HTML is
+ *               kept in data/pages/, edited in the Customizer, and a template
+ *               "page-<slug>" shows it.
+ *   template    The page IS a WordPress template or template part. Its HTML is
+ *               compiled by the Semantic HTML engine (data-slot -> blocks).
+ */
+export interface PagePlan {
+    name: string;
+    mode: 'customizer' | 'template';
+    route: RouteMatch;
+
+    /** Slug of the WordPress page (customizer mode). */
+    wpSlug: string;
+
+    /** The folder matched a key of the route table (map file or default). */
+    matched: boolean;
+}
+
+
+export interface ThemePageSource {
+    page: PageDefinition;
+
+    /** Route and slug of the page (see page-plan.ts). */
+    plan: PagePlan;
+
+    /** Localized page body (URL tokens, `data-block-id` markers). */
+    body: string;
+
+    cssHrefs: string[];
+    jsHrefs: string[];
+}
+
+/** A page that became a WordPress template or template part. */
+export interface ThemeTemplateSource {
+    /** The `pages/` folder it comes from. */
+    page: PageDefinition;
+    route: RouteMatch;
+
+    /** Template markup (block comments + HTML). */
+    markup: string;
+
+    cssHrefs: string[];
+    jsHrefs: string[];
+
+    /** Posts per page of the main query, when the page sets one. */
+    mainQueryPerPage?: number;
+}
+
+export interface ThemeProject {
+    /** Same shape as the HTML Editor's project.json. */
+    project: EditorProject;
+
+    /** Pages edited in the Customizer (the old flow). */
+    pages: ThemePageSource[];
+
+    /** Pages compiled to templates / parts by the Semantic HTML engine. */
+    templates: ThemeTemplateSource[];
+
+    /** Changes whenever the exported pages or Blocks change. */
+    hash: string;
+}
+
+
+
 // ============================================================================
-// 17. Semantic HTML
+// 18. Semantic HTML
 // ============================================================================
 
 export interface ParsedSlot {
@@ -1559,4 +1628,97 @@ export interface CompileResult {
 
     /** Facts the slots reported with `ctx.report()`. */
     reports: Record<string, unknown>;
+}
+
+
+
+
+// ============================================================================
+// 19. Documentation Generator
+// ============================================================================
+
+export interface DocNavigationItem {
+    id: string;
+    title: string;
+    children?: DocNavigationItem[];
+}
+
+export interface DocSection {
+    id: string;
+    title: string;
+    content: DocContentBlock[] | '$content';
+}
+
+
+export interface DocAssetResult {
+    bootstrapVersion: string;
+}
+
+export interface DocContext {
+    site: {
+        title: string;
+        description: string;
+        author?: {
+            name?: string;
+            website?: string;
+            email?: string;
+        };
+    };
+    theme: {
+        title: string;
+        version: string;
+        requiresWp: string;
+        requiresPhp: string;
+        testedUpTo: string;
+    };
+    customizerPages: DocCustomizerPage[];
+}
+
+export interface DocCustomizerAttribute {
+    name: string;
+    label: string;
+    help?: string;
+    ui?: string;
+    defaultValue?: unknown;
+    options?: unknown[];
+    properties?: DocCustomizerAttribute[];
+    items?: DocCustomizerAttribute;
+}
+
+export interface DocCustomizerComponent {
+    id: string;
+    title: string;
+    description?: string;
+    attributes: DocCustomizerAttribute[];
+}
+
+export interface DocCustomizerPage {
+    id: string;
+    title: string;
+    components: DocCustomizerComponent[];
+}
+
+export interface DocContentBlock {
+    type: string;
+    [key: string]: unknown;
+}
+
+export interface DocConfig {
+    title: string;
+    sections: DocSection[];
+}
+
+export interface GenerateDocumentationOptions {
+    outputDir: string;
+    projectRoot: string;
+    configPath: string;
+    context: DocContext;
+}
+
+export interface GenerateWordPressDocumentationOptions {
+    projectRoot: string;
+    site: SiteContext;
+    info: ThemeInfo;
+    themeDir: string;
+    project: ThemeProject;
 }

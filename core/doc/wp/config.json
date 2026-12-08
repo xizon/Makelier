@@ -1,0 +1,246 @@
+{
+  "title": "Documentation",
+  "sections": [
+    {
+      "id": "introduction",
+      "title": "Introduction",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Thank you for choosing {{theme.title}}. This theme was created with Makelier and provides an editable page structure through the WordPress Customizer."
+        },
+        {
+          "type": "paragraph",
+          "text": "{{site.description}}"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Theme Information"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Theme: {{theme.title}}",
+            "Version: {{theme.version}}",
+            "WordPress: {{theme.requiresWp}} or later",
+            "PHP: {{theme.requiresPhp}} or later",
+            "Tested up to: WordPress {{theme.testedUpTo}}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dependencies",
+      "title": "Dependencies",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "Please make sure your hosting environment meets the following requirements before installing the theme."
+        },
+        {
+          "type": "list",
+          "items": [
+            "WordPress {{theme.requiresWp}} or later.",
+            "PHP {{theme.requiresPhp}} or later.",
+            "A WordPress installation with permission to install and activate themes."
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "info",
+          "title": "Compatibility",
+          "text": "This theme was tested with WordPress {{theme.testedUpTo}}. Compatibility with other WordPress or PHP versions may vary."
+        }
+      ]
+    },
+    {
+      "id": "installation",
+      "title": "Installation & Upgrade",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "You can install the theme through the WordPress administration area or upload it directly to your server using FTP."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Using WordPress Admin"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Open the Themes screen",
+              "text": "Log in to your WordPress dashboard and navigate to Appearance → Themes."
+            },
+            {
+              "title": "Upload the theme",
+              "text": "Click Add New Theme, then Upload Theme. Select the theme ZIP file and click Install Now."
+            },
+            {
+              "title": "Activate the theme",
+              "text": "After installation, click Activate. You can also use Live Preview before activating it."
+            },
+            {
+              "title": "Save your permalinks",
+              "text": "Go to Settings → Permalinks and click Save Changes. This refreshes the WordPress rewrite rules."
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "text": "Using FTP"
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Extract the theme package",
+              "text": "Unzip the downloaded theme package on your computer."
+            },
+            {
+              "title": "Upload the theme folder",
+              "text": "Connect to your web server using an FTP client and upload the extracted theme folder to wp-content/themes/."
+            },
+            {
+              "title": "Activate the theme",
+              "text": "Log in to WordPress, open Appearance → Themes, and activate the uploaded theme."
+            },
+            {
+              "title": "Save your permalinks",
+              "text": "Go to Settings → Permalinks and click Save Changes."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "variant": "warning",
+          "title": "Updating the theme",
+          "text": "Keep a backup of your existing theme and any custom modifications before replacing theme files with a newer version."
+        }
+      ]
+    },
+    {
+      "id": "menu",
+      "title": "Setting up the Menu",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "This theme uses the WordPress Navigation block for its navigation menu. You can edit the menu from the Site Editor."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Open the Site Editor",
+              "text": "In your WordPress dashboard, navigate to Appearance → Editor."
+            },
+            {
+              "title": "Open the Header template part",
+              "text": "Open the template parts or patterns area and select the Header used by your theme."
+            },
+            {
+              "title": "Edit the Navigation block",
+              "text": "Select the Navigation block. Add existing pages, custom links, or other navigation items."
+            },
+            {
+              "title": "Save your changes",
+              "text": "Click Save and confirm the changes to the Header template part."
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "WordPress Site Editor documentation",
+              "url": "https://wordpress.org/documentation/article/site-editor/"
+            },
+            {
+              "label": "WordPress Navigation block documentation",
+              "url": "https://wordpress.org/documentation/article/navigation-block/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "home-page",
+      "title": "Setting up the Home Page",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "To use a static page as your homepage, first create the pages you want to use for your homepage and posts page."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Create your pages",
+              "text": "Go to Pages → Add New and create a page for your homepage. If you want a separate blog listing, create another page named Blog."
+            },
+            {
+              "title": "Open Reading settings",
+              "text": "Navigate to Settings → Reading in your WordPress dashboard."
+            },
+            {
+              "title": "Choose a static homepage",
+              "text": "Under Your homepage displays, select A static page."
+            },
+            {
+              "title": "Assign your pages",
+              "text": "Select your homepage in the Homepage field and your blog listing page in the Posts page field."
+            },
+            {
+              "title": "Save your settings",
+              "text": "Click Save Changes."
+            }
+          ]
+        },
+        {
+          "type": "links",
+          "items": [
+            {
+              "label": "Create a static front page in WordPress",
+              "url": "https://wordpress.org/documentation/article/create-a-static-front-page/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "customizing-pages",
+      "title": "Customizing Your Pages",
+      "content": "$content"
+    },
+    {
+      "id": "credits",
+      "title": "Credits",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "This theme may include demonstration images, fonts, icons, or other third-party resources."
+        },
+        {
+          "type": "paragraph",
+          "text": "Please check the license and attribution requirements of each resource before reusing it in your own projects. Demo media may be provided for preview purposes only and may not be included in the theme package."
+        }
+      ]
+    },
+    {
+      "id": "support",
+      "title": "Support",
+      "content": [
+        {
+          "type": "paragraph",
+          "text": "If you need help with this theme, please contact the theme author."
+        },
+        {
+          "type": "contact"
+        }
+      ]
+    }
+  ]
+}
