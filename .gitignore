@@ -43,7 +43,7 @@ lerna-debug.log
 node_modules
 
 #cache
-/.makelier
+/.cache
 
 
 # Generated template ZIP packages

@@ -5,7 +5,7 @@
  * Required dependency: "sharp"
  *
  * Persistent cache:
- * .makelier/cache/image-optimizer/
+ * .cache/image-optimizer/
  * ├── manifest.json
  * └── images/
  */
@@ -49,8 +49,7 @@ const SUPPORTED_EXTENSIONS = new Set([
  * Persistent cache directory.
  */
 const CACHE_DIR = path.join(
-    '.makelier',
-    'cache',
+    '.cache',
     'image-optimizer',
 );
 
