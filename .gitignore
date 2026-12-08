@@ -42,6 +42,9 @@ next-env.d.ts
 lerna-debug.log
 node_modules
 
+#cache
+/.makelier
+
 
 # Generated template ZIP packages
 tools/template-releases/packages/

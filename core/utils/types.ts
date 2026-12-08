@@ -532,6 +532,21 @@ export interface OptimizationStats {
     optimizedSize: number;
 }
 
+export interface ImageCacheEntry {
+    hash: string;
+    cacheFile: string;
+    quality: number;
+    format: string;
+    optimizerVersion: number;
+}
+
+export interface ImageCacheManifest {
+    version: number;
+    images: Record<string, ImageCacheEntry>;
+}
+
+
+
 // ============================================================================
 // 11. CSS compatibility
 // ============================================================================
