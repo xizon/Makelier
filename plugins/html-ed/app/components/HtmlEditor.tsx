@@ -5,10 +5,11 @@ import type {
 } from '../../../../core/utils/types.ts';
 
 import {
-    escapeHtml,
     isUnsafeUrl,
     sanitizeHtml,
 } from '../../../../core/block-editor/html-sanitize.ts';
+
+import { escapeHtml } from '../../../../core/utils/helper.ts';
 
 /**
  * Mini HTML editor for `html` attributes (e.g. `children`).

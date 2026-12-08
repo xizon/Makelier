@@ -1,12 +1,13 @@
 
 import type {
     DocSection,
-    DocNavigationItem
+    DocNavigationItem,
+    DocDynamicPage,
 } from '../../utils/types.ts';
 
 export function createNavigation(
     sections: DocSection[],
-    customizerPages: {
+    pages: {
         id: string;
         title: string;
         components: {
@@ -21,8 +22,11 @@ export function createNavigation(
             title: `${String(index + 1)}. ${section.title}`,
         };
 
-        if (section.id === 'customizing-pages') {
-            item.children = customizerPages.map((page) => ({
+        if (
+            section.id === 'customizing-pages' ||
+            section.id === 'html-structure'
+        ) {
+            item.children = pages.map((page) => ({
                 id: `page-${page.id}`,
                 title: page.title,
                 children: page.components.map((component) => ({

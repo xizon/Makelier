@@ -12,7 +12,7 @@ import {
 import {
     isColorName,
     isImageName,
-} from '../../../../core/block-editor/attribute-utils.ts';
+} from '../../../../core/utils/helper.ts';
 
 import { resolvePreviewUrl } from '../utils/asset-url.ts';
 

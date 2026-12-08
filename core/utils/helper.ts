@@ -8,6 +8,33 @@ import {
     CONTROL_TAG_NAME,
 } from '../utils/const.ts';
 
+
+/**
+ * Converts a string (such as camelCase, PascalCase, snake_case, or kebab-case)
+ * into a human-readable title-cased string.
+ *
+ * Processing steps:
+ * 1. Insert a space between a lowercase letter or digit and an uppercase letter.
+ * 2. Replace underscores (`_`) and hyphens (`-`) with spaces.
+ * 3. Collapse consecutive whitespace into a single space and trim leading/trailing spaces.
+ * 4. Capitalize the first character of each word.
+ *
+ * @param value - The raw input string (e.g., `"user_firstName-id"` or `"getUserById"`).
+ * @returns The formatted human-readable string (e.g., `"User First Name Id"` or `"Get User By Id"`).
+ *
+ * @example
+ * humanizeLabel("helloWorld_test-case"); // => "Hello World Test Case"
+ */
+export function humanizeLabel(value: string): string {
+    return value
+        .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+        .replace(/[_-]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+
 /**
  * Check whether a value is a valid AST node.
  *
@@ -420,3 +447,50 @@ export function readTextTag(
 }
 
 
+
+
+
+/**
+ * Attribute names that most likely hold an image URL.
+ *
+ * Only a hint: the text field stays available, so a false positive
+ * just adds an extra "Select image" button.
+ */
+export function isImageName(name: string): boolean {
+    return /(image|img|photo|picture|thumbnail|poster|avatar|src)$/i
+        .test(name);
+}
+
+/**
+ * Attribute names that most likely hold a CSS color.
+ */
+export function isColorName(name: string): boolean {
+    return /colou?r$/i.test(name);
+}
+
+/**
+ * Turn pasted SVG markup into a data URI for the preview image.
+ *
+ * Returns null unless the value is a complete <svg>…</svg> element.
+ * An <img> never runs scripts, so a pasted SVG cannot execute inside
+ * the editor. Inline SVG usually has no xmlns, which a standalone
+ * image needs, so it is added when missing.
+ */
+export function toSvgPreviewSrc(markup: string): string | null {
+    const svg = markup.trim();
+    const open = /^<svg\b[^>]*>/i.exec(svg);
+
+    if (!open || !/<\/svg\s*>$/i.test(svg)) {
+        return null;
+    }
+
+    const withNamespace = /\sxmlns\s*=/.test(open[0])
+        ? svg
+        : svg.replace(
+            /^<svg\b/i,
+            '<svg xmlns="http://www.w3.org/2000/svg"',
+        );
+
+    return 'data:image/svg+xml;charset=utf-8,'
+        + encodeURIComponent(withNamespace);
+}

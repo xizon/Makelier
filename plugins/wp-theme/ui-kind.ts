@@ -10,7 +10,7 @@ import {
 import {
     isColorName,
     isImageName,
-} from '../../core/block-editor/attribute-utils.ts';
+} from '../../core/utils/helper.ts';
 
 /**
  * Decide which control an attribute gets.

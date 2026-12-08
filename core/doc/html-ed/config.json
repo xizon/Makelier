@@ -1,0 +1,276 @@
+{
+    "title": "HTML Template Documentation",
+    "sections": [
+        {
+            "id": "introduction",
+            "title": "Introduction",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "Thank you for choosing {{site.title}}. This HTML template was created with Makelier and is designed to provide a maintainable website structure using native web technologies."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "{{site.description}}"
+                },
+                {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Template Information"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Template: {{site.title}}",
+                        "Version: {{site.version}}",
+                        "Author: {{site.author.name}}"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "installation",
+            "title": "Installation",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "This package contains the exported HTML website and its required assets. You can deploy it to any standard web hosting environment that supports static websites."
+                },
+                {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Upload the Website"
+                },
+                {
+                    "type": "steps",
+                    "items": [
+                        {
+                            "title": "Extract the package",
+                            "text": "Extract the downloaded package on your computer. Locate the HTML website output directory."
+                        },
+                        {
+                            "title": "Upload the website files",
+                            "text": "Upload the complete contents of the HTML output directory to your web server using FTP or your hosting control panel."
+                        },
+                        {
+                            "title": "Keep the assets directory intact",
+                            "text": "Upload the entire assets directory, including its images, fonts, icons, CSS, JavaScript files, and generated chunks. These files may be referenced by the HTML pages or by other assets."
+                        },
+                        {
+                            "title": "Open your website",
+                            "text": "Visit your domain or the uploaded directory URL to check that the pages, images, styles, and interactions load correctly."
+                        }
+                    ]
+                },
+                {
+                    "type": "callout",
+                    "variant": "warning",
+                    "title": "Important",
+                    "text": "Do not upload only the HTML files. Keep the original directory structure and all referenced assets, otherwise some styles, images, fonts, or scripts may not load."
+                }
+            ]
+        },
+        {
+            "id": "html-structure",
+            "title": "HTML Structure",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "The exported website consists of standard HTML documents and their associated assets. A typical page follows this structure:"
+                },
+                {
+                    "type": "code",
+                    "language": "html",
+                    "text": "<!DOCTYPE html>\n<html lang=\"en-US\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta name=\"description\" content=\"Page description\">\n    <title>Website Title</title>\n    <link rel=\"stylesheet\" href=\"./assets/css/style.css\">\n</head>\n<body>\n    <!-- Website content -->\n\n    <script type=\"module\" src=\"./assets/js/main.js\"></script>\n</body>\n</html>"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The exact file names and asset paths may vary between templates. Keep the original references when moving or deploying files."
+                }
+            ]
+        },
+        {
+            "id": "beginners-guide",
+            "title": "Beginner's Guide",
+            "content": [
+                {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Image Settings"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Some templates use placeholder images instead of final demonstration images. Replace the image source with your own image path and update the alternative text to describe the image."
+                },
+                {
+                    "type": "code",
+                    "language": "html",
+                    "text": "<img src=\"assets/images/placeholder/placeholder-400x279.jpg\" alt=\"Your image description\">"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Make sure the image path is correct relative to the HTML file. Keep image dimensions and aspect ratios consistent with the original layout where possible."
+                },
+                {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Custom CSS"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "You can add your own CSS without modifying the original generated stylesheets. This makes your customizations easier to maintain when replacing or updating template files."
+                },
+                {
+                    "type": "steps",
+                    "items": [
+                        {
+                            "title": "Create a custom stylesheet",
+                            "text": "Create a file named custom.css inside the assets/css directory."
+                        },
+                        {
+                            "title": "Link the stylesheet",
+                            "text": "Add a stylesheet link after the existing CSS links inside the head element of the HTML page."
+                        },
+                        {
+                            "title": "Add your custom rules",
+                            "text": "Write your CSS overrides in custom.css. Use your browser's developer tools to inspect elements and find the selectors used by the template."
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "html",
+                    "text": "<head>\n    <!-- Existing stylesheets -->\n    <link rel=\"stylesheet\" href=\"./assets/css/style.css\">\n\n    <!-- Your custom stylesheet -->\n    <link rel=\"stylesheet\" href=\"./assets/css/custom.css\">\n</head>"
+                },
+                {
+                    "type": "code",
+                    "language": "css",
+                    "text": "body {\n    background-color: #f5f5f5;\n}\n\n.your-section h2 {\n    color: #222;\n    font-size: 36px;\n    font-weight: 600;\n}\n\n.your-button {\n    background-color: #222;\n    color: #fff;\n    border-radius: 4px;\n}"
+                },
+                {
+                    "type": "callout",
+                    "variant": "info",
+                    "title": "CSS specificity",
+                    "text": "Place your custom stylesheet after the original stylesheets. If a rule does not take effect, check selector specificity and whether another stylesheet overrides it. Avoid using !important unless necessary."
+                }
+            ]
+        },
+        {
+            "id": "custom-content-blocks",
+            "title": "Custom Content Blocks",
+            "content": "$content"
+        },
+        {
+            "id": "development",
+            "title": "Development",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "If the package includes the original Makelier Site source project, developers can use it to modify the template at the component and page level."
+                },
+                {
+                    "type": "steps",
+                    "items": [
+                        {
+                            "title": "Locate the Site source",
+                            "text": "Find the original Site directory included in the source package."
+                        },
+                        {
+                            "title": "Copy the Site into Makelier",
+                            "text": "Copy the complete Site directory into the sites/ directory of your Makelier project."
+                        },
+                        {
+                            "title": "Modify the source",
+                            "text": "Edit the TypeScript, TSX, and CSS files to customize component structure, interactions, and styles."
+                        },
+                        {
+                            "title": "Build the website",
+                            "text": "Use Makelier to build the modified Site and generate the updated HTML output."
+                        }
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Makelier uses TSX as build-time template syntax. The exported website uses native HTML, CSS, and JavaScript rather than requiring a React runtime."
+                },
+                {
+                    "type": "callout",
+                    "variant": "warning",
+                    "title": "Developer knowledge required",
+                    "text": "Source-code development is intended for users who have frontend development experience. Basic HTML template usage does not require working with the original source project."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Source-code modification and custom development are not included in the standard support for HTML template users. If you need help modifying the original source or implementing custom functionality, please contact the author. Additional development and technical support fees may apply depending on the scope of work."
+                },
+                {
+                    "type": "links",
+                    "items": [
+                        {
+                            "label": "Makelier GitHub Repository",
+                            "url": "https://github.com/xizon/Makelier"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "credits",
+            "title": "Credits",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "This template may include demonstration images, fonts, icons, or other third-party resources."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Please check the license and attribution requirements of each resource before reusing it in your own projects. Demo media may be provided for preview purposes only and may not be included in the template package."
+                }
+            ]
+        },
+        {
+            "id": "support",
+            "title": "Support",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "Support is available for questions and issues related to the original template and its standard usage."
+                },
+                {
+                    "type": "heading",
+                    "level": 4,
+                    "text": "What is Included"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Setup & usage: assistance with understanding the documentation, installation, configuration, and standard template features.",
+                        "Bug reports: investigation and fixes for reproducible issues found in the original, unmodified template.",
+                        "Basic customization: directional advice on simple text, image, and styling adjustments within the existing structure."
+                    ]
+                },
+                {
+                    "type": "heading",
+                    "level": 4,
+                    "text": "What is Not Included"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Direct source-code modifications, hands-on implementation, or custom development.",
+                        "Building new features, sections, or components.",
+                        "Extending or substantially restructuring existing functionality.",
+                        "Troubleshooting issues caused by third-party plugins, hosting environments, or custom code modifications outside the original files."
+                    ]
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Requests outside the included support scope may be available as paid customization or development services. Fees depend on the requested changes and their complexity."
+                },
+                {
+                    "type": "contact"
+                }
+            ]
+        }
+    ]
+}

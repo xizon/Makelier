@@ -24,3 +24,4 @@
 'three': {fileName: 'three.min.js', ver: '0.175.0'}
 'video.js': {fileName: 'video.min.js', ver: 'xxx8.24.2xxxxx'}
 'vue': {fileName: 'vue.global.prod.js', ver: '3.5.46'}
+'highlight.js': {fileName: 'highlight.min.js', ver: '11.12.1'}

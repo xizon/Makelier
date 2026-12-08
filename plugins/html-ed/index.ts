@@ -1,15 +1,43 @@
+
 import { discoverPages } from '../../core/discovery/pages.ts';
 import { discoverBlockDefinitions } from '../../core/block-editor/index.ts';
-import { renderEditorPages } from '../../core/block-editor/project/page-renderer.ts';
 
-import { writeEditorProject } from './project-writer.ts';
-import { buildHtmlEditor } from './editor-build.ts';
+import {
+    renderEditorPages,
+} from '../../core/block-editor/project/page-renderer.ts';
 
-import type { SiteContext } from '../../core/utils/types.ts';
+import {
+    createEditorProject,
+} from '../../core/block-editor/project/project-loader.ts';
+
+import {
+    writeEditorProject,
+} from './project-writer.ts';
+
+import {
+    buildHtmlEditor,
+} from './editor-build.ts';
+
+import {
+    generateHtmlEditorDocumentation,
+} from '../../core/doc/html-ed/generator.ts';
+
+import type {
+    SiteContext,
+    RenderedEditorPage
+} from '../../core/utils/types.ts';
+
 
 /**
  * Export a (already built) Site together with the standalone HTML Editor.
- * Output: `<dist>/html-editor`.
+ *
+ * Output:
+ * dist/html-editor/
+ * ├── index.html
+ * ├── project.json
+ * └── doc/
+ *     ├── index.html
+ *     └── assets/
  */
 export async function exportHtmlEditor(site: SiteContext): Promise<void> {
     // 1. Discover website pages.
@@ -38,21 +66,40 @@ export async function exportHtmlEditor(site: SiteContext): Promise<void> {
     );
 
     // 3. Render pages and collect Block instances.
+    const renderedPages: RenderedEditorPage[] = [];
+
     const editorPages = await renderEditorPages({
         projectRoot: process.cwd(),
         site,
         pages,
         blocks,
+
+        onPageRendered: (rendered) => {
+            renderedPages.push(rendered);
+        },
     });
 
     // 4. Build the standalone Editor application.
     await buildHtmlEditor(site.paths.dist);
 
-    // 5. Write Editor project data.
+    // 5. Create the shared Editor project data.
+    const project = createEditorProject(
+        blocks,
+        editorPages,
+    );
+
+    // 6. Write Editor project.json.
     await writeEditorProject({
         outDir: site.paths.dist,
+        project,
+    });
+
+    // 7. Generate documentation from actual SSR HTML.
+    await generateHtmlEditorDocumentation({
+        projectRoot: process.cwd(),
+        site,
+        pages: renderedPages,
         blocks,
-        pages: editorPages,
     });
 
     console.log(

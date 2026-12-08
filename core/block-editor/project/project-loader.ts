@@ -13,7 +13,7 @@ import type {
 
 import {
     humanizeLabel,
-} from '../attribute-utils.ts';
+} from '../../../core/utils/helper.ts';
 
 /**
  * Create default attributes for a Block.

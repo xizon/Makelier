@@ -28,7 +28,7 @@ import {
     isImageName,
     isColorName,
     toSvgPreviewSrc,
-} from '../../../core/block-editor/attribute-utils.ts';
+} from '../../../core/utils/helper.ts';
 
 /**
  * Props that opt in to the current WordPress component styling

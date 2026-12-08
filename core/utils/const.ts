@@ -97,6 +97,10 @@ export const EXTERNAL_GLOBALS: ExternalGlobals = {
     // Interaction
     'jquery.waitforimages': 'waitForImages',
     'hammerjs': 'Hammer',
+
+    // Other
+    'highlight.js': 'hljs',
+
 };
 
 
@@ -154,9 +158,15 @@ export const EXTERNAL_LIB: ExternalLibrary = {
     'hammerjs': {fileName: 'hammer.min.js', ver: '2.0.8'},
 
 
+    // Other
+    'highlight.js': {fileName: 'highlight.min.js', ver: '11.12.1'},
+    
+
+
     /*================= CSS ======================= */
     // Bootstrap
     'bootstrap': {fileName: 'bootstrap.min.css', ver: '5.3.9'},
+    
 };
 
 

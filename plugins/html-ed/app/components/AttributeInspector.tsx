@@ -13,7 +13,7 @@ import {
 
 import {
     humanizeLabel,
-} from '../../../../core/block-editor/attribute-utils.ts';
+} from '../../../../core/utils/helper.ts';
 
 import AttributeControl from './AttributeControl.tsx';
 

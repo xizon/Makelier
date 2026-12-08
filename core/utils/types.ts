@@ -1098,9 +1098,15 @@ export interface RenderedEditorPage {
     /** Page body, with `data-block-id` markers and resolved asset URLs. */
     body: string;
 
-    /** Built stylesheets / scripts of the page, relative to dist/ ("./assets/..."). */
+    /** Built stylesheets / scripts of the page, relative to dist/. */
     cssHrefs: string[];
     jsHrefs: string[];
+
+    /** Block instances rendered on this page. */
+    blockInstances: Array<{
+        id: string;
+        name: string;
+    }>;
 }
 
 export interface WriteEditorProjectOptions {
@@ -1649,53 +1655,101 @@ export interface DocSection {
     content: DocContentBlock[] | '$content';
 }
 
-
 export interface DocAssetResult {
     bootstrapVersion: string;
+    highlightVersion: string;
 }
 
-export interface DocContext {
-    site: {
-        title: string;
-        description: string;
-        author?: {
-            name?: string;
-            website?: string;
-            email?: string;
-        };
-    };
-    theme: {
-        title: string;
-        version: string;
-        requiresWp: string;
-        requiresPhp: string;
-        testedUpTo: string;
-    };
-    customizerPages: DocCustomizerPage[];
-}
-
-export interface DocCustomizerAttribute {
+/**
+ * Generic page data used by dynamically generated documentation sections.
+ *
+ * WordPress documentation uses `attributes`.
+ * HTML Editor documentation uses `html`.
+ */
+export interface DocDynamicAttribute {
     name: string;
     label: string;
     help?: string;
     ui?: string;
     defaultValue?: unknown;
     options?: unknown[];
-    properties?: DocCustomizerAttribute[];
-    items?: DocCustomizerAttribute;
+    properties?: DocDynamicAttribute[];
+    items?: DocDynamicAttribute;
 }
 
-export interface DocCustomizerComponent {
+export interface DocDynamicComponent {
     id: string;
     title: string;
     description?: string;
+
+    /** Pre-rendered HTML source for HTML Editor documentation. */
+    html?: string;
+}
+
+export interface DocDynamicPage {
+    id: string;
+    title: string;
+    components: DocDynamicComponent[];
+}
+
+/**
+ * Legacy WordPress documentation types.
+ *
+ * Keep these aliases during migration so existing WP documentation
+ * code can continue using its current data structures.
+ */
+export interface DocCustomizerAttribute extends DocDynamicAttribute {}
+
+export interface DocCustomizerComponent extends DocDynamicComponent {
     attributes: DocCustomizerAttribute[];
 }
 
-export interface DocCustomizerPage {
-    id: string;
-    title: string;
+export interface DocCustomizerPage extends DocDynamicPage {
     components: DocCustomizerComponent[];
+}
+
+export interface DocContext {
+    site: {
+        title: string;
+        description: string;
+        version?: string;
+        author?: {
+            name?: string;
+            website?: string;
+            email?: string;
+        };
+    };
+
+    /**
+     * Generic documentation metadata.
+     * Used by HTML Editor and other non-WordPress documentation targets.
+     */
+    document?: {
+        title: string;
+        version?: string;
+    };
+
+    /**
+     * WordPress theme metadata.
+     * Kept optional so the shared generator can also render HTML documentation.
+     */
+    theme?: {
+        title: string;
+        version: string;
+        requiresWp: string;
+        requiresPhp: string;
+        testedUpTo: string;
+    };
+
+    /** Generic dynamic pages used by the shared renderer and navigation. */
+    dynamicPages?: DocDynamicPage[];
+
+    /**
+     * @deprecated Use `dynamicPages` instead.
+     * Retained temporarily for the existing WordPress generator.
+     */
+    customizerPages?: DocCustomizerPage[];
+    
 }
 
 export interface DocContentBlock {
@@ -1722,3 +1776,12 @@ export interface GenerateWordPressDocumentationOptions {
     themeDir: string;
     project: ThemeProject;
 }
+
+
+export interface GenerateHtmlEditorDocumentationOptions {
+    projectRoot: string;
+    site: SiteContext;
+    project: EditorProject;
+    pages: PageDefinition[];
+}
+

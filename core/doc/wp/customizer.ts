@@ -11,30 +11,16 @@ import type {
     DocCustomizerPage,
 } from '../../utils/types.ts';
 
+import {
+    humanizeLabel
+} from '../../utils/helper.ts';
+
 
 type AttributeConfigWithUi = BlockAttributeConfig & {
     ui?: string;
 };
 
-function humanize(value: string): string {
-    return value
-        .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-        .replace(/[_-]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .replace(/\b\w/g, (char) => char.toUpperCase());
-}
 
-function getInstanceTitle(
-    title: string,
-    id: string,
-): string {
-    const match = id.match(/-(\d+)$/);
-
-    return match
-        ? `${title} ${match[1]}`
-        : title;
-}
 
 function getAttribute(
     name: string,
@@ -44,7 +30,7 @@ function getAttribute(
 
     const attribute: DocCustomizerAttribute = {
         name,
-        label: config.label || humanize(name),
+        label: config.label || humanizeLabel(name),
         help: config.help,
         ui: config.ui,
         defaultValue: config.default,
@@ -90,7 +76,7 @@ export function generateCustomizerPages(
             || editorPage.path.replace(/^.*\//, '').replace(/\.html$/, '');
 
         const pageTitle = sourcePage?.seo.title?.trim()
-            || (slug === 'index' ? 'Home' : humanize(slug));
+            || (slug === 'index' ? 'Home' : humanizeLabel(slug));
 
         const components: DocCustomizerComponent[] = [];
 
@@ -111,10 +97,7 @@ export function generateCustomizerPages(
 
             components.push({
                 id: instance.id,
-                title: getInstanceTitle(
-                    definition.title || humanize(instance.name),
-                    instance.id,
-                ),
+                title: definition.title || humanizeLabel(instance.name),
                 description: definition.manifest.description,
                 attributes,
             });

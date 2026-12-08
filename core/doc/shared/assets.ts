@@ -13,6 +13,7 @@ export function copyDocumentationAssets(
     outputDir: string,
 ): DocAssetResult {
     const bootstrap = EXTERNAL_LIB.bootstrap;
+    const highlight = EXTERNAL_LIB['highlight.js'];
 
     if (!bootstrap) {
         throw new Error(
@@ -20,34 +21,58 @@ export function copyDocumentationAssets(
         );
     }
 
-    const sourcePath = path.join(
-        projectRoot,
-        'tools',
-        'externals-lib',
-        'css',
-        bootstrap.fileName,
-    );
-
-    if (!fs.existsSync(sourcePath)) {
+    if (!highlight) {
         throw new Error(
-            `[Makelier] Bootstrap CSS not found: ${sourcePath}`,
+            '[Makelier] Highlight.js is not configured in EXTERNAL_LIB.',
         );
     }
 
-    const outputPath = path.join(
-        outputDir,
-        'assets',
-        'css',
-        bootstrap.fileName,
-    );
+    const assets = [
+        {
+            name: 'Bootstrap CSS',
+            fileName: bootstrap.fileName,
+            sourceDir: 'css',
+            outputDir: 'css',
+        },
+        {
+            name: 'Highlight.js',
+            fileName: highlight.fileName,
+            sourceDir: 'js',
+            outputDir: 'js',
+        },
+    ];
 
-    fs.mkdirSync(path.dirname(outputPath), {
-        recursive: true,
-    });
+    for (const asset of assets) {
+        const sourcePath = path.join(
+            projectRoot,
+            'tools',
+            'externals-lib',
+            asset.sourceDir,
+            asset.fileName,
+        );
 
-    fs.copyFileSync(sourcePath, outputPath);
+        if (!fs.existsSync(sourcePath)) {
+            throw new Error(
+                `[Makelier] ${asset.name} not found: ${sourcePath}`,
+            );
+        }
+
+        const outputPath = path.join(
+            outputDir,
+            'assets',
+            asset.outputDir,
+            asset.fileName,
+        );
+
+        fs.mkdirSync(path.dirname(outputPath), {
+            recursive: true,
+        });
+
+        fs.copyFileSync(sourcePath, outputPath);
+    }
 
     return {
         bootstrapVersion: bootstrap.ver,
+        highlightVersion: highlight.ver,
     };
 }

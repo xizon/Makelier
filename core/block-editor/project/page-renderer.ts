@@ -351,6 +351,10 @@ export async function renderEditorPages(
                 body: resolveAssetUrls(editorBody),
                 cssHrefs: assets.css,
                 jsHrefs: assets.js,
+                blockInstances: instances.map(({ id, name }) => ({
+                    id,
+                    name,
+                })),
             });
 
             console.log(

@@ -1,23 +1,17 @@
+
 import type {
     DocContext,
     DocContentBlock,
-    DocCustomizerAttribute,
-    DocCustomizerPage
+    DocDynamicAttribute,
+    DocDynamicPage,
+    DocDynamicComponent,
 } from '../../utils/types.ts';
 
 import { ADMIN_PATHS } from '../../utils/const.ts';
-
-
-
-function escapeHtml(value: unknown): string {
-    return String(value ?? '').replace(/[&<>"']/g, (char) => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;',
-    })[char]!);
-}
+import { 
+    escapeHtml, 
+    humanizeLabel 
+} from '../../utils/helper.ts';
 
 function interpolate(
     value: unknown,
@@ -49,8 +43,6 @@ function interpolate(
         },
     );
 }
-
-
 
 function renderAdminPath(value: string): string {
     return value
@@ -98,11 +90,12 @@ function renderLinks(
         <ul class="list-unstyled doc-links">
             ${items.map((item) => {
                 const link = item as Record<string, unknown>;
+                const url = String(link.url ?? '');
 
                 return `
                     <li class="mb-2">
                         <a
-                            href="${escapeHtml(link.url)}"
+                            href="${escapeHtml(url)}"
                             target="_blank"
                             rel="noopener noreferrer"
                         >${renderInline(link.label, context)}</a>
@@ -263,6 +256,19 @@ function renderBlock(
         case 'links':
             return renderLinks(block.items, context);
 
+        case 'code': {
+            const language = String(block.language || 'text')
+                .replace(/[^a-z0-9_-]/gi, '');
+
+            const code = String(block.text ?? '');
+
+            return `
+                <div class="doc-code-block-wrapper my-3">
+                    <pre class="doc-code-block"><code class="language-${language}">${escapeHtml(code)}</code></pre>
+                </div>
+            `;
+        }
+
         case 'callout':
             return renderCallout(block, context);
 
@@ -279,8 +285,8 @@ export function renderContent(
     context: DocContext,
 ): string {
     if (content === '$content') {
-        return renderCustomizerPages(
-            context.customizerPages,
+        return renderDynamicPages(
+            context.dynamicPages ?? context.customizerPages ?? [],
             context,
         );
     }
@@ -295,7 +301,7 @@ export function renderContent(
 }
 
 function renderAttribute(
-    attribute: DocCustomizerAttribute,
+    attribute: DocDynamicAttribute,
     context: DocContext,
 ): string {
     const details: string[] = [];
@@ -359,15 +365,42 @@ function renderAttribute(
     `;
 }
 
+function renderDynamicComponent(
+    component: DocDynamicComponent,
+    pageId: string,
+): string {
+    return `
+        <section
+            id="component-${escapeHtml(pageId)}-${escapeHtml(component.id)}"
+            class="doc-dynamic-component mb-4"
+        >
+            <h4 class="h5 mb-2">
+                ${escapeHtml(humanizeLabel(component.title))}
+            </h4>
 
-function renderCustomizerPages(
-    pages: DocCustomizerPage[],
+            ${component.description ? `
+                <p class="text-body-secondary">
+                    ${escapeHtml(component.description)}
+                </p>
+            ` : ''}
+
+            ${component.html ? `
+                <div class="doc-code-block-wrapper my-3">
+                    <pre class="doc-code-block"><code class="language-html">${escapeHtml(component.html)}</code></pre>
+                </div>
+            ` : ''}
+        </section>
+    `;
+}
+
+function renderDynamicPages(
+    pages: DocDynamicPage[],
     context: DocContext,
 ): string {
     if (!pages.length) {
         return `
             <p class="text-body-secondary">
-                This theme does not have any additional page settings.
+                No additional content is available.
             </p>
         `;
     }
@@ -375,28 +408,15 @@ function renderCustomizerPages(
     return pages.map((page) => `
         <section
             id="page-${escapeHtml(page.id)}"
-            class="doc-customizer-page mb-5"
+            class="doc-dynamic-page mb-5"
         >
             <h3 class="h4 mb-3">
                 ${escapeHtml(page.title)}
             </h3>
 
-            ${page.components.map((component) => `
-                <div
-                    id="component-${escapeHtml(page.id)}-${escapeHtml(component.id)}"
-                    class="mb-4"
-                >
-                    <h4 class="h6 mb-2">
-                        ${escapeHtml(component.title)}
-                    </h4>
-
-                    ${component.description ? `
-                        <p class="text-body-secondary mb-0">
-                            ${escapeHtml(component.description)}
-                        </p>
-                    ` : ''}
-                </div>
-            `).join('')}
+            ${page.components.map((component) =>
+                renderDynamicComponent(component, page.id),
+            ).join('')}
         </section>
     `).join('');
 }

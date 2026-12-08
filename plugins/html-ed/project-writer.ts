@@ -2,18 +2,17 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-
-
-import {
-    createEditorProject,
-} from '../../core/block-editor/project/project-loader.ts';
-
-
 import type {
-    DiscoveredBlock,
-    EditorPage,
-    WriteEditorProjectOptions,
+    EditorProject,
 } from '../../core/utils/types.ts';
+
+
+export interface WriteEditorProjectOptions {
+    outDir: string;
+    project: EditorProject;
+}
+
+
 /**
  * Write the HTML Editor project configuration.
  *
@@ -25,8 +24,7 @@ export async function writeEditorProject(
 ): Promise<string> {
     const {
         outDir,
-        blocks,
-        pages,
+        project,
     } = options;
 
     const editorDir = path.resolve(
@@ -37,11 +35,6 @@ export async function writeEditorProject(
     await fs.mkdir(editorDir, {
         recursive: true,
     });
-
-    const project = createEditorProject(
-        blocks,
-        pages,
-    );
 
     const outputFile = path.resolve(
         editorDir,
