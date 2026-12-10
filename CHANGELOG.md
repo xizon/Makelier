@@ -3,7 +3,10 @@
 
 #### = 1.4.15-alpha (December 8, 2026) =
 
-*  core: Semantic HTML engine. Server-rendered HTML with `data-slot` is compiled to the templates and parts of an export target. 
+* core: Semantic HTML engine. Server-rendered HTML with `data-slot` is compiled to the templates and parts of an export target. 
+* chore: change cache directory
+* feat: Implement build-time caching for image optimization
+* feat: improve documentation rendering
 
 
 #### = 1.3.5-alpha (December 5, 2026) =
