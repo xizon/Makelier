@@ -9,10 +9,17 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/version-v1.4.15 alpha-green?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License" />
+  <img src="https://img.shields.io/badge/node-%3E%3D22.12.0-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/WordPress-Blocks_%26_Theme-21759B?style=flat-square&logo=wordpress&logoColor=white" alt="WordPress Blocks and Theme" />
+  <img src="https://img.shields.io/badge/AI_Agent-ready-8A2BE2?style=flat-square" alt="AI Agent ready" />
 </p>
 
+
 <p align="center">
-  🇺🇸 <b>English</b> &nbsp;|&nbsp; 🇨🇳 <a href="./README.zh-CN.md">简体中文</a> &nbsp;/&nbsp; <a href="./README.zh-Hant.md">繁體中文</a>
+  <b>English</b> &nbsp;|&nbsp; <a href="./README.zh-CN.md">简体中文</a>
 </p>
 
 

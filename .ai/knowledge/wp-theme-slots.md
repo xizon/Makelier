@@ -2,6 +2,8 @@
 
 Read this only when the user wants a **WordPress theme** (`export:wp-theme`) with dynamic templates: single post, archive, category, search, 404, header / footer parts. Full reference: `docs/en/slots.md`.
 
+Copy-ready markup for every common WordPress page (header, footer, blog, single, page, archive, search, 404, author, front-page) is in `docs/en/slots.md`, section 5. Start from those examples instead of writing slot markup from memory.
+
 ## Idea
 
 `pages/<folder>/index.tsx` (and the components it uses) renders plain HTML. Elements marked `data-slot="name key:value"` are replaced by WordPress blocks at export. The final server-rendered HTML is what counts, so slots can be written in a page or in a component's `template.tsx`.

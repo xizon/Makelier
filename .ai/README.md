@@ -39,10 +39,13 @@ Principles:
 | `knowledge/page-rules.md` | The three page files, the single `index.tsx` entry and its required structure, page-specific styling highlights, manifest and SEO fields (`bodyClass`, no `entry`), checklist |
 | `knowledge/wp-theme-slots.md` | WordPress theme templates from `data-slot`: folder → template table, authoring rules. Mirror changes in `docs/*/slots.md` and keep the slot list there in sync with `core/engines/semantic-html/targets/wp/slots.ts` |
 | `knowledge/cli.md` | Build, typecheck and create commands, single vs multi-Site usage, failure handling |
+| `knowledge/site-blueprints.md` | Fixed component list, page list (static and WordPress), slot-ready component rules and default tokens for the one-pass demo site. WordPress folder names must stay in sync with the route table in `docs/*/slots.md` |
 | `skills/find-component/` | Find reusable components (indexes only), locally then across Sites |
 | `skills/reuse-cross-site/` | Use another Site's component or asset through `@/site/` |
 | `skills/create-component/` | Create or modify a component, end to end |
 | `skills/create-page/` | Create or modify a page, end to end |
+| `skills/scaffold-site-demo/` | Create a whole base site (static or WordPress block theme): Site, components, pages, build, and `export:wp-theme` for WordPress |
+| `skills/wizard-generate-site/` | Conversational site generation from a vague request, matched to a solution pack |
 
 ## Wiring into AGENTS.md
 

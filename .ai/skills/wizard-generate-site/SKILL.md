@@ -38,5 +38,7 @@ Show: pack, style variant, motion level, the section list (mark which sections h
 
 Pack rules may narrow looks and interaction only. If a pack conflicts with `AGENTS.md` or `.ai/knowledge/`, the latter wins; tell the user what was skipped.
 
+WordPress target: if the user wants a WordPress theme (or both), build the pack's sections as components, then use the WordPress page set and slot rules from `.ai/skills/scaffold-site-demo/SKILL.md` and `.ai/knowledge/site-blueprints.md` for the pages and the export.
+
 ## 6. Validate and report
 Run the validation steps of `create-page`, then `npm run build -- <site>` and `npm run typecheck`. Report: pack used, variant chosen, files changed, components reused vs created, placeholders still to fill, build/typecheck status. Never claim a check that was not run.

@@ -70,6 +70,32 @@ Cross-Site reuse uses `@/site/<site>/components/<component>` references and does
 > Modify the source component (every Site that references it will be affected), or create a local variant in the current Site.
 
 
+## 4.4 Create a Demo Site in One Request (Static or WordPress Theme)
+
+To get a complete base website at once, without describing every page and component, give the Agent a whole-site task. It follows a fixed blueprint: create the Site → write the base styles → create the components (header, footer, hero, feature grid, post list, single post, ...) → create all the standard pages → build and validate.
+
+Static site:
+
+> Create a new Site named demo-site with the prefix demo, and generate a static base website demo (home, about, services, blog, blog post, contact, 404).
+
+WordPress theme:
+
+> Create a demo-wp Site, generate a WordPress theme demo, and export the theme.
+
+The Agent asks at most two questions (static site or WordPress theme, and the name and prefix of a new Site) and uses recommended defaults for the rest.
+
+| Target | Pages created |
+|---|---|
+| Static site | `home` `about` `services` `blog` `blog-post` `contact` `404` |
+| WordPress theme | `parts-header` `parts-footer` `front-page` `page-about` `page-contact` `page` `blog` `default` `single` `archive` `search` `404` |
+
+Notes:
+
+- For a WordPress theme the Agent finishes by running `npm run mkl -- export:wp-theme <site>`; the theme is written to `sites/<site>/dist-wp-theme/<slug>/`. For the `data-slot` markup see the Examples chapter of [Semantic slots](./slots.md).
+- Copy is left as `[TO FILL: ...]` placeholders; the Agent does not invent prices, addresses or figures.
+- One Site can target both; components are created once and the pages are generated per target.
+- If you only want one page or one component, say so and the Agent follows the flow in [4.2](#42-steps).
+
 ---
 
 

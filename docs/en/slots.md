@@ -77,7 +77,7 @@ In the Site root, next to `site.json`. It is **merged** over the defaults: the s
 
 ## 2. Writing slots
 
-See the example in the Chinese version. Rules:
+See the examples in section 5. Rules:
 
 1. Elements without slots are kept (as Custom HTML blocks).
 2. An element that contains slots keeps its tag and classes (`div/section/article/main/header/footer/aside` become Group blocks; `ul/nav/form` ... are written as raw tags around the blocks).
@@ -125,6 +125,338 @@ Unknown slots or arguments, invalid values and misplaced slots stop the export w
 - `post-template` prints its own `ul > li`; a `ul`/`ol` that only wraps the item is merged into it.
 - A template page's CSS/JS (and those of every `parts-*`) are loaded when that template is used.
 
-## 5. Add a slot or a target
+## 5. Examples (copy and paste)
+
+Standard markup for the pages WordPress sites use most. Each example is one `pages/<folder>/`: copy it, then change the classes and add your own styles.
+
+How to use them:
+
+- The examples are plain HTML with generic semantic classes (`site-header`, `post-card`, ...). **They do not use Tailwind.** Keep the classes and write the CSS in `style.css`, or replace them with your own.
+- Inside `index.tsx`, write `className` instead of `class` and close every tag (`<img ... />`).
+- Sample text, images and links inside a `data-slot` element are dropped at export; they only give the static preview its layout. One `post` / `comment` is enough, extra ones are ignored.
+- Put the header and footer in `parts-header` and `parts-footer`; every template includes them automatically, so the examples below do not repeat them.
+- The menu items inside `nav` are placeholders. The real menu is managed in WordPress under Appearance > Menus.
+- If an argument value contains spaces or quotes, wrap the attribute in single quotes: `data-slot='terms separator:", "'`.
+- Every slot and argument comes from the list in section 3. A typo stops the export with a red error and a "Did you mean ..." hint.
+
+Overview:
+
+| Example | Folder | Main slots |
+|---|---|---|
+| 5.1 Header | `parts-header` | `site-logo` `site-title` `nav` `search-form` |
+| 5.2 Footer | `parts-footer` | `site-title` `site-tagline` `nav` |
+| 5.3 Posts home | `blog` (also usable as `default`) | `posts` `post` `pagination` |
+| 5.4 Single post | `single` | `title` `terms` `author` `content` `prev-post` `comments` |
+| 5.5 Page | `page` | `title` `image` `content` |
+| 5.6 Archive | `archive` | `archive-title` `term-description` `posts` |
+| 5.7 Search results | `search` | `search-form` `archive-title` `no-results` |
+| 5.8 404 | `404` | `search-form` (the rest is static) |
+| 5.9 Author | `author` | `author-name` `avatar` `author-bio` `posts` |
+| 5.10 Home with latest posts | `front-page` | `posts per:3` |
+
+### 5.1 Header `parts-header`
+
+```html
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="site-header__brand">
+      <div data-slot="site-logo width:48"></div>
+      <p class="site-header__title" data-slot="site-title">My Site</p>
+    </div>
+
+    <nav class="site-header__nav" data-slot="nav overlay:mobile">
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">About</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__search" data-slot='search-form placeholder:"Search posts…"'>
+      <input type="search" placeholder="Search posts…">
+    </div>
+  </div>
+</header>
+```
+
+### 5.2 Footer `parts-footer`
+
+```html
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__about">
+      <p class="site-footer__title" data-slot="site-title">My Site</p>
+      <p class="site-footer__tagline" data-slot="site-tagline">Site tagline</p>
+    </div>
+
+    <nav class="site-footer__nav" data-slot="nav overlay:never">
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <p class="site-footer__copy">© 2026 My Site</p>
+  </div>
+</footer>
+```
+
+### 5.3 Posts home `blog`
+
+The Posts page from Settings > Reading. The same markup also works in `default`, the final fallback template.
+
+```html
+<main class="blog" data-slot="archive">
+  <header class="blog__header">
+    <h1>Blog</h1>
+    <p>Latest posts</p>
+  </header>
+
+  <section class="post-grid" data-slot="posts per:9 layout:grid-3">
+    <article class="post-card" data-slot="post">
+      <a class="post-card__media" data-slot="permalink">
+        <img data-slot="image ratio:16/9 fit:cover" alt="" src="cover.jpg">
+      </a>
+      <div class="post-card__body">
+        <div class="post-card__meta">
+          <span class="post-card__date" data-slot="date format:Y-m-d">2026-01-01</span>
+          <span class="post-card__terms" data-slot='terms taxonomy:category separator:", "'>Category</span>
+        </div>
+        <a data-slot="permalink"><h2 class="post-card__title" data-slot="title">Post title</h2></a>
+        <div class="post-card__excerpt" data-slot="excerpt length:30">Post excerpt</div>
+        <a class="post-card__more" data-slot="permalink">Read more</a>
+      </div>
+    </article>
+  </section>
+
+  <nav class="pagination" data-slot="pagination type:numbers">
+    <ul><li>1</li><li>2</li></ul>
+  </nav>
+</main>
+```
+
+### 5.4 Single post `single`
+
+```html
+<main class="single" data-slot="single">
+  <article class="article">
+    <header class="article__header">
+      <div class="article__terms" data-slot='terms taxonomy:category separator:" / "'>Category</div>
+      <h1 class="article__title" data-slot="title">Post title</h1>
+      <div class="article__meta">
+        <span class="article__author" data-slot="author avatar:true size:32">Author</span>
+        <span class="article__date" data-slot="date format:Y-m-d">2026-01-01</span>
+        <span class="article__comments" data-slot="comments-count">0</span>
+      </div>
+    </header>
+
+    <div class="article__cover" data-slot="image ratio:16/9 fit:cover">
+      <img alt="" src="cover.jpg">
+    </div>
+
+    <div class="article__content" data-slot="content">
+      <p>Post content</p>
+    </div>
+
+    <footer class="article__footer">
+      <div class="article__tags" data-slot='terms taxonomy:tag prefix:"Tags: " separator:", "'>Tags</div>
+    </footer>
+  </article>
+
+  <nav class="post-nav">
+    <div class="post-nav__prev" data-slot="prev-post">Previous <span data-slot="prev-post-title">Previous title</span></div>
+    <div class="post-nav__next" data-slot="next-post">Next <span data-slot="next-post-title">Next title</span></div>
+  </nav>
+
+  <section class="comments" data-slot="comments">
+    <h2 class="comments__title" data-slot="comments-title">Comments</h2>
+
+    <ol class="comment-list">
+      <li class="comment" data-slot="comment">
+        <div class="comment__author" data-slot="author avatar:true size:40">Commenter</div>
+        <span class="comment__date" data-slot="date format:Y-m-d">2026-01-01</span>
+        <div class="comment__content" data-slot="comment-content">Comment text</div>
+        <a class="comment__reply" data-slot="comment-reply">Reply</a>
+        <a class="comment__edit" data-slot="comment-edit">Edit</a>
+      </li>
+    </ol>
+
+    <div class="comments__pagination" data-slot="pagination type:prev-next"></div>
+  </section>
+
+  <div class="comment-form" data-slot="comment-form"></div>
+</main>
+```
+
+Notes: `comment-form` goes after `comments`, outside the comment item. The text inside `prev-post` / `next-post` is the link label; add `prev-post-title` / `next-post-title` inside to show the post title.
+
+### 5.5 Page `page`
+
+The generic template of every page. To give one page its own layout, copy this to `page-{slug}` (for example `page-about`).
+
+```html
+<main class="page" data-slot="page">
+  <article class="page-article">
+    <header class="page-article__header">
+      <h1 class="page-article__title" data-slot="title">Page title</h1>
+    </header>
+
+    <div class="page-article__cover" data-slot="image ratio:21/9 fit:cover">
+      <img alt="" src="cover.jpg">
+    </div>
+
+    <div class="page-article__content" data-slot="content">
+      <p>Page content</p>
+    </div>
+  </article>
+</main>
+```
+
+### 5.6 Archive `archive`
+
+Used for category, tag and date archives that have no template of their own, so the title and description adapt through slots.
+
+```html
+<main class="archive" data-slot="archive">
+  <header class="archive__header">
+    <h1 class="archive__title" data-slot="archive-title">Category: News</h1>
+    <div class="archive__description" data-slot="term-description">Category description</div>
+  </header>
+
+  <section class="post-list" data-slot="posts per:10 layout:list">
+    <article class="post-row" data-slot="post">
+      <a class="post-row__media" data-slot="permalink">
+        <img data-slot="image ratio:4/3 fit:cover" alt="" src="cover.jpg">
+      </a>
+      <div class="post-row__body">
+        <a data-slot="permalink"><h2 class="post-row__title" data-slot="title">Post title</h2></a>
+        <span class="post-row__date" data-slot="date format:Y-m-d">2026-01-01</span>
+        <div class="post-row__excerpt" data-slot="excerpt length:40">Excerpt</div>
+      </div>
+    </article>
+  </section>
+
+  <nav class="pagination" data-slot="pagination type:both arrow:chevron">
+    <ul><li>1</li></ul>
+  </nav>
+</main>
+```
+
+For a separate layout for categories or tags, copy it to `category`, `tag` (or a specific `category-{slug}`) and edit.
+
+### 5.7 Search results `search`
+
+```html
+<main class="search" data-slot="archive">
+  <header class="search__header">
+    <h1 class="search__title" data-slot='archive-title type:search prefix:"Search results for: "'>Search results for: keyword</h1>
+    <div class="search__form" data-slot='search-form placeholder:"Try another keyword"'>
+      <input type="search">
+    </div>
+  </header>
+
+  <section class="post-list" data-slot="posts per:10 layout:list">
+    <article class="post-row" data-slot="post">
+      <a data-slot="permalink"><h2 class="post-row__title" data-slot="title">Post title</h2></a>
+      <div class="post-row__excerpt" data-slot="excerpt length:40">Excerpt</div>
+    </article>
+  </section>
+
+  <div class="search__empty" data-slot="no-results">
+    <p>Nothing found. Try another keyword.</p>
+  </div>
+
+  <nav class="pagination" data-slot="pagination type:numbers">
+    <ul><li>1</li></ul>
+  </nav>
+</main>
+```
+
+`no-results` maps to the `query-no-results` block and only shows when the search finds nothing. By rule 3 the sample text inside is dropped; adjust the "nothing found" wording in the Site Editor after export.
+
+### 5.8 404 `404`
+
+```html
+<main class="not-found">
+  <div class="not-found__inner">
+    <p class="not-found__code">404</p>
+    <h1 class="not-found__title">Page not found</h1>
+    <p class="not-found__text">The page may have been moved or deleted.</p>
+
+    <div class="not-found__search" data-slot='search-form placeholder:"Search the site"'>
+      <input type="search">
+    </div>
+
+    <a class="not-found__home" href="/">Back to home</a>
+  </div>
+</main>
+```
+
+Apart from the search box this page is static and kept as it is (wrapped in Custom HTML blocks). Link home with `/`.
+
+### 5.9 Author `author`
+
+```html
+<main class="author" data-slot="archive">
+  <header class="author__header">
+    <div class="author__avatar" data-slot="avatar size:96"></div>
+    <h1 class="author__name" data-slot="author-name">Author name</h1>
+    <div class="author__bio" data-slot="author-bio">Author bio</div>
+  </header>
+
+  <section class="post-grid" data-slot="posts per:9 layout:grid-3">
+    <article class="post-card" data-slot="post">
+      <a data-slot="permalink"><img data-slot="image ratio:16/9 fit:cover" alt="" src="cover.jpg"></a>
+      <a data-slot="permalink"><h2 class="post-card__title" data-slot="title">Post title</h2></a>
+      <span class="post-card__date" data-slot="date format:Y-m-d">2026-01-01</span>
+    </article>
+  </section>
+
+  <nav class="pagination" data-slot="pagination type:numbers">
+    <ul><li>1</li></ul>
+  </nav>
+</main>
+```
+
+### 5.10 Home with latest posts `front-page`
+
+For a home page that is mostly static with one "latest posts" block. As soon as the page contains `data-slot` it is compiled to a template and is no longer editable in the Customizer (see "Customizer or compiler?" in section 1).
+
+```html
+<main class="home">
+  <section class="home-hero">
+    <h1>Welcome to My Site</h1>
+    <p>One sentence about your site.</p>
+    <a class="home-hero__cta" href="/blog/">Read the blog</a>
+  </section>
+
+  <section class="home-latest">
+    <h2 class="home-latest__title">Latest posts</h2>
+
+    <div class="post-grid" data-slot="posts per:3 layout:grid-3 inherit:false">
+      <article class="post-card" data-slot="post">
+        <a data-slot="permalink"><img data-slot="image ratio:16/9 fit:cover" alt="" src="cover.jpg"></a>
+        <a data-slot="permalink"><h3 class="post-card__title" data-slot="title">Post title</h3></a>
+        <span class="post-card__date" data-slot="date format:Y-m-d">2026-01-01</span>
+      </article>
+    </div>
+  </section>
+</main>
+```
+
+`posts` on home-like templates defaults to `inherit:true` (the main query is used and `per` is applied to it through `pre_get_posts`). To show a fixed "latest 3" block on the home page, write `inherit:false` explicitly, as above.
+
+### Common mistakes
+
+| Markup | Problem | Fix |
+|---|---|---|
+| `posts` without a `post` inside | `post` is the required loop item | Put one `data-slot="post"` inside |
+| `comment-form` inside `comment` | It is moved out, with a warning | Put it inside `comments` but outside the item, or after it |
+| `comment-content` outside a comment | Wrong position | Only inside `comment` |
+| `comments per:10` | Controlled by Settings > Discussion; warning | Remove it and set it in the admin |
+| `terms type:text` | WordPress always outputs links; warning | Remove `type` |
+| An invented `data-slot="card"` | Unknown slot; the export stops | Use only the slots in section 3 |
+
+## 6. Add a slot or a target
 
 Add one function to `core/engines/semantic-html/targets/wp/slots.ts` (register it in `wpSlots`, declare arguments in `spec.args`), add a row here, and a test in `tests/semantic-html/compile-wp.test.ts`. For another target copy `targets/wp/` to `targets/<id>/` and replace `slots.ts`, `routes.json` and the hooks in `index.ts`.

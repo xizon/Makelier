@@ -176,7 +176,339 @@ Makelier 可以把 `pages/` 里 SSR 渲染后的 HTML，按 `data-slot` 编译�
 - `post-template` 由 WordPress 输出 `ul > li`；如果你的列表外层是 `ul`/`ol`，会被合并进去；其它情况请给 `.wp-block-post-template` 清除默认列表样式。
 - 模板页面的 CSS / JS 会在对应模板（和所有 `parts-*`）被使用时自动加载。
 
-## 5. 新增 Slot
+## 5. 范例（可直接复制）
+
+下面是 WordPress 常用页面的标准写法。每个范例对应一个 `pages/<文件夹>/`，复制后只需要改 class 和样式。
+
+使用说明：
+
+- 范例是纯 HTML，class 是通用的语义名（`site-header`、`post-card` …），**没有使用 Tailwind**。你可以保留这些 class 并在 `style.css` 里写样式，也可以换成自己的 class。
+- 放进 `index.tsx` 的 `return (...)` 时，把 `class` 改成 `className`，并保证标签闭合（`<img ... />`）。
+- `data-slot` 元素里的示例文字、图片、链接会在导出时丢弃，只用来在静态预览里撑起版式。写 1 个 `post` / `comment` 即可，多写的会被忽略。
+- 页头页脚放在 `parts-header`、`parts-footer`，所有模板自动引用，范例里的模板不需要再写它们。
+- `nav` 里的菜单项只是示意，实际菜单在 WordPress 后台“外观 > 菜单”里维护。
+- 参数值含空格或引号时，`data-slot` 属性改用单引号包住，如 `data-slot='terms separator:", "'`。
+- 所有 slot 和参数都来自第 3 节的列表。导出前如果有写错，会得到红色报错和 “Did you mean …” 提示。
+
+范例一览：
+
+| 范例 | 文件夹 | 用到的主要 slot |
+|---|---|---|
+| 5.1 页头 | `parts-header` | `site-logo` `site-title` `nav` `search-form` |
+| 5.2 页脚 | `parts-footer` | `site-title` `site-tagline` `nav` |
+| 5.3 文章列表首页 | `blog`（也可用于 `default`） | `posts` `post` `pagination` |
+| 5.4 文章详情页 | `single` | `title` `terms` `author` `content` `prev-post` `comments` |
+| 5.5 普通页面 | `page` | `title` `image` `content` |
+| 5.6 归档页 | `archive` | `archive-title` `term-description` `posts` |
+| 5.7 搜索结果页 | `search` | `search-form` `archive-title` `no-results` |
+| 5.8 404 页 | `404` | `search-form`（其余为静态内容） |
+| 5.9 作者页 | `author` | `author-name` `avatar` `author-bio` `posts` |
+| 5.10 带最新文章的首页 | `front-page` | `posts per:3` |
+
+### 5.1 页头 `parts-header`
+
+```html
+<header class="site-header">
+  <div class="site-header__inner">
+    <div class="site-header__brand">
+      <div data-slot="site-logo width:48"></div>
+      <p class="site-header__title" data-slot="site-title">My Site</p>
+    </div>
+
+    <nav class="site-header__nav" data-slot="nav overlay:mobile">
+      <ul>
+        <li><a href="#">首页</a></li>
+        <li><a href="#">博客</a></li>
+        <li><a href="#">关于</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__search" data-slot='search-form placeholder:"搜索文章…"'>
+      <input type="search" placeholder="搜索文章…">
+    </div>
+  </div>
+</header>
+```
+
+### 5.2 页脚 `parts-footer`
+
+```html
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__about">
+      <p class="site-footer__title" data-slot="site-title">My Site</p>
+      <p class="site-footer__tagline" data-slot="site-tagline">站点简介</p>
+    </div>
+
+    <nav class="site-footer__nav" data-slot="nav overlay:never">
+      <ul>
+        <li><a href="#">隐私政策</a></li>
+        <li><a href="#">联系我们</a></li>
+      </ul>
+    </nav>
+
+    <p class="site-footer__copy">© 2026 My Site</p>
+  </div>
+</footer>
+```
+
+### 5.3 文章列表首页 `blog`
+
+“设置 > 阅读”里的文章页。同一份内容也可以放进 `default` 作为最终兜底模板。
+
+```html
+<main class="blog" data-slot="archive">
+  <header class="blog__header">
+    <h1>博客</h1>
+    <p>最新文章</p>
+  </header>
+
+  <section class="post-grid" data-slot="posts per:9 layout:grid-3">
+    <article class="post-card" data-slot="post">
+      <a class="post-card__media" data-slot="permalink">
+        <img data-slot="image ratio:16/9 fit:cover" alt="" src="cover.jpg">
+      </a>
+      <div class="post-card__body">
+        <div class="post-card__meta">
+          <span class="post-card__date" data-slot="date format:Y-m-d">2026-01-01</span>
+          <span class="post-card__terms" data-slot='terms taxonomy:category separator:", "'>分类</span>
+        </div>
+        <a data-slot="permalink"><h2 class="post-card__title" data-slot="title">文章标题</h2></a>
+        <div class="post-card__excerpt" data-slot="excerpt length:30">文章摘要</div>
+        <a class="post-card__more" data-slot="permalink">阅读全文</a>
+      </div>
+    </article>
+  </section>
+
+  <nav class="pagination" data-slot="pagination type:numbers">
+    <ul><li>1</li><li>2</li></ul>
+  </nav>
+</main>
+```
+
+### 5.4 文章详情页 `single`
+
+```html
+<main class="single" data-slot="single">
+  <article class="article">
+    <header class="article__header">
+      <div class="article__terms" data-slot='terms taxonomy:category separator:" / "'>分类</div>
+      <h1 class="article__title" data-slot="title">文章标题</h1>
+      <div class="article__meta">
+        <span class="article__author" data-slot="author avatar:true size:32">作者</span>
+        <span class="article__date" data-slot="date format:Y-m-d">2026-01-01</span>
+        <span class="article__comments" data-slot="comments-count">0</span>
+      </div>
+    </header>
+
+    <div class="article__cover" data-slot="image ratio:16/9 fit:cover">
+      <img alt="" src="cover.jpg">
+    </div>
+
+    <div class="article__content" data-slot="content">
+      <p>正文内容</p>
+    </div>
+
+    <footer class="article__footer">
+      <div class="article__tags" data-slot='terms taxonomy:tag prefix:"标签：" separator:", "'>标签</div>
+    </footer>
+  </article>
+
+  <nav class="post-nav">
+    <div class="post-nav__prev" data-slot="prev-post">上一篇 <span data-slot="prev-post-title">上一篇标题</span></div>
+    <div class="post-nav__next" data-slot="next-post">下一篇 <span data-slot="next-post-title">下一篇标题</span></div>
+  </nav>
+
+  <section class="comments" data-slot="comments">
+    <h2 class="comments__title" data-slot="comments-title">评论</h2>
+
+    <ol class="comment-list">
+      <li class="comment" data-slot="comment">
+        <div class="comment__author" data-slot="author avatar:true size:40">评论者</div>
+        <span class="comment__date" data-slot="date format:Y-m-d">2026-01-01</span>
+        <div class="comment__content" data-slot="comment-content">评论内容</div>
+        <a class="comment__reply" data-slot="comment-reply">回复</a>
+        <a class="comment__edit" data-slot="comment-edit">编辑</a>
+      </li>
+    </ol>
+
+    <div class="comments__pagination" data-slot="pagination type:prev-next"></div>
+  </section>
+
+  <div class="comment-form" data-slot="comment-form"></div>
+</main>
+```
+
+注意：`comment-form` 写在 `comments` 的后面、评论项的外面；`prev-post` / `next-post` 元素里的文字是按钮文字，里面再放 `prev-post-title` / `next-post-title` 才会显示文章标题。
+
+### 5.5 普通页面 `page`
+
+所有普通页面共用的模板。某一个页面要单独的版式，复制成 `page-{slug}`（如 `page-about`）。
+
+```html
+<main class="page" data-slot="page">
+  <article class="page-article">
+    <header class="page-article__header">
+      <h1 class="page-article__title" data-slot="title">页面标题</h1>
+    </header>
+
+    <div class="page-article__cover" data-slot="image ratio:21/9 fit:cover">
+      <img alt="" src="cover.jpg">
+    </div>
+
+    <div class="page-article__content" data-slot="content">
+      <p>页面内容</p>
+    </div>
+  </article>
+</main>
+```
+
+### 5.6 归档页 `archive`
+
+分类、标签、日期没有各自模板时都会用它，所以标题和描述用 slot 自动适配。
+
+```html
+<main class="archive" data-slot="archive">
+  <header class="archive__header">
+    <h1 class="archive__title" data-slot="archive-title">分类：新闻</h1>
+    <div class="archive__description" data-slot="term-description">分类说明</div>
+  </header>
+
+  <section class="post-list" data-slot="posts per:10 layout:list">
+    <article class="post-row" data-slot="post">
+      <a class="post-row__media" data-slot="permalink">
+        <img data-slot="image ratio:4/3 fit:cover" alt="" src="cover.jpg">
+      </a>
+      <div class="post-row__body">
+        <a data-slot="permalink"><h2 class="post-row__title" data-slot="title">文章标题</h2></a>
+        <span class="post-row__date" data-slot="date format:Y-m-d">2026-01-01</span>
+        <div class="post-row__excerpt" data-slot="excerpt length:40">摘要</div>
+      </div>
+    </article>
+  </section>
+
+  <nav class="pagination" data-slot="pagination type:both arrow:chevron">
+    <ul><li>1</li></ul>
+  </nav>
+</main>
+```
+
+需要分类页、标签页有独立版式时，把这份复制为 `category`、`tag`（或具体的 `category-{slug}`）再修改即可。
+
+### 5.7 搜索结果页 `search`
+
+```html
+<main class="search" data-slot="archive">
+  <header class="search__header">
+    <h1 class="search__title" data-slot='archive-title type:search prefix:"搜索结果："'>搜索结果：关键词</h1>
+    <div class="search__form" data-slot='search-form placeholder:"换个关键词试试"'>
+      <input type="search">
+    </div>
+  </header>
+
+  <section class="post-list" data-slot="posts per:10 layout:list">
+    <article class="post-row" data-slot="post">
+      <a data-slot="permalink"><h2 class="post-row__title" data-slot="title">文章标题</h2></a>
+      <div class="post-row__excerpt" data-slot="excerpt length:40">摘要</div>
+    </article>
+  </section>
+
+  <div class="search__empty" data-slot="no-results">
+    <p>没有找到相关内容，请换个关键词。</p>
+  </div>
+
+  <nav class="pagination" data-slot="pagination type:numbers">
+    <ul><li>1</li></ul>
+  </nav>
+</main>
+```
+
+`no-results` 对应 `query-no-results` 块，仅在搜索没有结果时显示。按规则 3，里面的示例文字会被丢弃，“无结果”的提示文案在导出后可到站点编辑器里调整。
+
+### 5.8 404 页 `404`
+
+```html
+<main class="not-found">
+  <div class="not-found__inner">
+    <p class="not-found__code">404</p>
+    <h1 class="not-found__title">页面不存在</h1>
+    <p class="not-found__text">你访问的页面可能已被移动或删除。</p>
+
+    <div class="not-found__search" data-slot='search-form placeholder:"搜索站内内容"'>
+      <input type="search">
+    </div>
+
+    <a class="not-found__home" href="/">返回首页</a>
+  </div>
+</main>
+```
+
+这一页没有动态数据，除了搜索框都是静态内容，会原样保留（包成 Custom HTML 块）；首页链接写 `/` 即可。
+
+### 5.9 作者页 `author`
+
+```html
+<main class="author" data-slot="archive">
+  <header class="author__header">
+    <div class="author__avatar" data-slot="avatar size:96"></div>
+    <h1 class="author__name" data-slot="author-name">作者姓名</h1>
+    <div class="author__bio" data-slot="author-bio">作者简介</div>
+  </header>
+
+  <section class="post-grid" data-slot="posts per:9 layout:grid-3">
+    <article class="post-card" data-slot="post">
+      <a data-slot="permalink"><img data-slot="image ratio:16/9 fit:cover" alt="" src="cover.jpg"></a>
+      <a data-slot="permalink"><h2 class="post-card__title" data-slot="title">文章标题</h2></a>
+      <span class="post-card__date" data-slot="date format:Y-m-d">2026-01-01</span>
+    </article>
+  </section>
+
+  <nav class="pagination" data-slot="pagination type:numbers">
+    <ul><li>1</li></ul>
+  </nav>
+</main>
+```
+
+### 5.10 带最新文章的首页 `front-page`
+
+首页里只想放一块“最新文章”，其余是静态区块时的写法。注意：只要页面里有 `data-slot`，这个首页就会被编译成模板，不再能在 Customizer 里编辑（见第 1 节“走 Customizer 还是走编译器”）。
+
+```html
+<main class="home">
+  <section class="home-hero">
+    <h1>欢迎来到 My Site</h1>
+    <p>一句话介绍你的网站。</p>
+    <a class="home-hero__cta" href="/blog/">查看博客</a>
+  </section>
+
+  <section class="home-latest">
+    <h2 class="home-latest__title">最新文章</h2>
+
+    <div class="post-grid" data-slot="posts per:3 layout:grid-3 inherit:false">
+      <article class="post-card" data-slot="post">
+        <a data-slot="permalink"><img data-slot="image ratio:16/9 fit:cover" alt="" src="cover.jpg"></a>
+        <a data-slot="permalink"><h3 class="post-card__title" data-slot="title">文章标题</h3></a>
+        <span class="post-card__date" data-slot="date format:Y-m-d">2026-01-01</span>
+      </article>
+    </div>
+  </section>
+</main>
+```
+
+首页类模板的 `posts` 默认 `inherit:true`（沿用主查询，`per` 会通过 `pre_get_posts` 应用到主查询）。要在首页固定显示“最新 3 篇”，请像范例这样显式写 `inherit:false`。
+
+### 常见错误
+
+| 写法 | 问题 | 正确 |
+|---|---|---|
+| `posts` 里没有 `post` | `post` 是必须的循环项 | 在里面写一个 `data-slot="post"` |
+| `comment-form` 写在 `comment` 里 | 会被移走并给出警告 | 放在 `comments` 内、评论项外，或其后 |
+| `comment-content` 写在评论项外 | 位置不对，报错 | 只能在 `comment` 里面 |
+| `comments per:10` | WordPress 由“设置 > 讨论”控制，给出警告 | 去掉，在后台设置 |
+| `terms type:text` | WordPress 总是输出链接，给出警告 | 去掉 `type` |
+| 随手写的 `data-slot="card"` | 未知 slot，导出中断 | 只用第 3 节列出的 slot |
+
+## 6. 新增 Slot
 
 1. 在 `core/engines/semantic-html/targets/wp/slots.ts` 里写一个函数并加入 `wpSlots`（函数名就是 slot 名，参数写在 `spec.args` 里，带类型检查）。
 2. 在本文档对应表格里补一行。

@@ -43,6 +43,7 @@ All detailed development rules live in `.ai/`. Read them on demand through the r
 | Build / create / validate commands | `.ai/knowledge/cli.md` | — |
 | Change the build system | Only after explicit user authorization, inspect the build files | `core/`, `vite.config.ts`, `runtime/` |
 | WordPress theme templates (single / archive / 404 / header / footer, `data-slot`) | `.ai/knowledge/wp-theme-slots.md` | `docs/en/slots.md` (slot list), the Site's `wp-theme-map.config.json` if present |
+| Create a whole base/demo site in one pass ("create a WordPress site", "build a static website", "starter site") | `.ai/skills/scaffold-site-demo/SKILL.md` | `.ai/knowledge/site-blueprints.md`; for WordPress also `.ai/knowledge/wp-theme-slots.md` and `docs/en/slots.md` (section 5 examples) |
 | Vague request to make a site/page ("make a company site for X", "build me a portfolio") | `.ai/skills/wizard-generate-site/SKILL.md` | the matched `.ai/packs/<name>.md` (frontmatter first, body only for the match) |
 
 

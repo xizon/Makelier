@@ -22,6 +22,7 @@ It is NOT React / Next.js / SPA. Never write code from memory of other framework
 | Find / reuse a component | `.ai/skills/find-component/SKILL.md` (read `component-index.json` only) |
 | Build / CLI | `.ai/knowledge/cli.md` |
 | WordPress theme templates (`data-slot`: single / archive / 404 / parts) | `.ai/knowledge/wp-theme-slots.md` |
+| Create a whole demo site (static or WordPress theme) in one pass | `.ai/skills/scaffold-site-demo/SKILL.md` + `.ai/knowledge/site-blueprints.md` |
 
    Read the long files (`page-rules.md`, `component-rules.md`, `style-rules.md`) only if the quickref does not answer your question.
 3. Read `sites/<site>/src/styles/tailwind.css` to get the Tailwind prefix. Never guess it.

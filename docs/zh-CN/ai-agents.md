@@ -70,6 +70,32 @@ sites/{your_site_name}/
 
 > 修改来源组件（所有引用它的 Site 都会受影响），还是在当前 Site 创建本地变体。
 
+## 4.4 一键创建网站 demo（静态站点或 WordPress 主题）
+
+想一次得到一个完整的基础网站，不用逐个页面、逐个组件说明，可以直接下达整站任务。Agent 会按固定蓝图依次完成：新建 Site → 写入基础样式 → 创建组件（页头、页脚、Hero、特性网格、文章列表、文章详情等）→ 创建全部标准页面 → 构建和校验。
+
+静态站点：
+
+> 请新建一个 Site，名字叫 demo-site，前缀 demo，生成一个静态的基础网站 demo（首页、关于、服务、博客、博客详情、联系、404）。
+
+WordPress 主题：
+
+> 请新建 demo-wp Site，生成一个 WordPress 主题 demo，并导出主题。
+
+Agent 最多只会问两个问题（要静态站点还是 WordPress 主题，以及新 Site 的名字和前缀），其余使用推荐默认值。
+
+| 目标 | 生成的页面 |
+|---|---|
+| 静态站点 | `home` `about` `services` `blog` `blog-post` `contact` `404` |
+| WordPress 主题 | `parts-header` `parts-footer` `front-page` `page-about` `page-contact` `page` `blog` `default` `single` `archive` `search` `404` |
+
+说明：
+
+- 选择 WordPress 主题时，Agent 会在最后执行 `npm run mkl -- export:wp-theme <site>`，主题输出在 `sites/<site>/dist-wp-theme/<slug>/`。`data-slot` 的写法见 [语义化 Slot](./slots.md) 的“范例”章节。
+- 文案使用 `[TO FILL: ...]` 占位，Agent 不会编造价格、地址、数据等信息。
+- 同一个 Site 可以同时选择两种目标，组件只创建一次，页面按目标分别生成。
+- 如果你只想要一个页面或一个组件，请直接说明，Agent 会走 [4.2](#42-使用步骤) 的流程。
+
 ---
 
 
