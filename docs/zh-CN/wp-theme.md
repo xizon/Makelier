@@ -1,4 +1,4 @@
-# \[补充\] WordPress 主题
+# \[附加说明\] WordPress 主题
 
 `npm run mkl -- export:wp-theme [site] [--no-build]` → `sites/<site>/dist-wp-theme/<slug>/`
 
