@@ -1,0 +1,32 @@
+<main class="mkl-container mkl-collection">
+  <header class="mkl-collection__header">
+    <h1 data-slot="title">Collection</h1>
+    <div class="mkl-prose" data-slot="content"></div>
+    <p class="mkl-muted"><span data-slot="product-count">0</span> products</p>
+  </header>
+
+  <div class="mkl-collection__tools">
+    <form class="mkl-filters" data-slot="filters"></form>
+    <form class="mkl-sort" data-slot="sort-by"></form>
+  </div>
+
+  <ul class="mkl-grid" data-slot="products per:12">
+    <li class="mkl-card" data-slot="product">
+      <a class="mkl-card__link" data-slot="permalink">
+        <img class="mkl-card__image" data-slot="image width:600" alt="" src="product.jpg">
+        <h2 class="mkl-card__title" data-slot="title">Product title</h2>
+      </a>
+      <p class="mkl-card__price">
+        <span data-slot="price from">$0.00</span>
+        <s class="mkl-card__compare" data-slot="compare-price">$0.00</s>
+        <span class="mkl-badge" data-slot="badge type:sold-out">Sold out</span>
+      </p>
+    </li>
+  </ul>
+
+  <nav class="mkl-pagination" data-slot="pagination">
+    <a href="#">1</a>
+  </nav>
+
+  <p class="mkl-empty" data-slot="no-results">No products found.</p>
+</main>

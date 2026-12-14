@@ -16,6 +16,7 @@ import {
     isText,
     parseHtmlFragment,
     removeAttr,
+    serializeAttributes,
     serializeNode,
     walkElements,
 } from './dom.ts';
@@ -451,6 +452,8 @@ function makeContext(el: HtmlElement, scope: string, st: State): SlotContext {
         classes: classList(el),
         id: getAttr(el, 'id'),
         attr: (name) => getAttr(el, name),
+        slotAttribute: st.attribute,
+        attributes: (opts) => serializeAttributes(el, [st.attribute, ...EDITOR_ATTRIBUTES, ...(opts?.omit ?? [])]),
 
         children: (next) => compileNodes(childNodesOf(el), next ?? scope, st),
         childrenOf: (target, next) => compileNodes(childNodesOf(target), next ?? scope, st),
@@ -599,7 +602,12 @@ function compile(html: string, options: CompileOptions): CompileResult {
         }
     }
 
-    if (route.kind === 'template' && options.autoParts !== false && !st.used.has('part')) {
+    if (
+        target.autoParts
+        && route.kind === 'template'
+        && options.autoParts !== false
+        && !st.used.has('part')
+    ) {
         markup = [
             target.partReference(target.autoParts.before, route),
             markup,

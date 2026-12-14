@@ -1,0 +1,25 @@
+<main class="mkl-container mkl-narrow">
+  <h1>Log in</h1>
+
+  <form class="mkl-form" data-slot="customer-form type:login">
+    <div class="mkl-error" data-slot="form-errors"></div>
+    <label class="mkl-field">Email
+      <input class="mkl-input" data-slot="customer-field name:email">
+    </label>
+    <label class="mkl-field">Password
+      <input class="mkl-input" data-slot="customer-field name:password">
+    </label>
+    <button class="mkl-button">Log in</button>
+  </form>
+
+  <h2 id="recover">Forgot your password?</h2>
+  <form class="mkl-form" data-slot="customer-form type:recover">
+    <p class="mkl-success" data-slot="form-success">We sent you an email with a link to reset your password.</p>
+    <label class="mkl-field">Email
+      <input class="mkl-input" data-slot="customer-field name:recover-email">
+    </label>
+    <button class="mkl-button mkl-button--secondary">Reset password</button>
+  </form>
+
+  <p><a data-slot="customer-link type:register">Create account</a></p>
+</main>

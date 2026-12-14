@@ -37,9 +37,10 @@ Principles:
 | `knowledge/site-rules.md` | Access scope, `site.json`, Tailwind prefix summary & pointer, `site.html`, External dependencies, cross-Site reuse pointer |
 | `knowledge/component-rules.md` | The six component files, **authoring forms (full three-layer default, lighter forms when requested)**, controller cleanup, component-specific styling highlights, manifest fields, `examples.md` documentation rules, checklist |
 | `knowledge/page-rules.md` | The three page files, the single `index.tsx` entry and its required structure, page-specific styling highlights, manifest and SEO fields (`bodyClass`, no `entry`), checklist |
-| `knowledge/wp-theme-slots.md` | WordPress theme templates from `data-slot`: folder → template table, authoring rules. Mirror changes in `docs/*/slots.md` and keep the slot list there in sync with `core/engines/semantic-html/targets/wp/slots.ts` |
+| `knowledge/wp-theme-slots.md` | WordPress theme templates from `data-slot`: folder → template table, authoring rules. Mirror changes in `docs/*/slots-wp.md` (routes, examples) and `docs/*/slots.md` (slot list), and keep the slot list in sync with `core/engines/semantic-html/targets/wp/slots.ts` |
+| `knowledge/shopify-theme-slots.md` | Shopify theme templates from `data-slot`: folder → output table, the slot list that exists, differences from WordPress. Mirror changes in `docs/*/slots-shopify.md` (routes, defaults, examples), `docs/*/slots.md` (slot list) and `docs/*/shopify-theme.md`, and keep the slot list in sync with `core/engines/semantic-html/targets/shopify/slots/` and `slots-specific/` |
 | `knowledge/cli.md` | Build, typecheck and create commands, single vs multi-Site usage, failure handling |
-| `knowledge/site-blueprints.md` | Fixed component list, page list (static and WordPress), slot-ready component rules and default tokens for the one-pass demo site. WordPress folder names must stay in sync with the route table in `docs/*/slots.md` |
+| `knowledge/site-blueprints.md` | Fixed component list, page list (static and WordPress), slot-ready component rules and default tokens for the one-pass demo site. WordPress folder names must stay in sync with the route table in `docs/*/slots-wp.md` |
 | `skills/find-component/` | Find reusable components (indexes only), locally then across Sites |
 | `skills/reuse-cross-site/` | Use another Site's component or asset through `@/site/` |
 | `skills/create-component/` | Create or modify a component, end to end |

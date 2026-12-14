@@ -1,0 +1,25 @@
+<main class="mkl-container mkl-product">
+  <div class="mkl-product__media" data-slot="gallery width:900">
+    <img class="mkl-product__image" alt="" src="product.jpg">
+  </div>
+
+  <div class="mkl-product__info">
+    <p class="mkl-muted" data-slot="vendor">Vendor</p>
+    <h1 class="mkl-product__title" data-slot="title">Product title</h1>
+
+    <p class="mkl-product__price">
+      <span data-slot="price">$0.00</span>
+      <s class="mkl-product__compare" data-slot="compare-price">$0.00</s>
+      <span class="mkl-badge" data-slot="badge">Sale</span>
+    </p>
+
+    <form class="mkl-product__form" data-slot="product-form">
+      <select class="mkl-select" data-slot="variant-picker"></select>
+      <input class="mkl-input" data-slot="quantity">
+      <button class="mkl-button" data-slot="add-to-cart soldout:Sold-out">Add to cart</button>
+      <div class="mkl-product__checkout" data-slot="buy-buttons"></div>
+    </form>
+
+    <div class="mkl-prose" data-slot="content"><p>Product description</p></div>
+  </div>
+</main>

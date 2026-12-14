@@ -1,0 +1,26 @@
+<main class="mkl-container mkl-search">
+  <h1 data-slot="title">Search</h1>
+
+  <form class="mkl-search__form" data-slot="search-form">
+    <input class="mkl-input" type="search" placeholder="Search our store" aria-label="Search">
+    <button class="mkl-button" type="submit">Search</button>
+  </form>
+
+  <p class="mkl-muted"><span data-slot="product-count">0</span> results</p>
+
+  <ul class="mkl-grid" data-slot="posts per:12">
+    <li class="mkl-card" data-slot="post">
+      <a class="mkl-card__link" data-slot="permalink">
+        <img class="mkl-card__image" data-slot="image width:600" alt="" src="result.jpg">
+        <h2 class="mkl-card__title" data-slot="title">Result title</h2>
+      </a>
+      <p data-slot="excerpt length:20">Result excerpt</p>
+    </li>
+  </ul>
+
+  <nav class="mkl-pagination" data-slot="pagination">
+    <a href="#">1</a>
+  </nav>
+
+  <p class="mkl-empty" data-slot="no-results">No results found.</p>
+</main>

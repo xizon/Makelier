@@ -1,10 +1,10 @@
-# 14. Makelier Configuration
+# 16. Makelier Configuration
 
 [🏠 Back to Main README](../../README.md#table-of-contents)
 
 Makelier supports project-level configuration through `makelier.config.ts` in the project root.
 
-## 14.1 Build Options
+## 16.1 Build Options
 
 | Option | Default | Description |
 |---|---|---|
@@ -14,7 +14,7 @@ Makelier supports project-level configuration through `makelier.config.ts` in th
 | `build.images.quality` | `80` | Set image compression quality (1–100). |
 | `build.images.formats` | `['jpeg', 'png', 'webp', 'avif']` | Specify the image formats to optimize. |
 
-## 14.2 Example
+## 16.2 Example
 
 ```ts
 export default {

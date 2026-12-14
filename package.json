@@ -1,6 +1,6 @@
 {
     "name": "makelier",
-    "version": "1.4.15",
+    "version": "1.4.16",
     "type": "module",
     "engines": {
         "node": ">=22.12.0"
@@ -23,10 +23,11 @@
         "tmpl:build": "tsx tools/template-releases/scripts/build.ts",
         "tmpl:publish": "tsx tools/template-releases/scripts/publish.ts",
         "build:wp-editor": "tsx plugins/wp-blocks/build-editor.ts",
-        "check:ai": "node tools/ai/check-ai.mjs"
-        
+        "check:ai": "node tools/ai/check-ai.mjs",
+        "check:shopify-theme": "tsx core/cli/index.ts export:shopify-theme --check"
     },
     "devDependencies": {
+        "@shopify/theme-check-node": "^4.1.0",
         "@tailwindcss/vite": "^4.3.5",
         "@types/adm-zip": "^0.5.8",
         "@types/node": "^22.20.5",

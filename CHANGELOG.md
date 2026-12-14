@@ -1,6 +1,12 @@
 # Changelog
 
 
+#### = 1.4.16-alpha (December 14, 2026) =
+
+* shopify-theme: new exporter, `npm run mkl -- export:shopify-theme [site] [--no-build]`. Output goes to `sites/<site>/dist-shopify-theme/<slug>/`
+* core: the Semantic HTML engine has a second target.
+
+
 #### = 1.4.15-alpha (December 8, 2026) =
 
 * core: Semantic HTML engine. Server-rendered HTML with `data-slot` is compiled to the templates and parts of an export target. 

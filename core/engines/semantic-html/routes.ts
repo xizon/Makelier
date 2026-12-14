@@ -12,6 +12,21 @@ import { SlotError } from './errors.ts';
 
 const SLUG = '{slug}';
 
+/** Output folders a route may point to, and the kind each one stands for. */
+const KINDS: Record<string, RouteMatch['kind']> = {
+    templates: 'template',
+    parts: 'part',
+    sections: 'section',
+    snippets: 'snippet',
+    layout: 'layout',
+};
+
+/**
+ * `<folder>/<name>.<ext>`; the name may contain dots (`page.about`) and one
+ * sub folder (`customers/login`, a Shopify template).
+ */
+const TEMPLATE_PATH = /^(templates|parts|sections|snippets|layout)\/([^/]+(?:\/[^/]+)?)\.(?:html|liquid|json)$/;
+
 /** Keys of the map file that are settings, not routes. */
 export interface MapSettings {
     /** `"$enabled": false` switches the engine off (every page keeps the old rule). */
@@ -63,12 +78,13 @@ export function matchRoute(name: string, table: RouteTable): RouteMatch | null {
 function build(key: string, slug: string, entry: RouteEntry): RouteMatch {
     const template = entry.template.split(SLUG).join(slug);
 
-    const match = /^(templates|parts)\/([^/]+)\.html$/.exec(template);
+    const match = TEMPLATE_PATH.exec(template);
 
     if (!match) {
         throw new SlotError(
             `Route "${key}": template "${entry.template}" must look like `
-            + '"templates/<name>.html" or "parts/<name>.html".',
+            + '"<folder>/<name>.<ext>", folder: templates, parts, sections, '
+            + 'snippets or layout; ext: html, liquid or json.',
         );
     }
 
@@ -82,7 +98,7 @@ function build(key: string, slug: string, entry: RouteEntry): RouteMatch {
         key,
         slug,
         template,
-        kind: match[1] === 'parts' ? 'part' : 'template',
+        kind: KINDS[match[1]],
         name: match[2],
         front: entry.front === true,
     };

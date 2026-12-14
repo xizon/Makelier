@@ -1455,8 +1455,12 @@ export interface RouteMatch {
     /** Resolved output file, e.g. "templates/page-home.html". */
     template: string;
 
-    /** "templates" or "parts", from the first folder of `template`. */
-    kind: 'template' | 'part';
+    /**
+     * From the first folder of `template`: templates/ → "template",
+     * parts/ → "part", sections/ → "section", snippets/ → "snippet",
+     * layout/ → "layout".
+     */
+    kind: 'template' | 'part' | 'section' | 'snippet' | 'layout';
 
     /** Template / part name without folder and extension. */
     name: string;
@@ -1519,6 +1523,16 @@ export interface SlotContext {
     classes: string[];
     id: string | undefined;
     attr(name: string): string | undefined;
+
+    /** Name of the slot attribute in use ("data-slot" unless overridden). */
+    slotAttribute: string;
+
+    /**
+     * The attributes of the element as written (` class="a" id="b"`, with a
+     * leading space), without the slot attribute and editor markers. For
+     * targets whose output is plain markup (Liquid): the slot keeps its tag.
+     */
+    attributes(options?: { omit?: string[] }): string;
 
     /** Compile the children of this element (static parts and nested slots). */
     children(scope?: string): string;
@@ -1609,8 +1623,12 @@ export interface SlotTarget {
      */
     structural(el: HtmlElement, inner: string, ctx: StructuralContext): string;
 
-    /** Names of the shared parts wrapped around templates, in order. */
-    autoParts: { before: string; after: string };
+    /**
+     * Names of the shared parts wrapped around templates, in order. A target
+     * whose header and footer live elsewhere (Shopify: section groups in the
+     * layout) leaves it out.
+     */
+    autoParts?: { before: string; after: string };
 
     /** Wrap a range of siblings in the loop's context (WordPress: wp:query). */
     wrapLoop(loop: SlotContext, inner: string): string;

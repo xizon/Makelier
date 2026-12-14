@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.4.15 alpha-green?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-v1.4.16 alpha-green?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License" />
   <img src="https://img.shields.io/badge/node-%3E%3D22.12.0-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -23,7 +23,7 @@
 
 
 
-**使用原生 Web 技术构建易于维护且可通过 AI 进行迭代的 HTML 网站。可一键导出为 WordPress 区块或主题。**
+**使用原生 Web 技术构建易于维护且可通过 AI 进行迭代的 HTML 网站。可一键导出 WordPress 区块/主题与 Shopify 主题。**
 
 AI 可以在几秒钟内生成一个网站，但真正的挑战在于如何让它保持可维护性。Makelier 将 HTML、CSS 和 JavaScript 组织成结构清晰的源文件，让 AI 生成的网站能够持续迭代，而不必每次都从头开始。
 
@@ -34,7 +34,7 @@ AI 可以在几秒钟内生成一个网站，但真正的挑战在于如何让�
 
 - **原生技术，无框架运行时。** 使用 **Template**（TSX，负责 HTML 结构）、**Controller**（TypeScript，负责交互逻辑）和 **Style**（Tailwind / 原生 CSS）进行开发。构建后输出独立的 HTML 页面和资源文件，无需 React 或 Vue 运行时。TSX 仅在构建阶段作为模板语法使用。
 - **专为 AI 辅助迭代而设计。** 每个组件都有清晰的结构（模板、控制器、样式），帮助内置 AI Agent 以及 Cursor、Codex、Antigravity 和 Claude Code 等外部工具进行有针对性的修改，并维护现有代码。
-- **不止于网站交付。** 通过一条命令，即可将可复用组件导出为 WordPress Block Plugin，或 React 应用。
+- **不止于网站交付。** 通过一条命令，即可将页面与可复用组件导出为 WordPress 区块插件/主题、Shopify 主题，或 React 应用。
 - **项目由你掌控。** 所有文件均保存在本地，您可以构建整洁且易于维护的 HTML 页面及静态资源，既可用于各类托管平台，也可集成到 PHP、Java、Next.js 或 WordPress 等环境中。
 
 ## 工作原理
@@ -64,15 +64,6 @@ Makelier 内置 AI Agent，可读取组件和页面索引，在你的 Site 中�
 - **本地执行：** Agent 在你的本地开发环境中运行。
 - **数据传输：** 使用云端模型时，请求中的提示词和相关项目上下文会发送到所配置的模型服务提供商。使用本地模型时，请求由本地推理服务处理，不会发送给云端模型服务提供商。
 
-## 适用人群
-
-**如果你符合以下情况，Makelier 可能适合你：**
-
-- 使用 AI 构建 HTML 静态网站，并希望获得易于定制、扩展以及集成到其他系统中的代码
-- 偏好原生 HTML/CSS/JS，而不是依赖前端框架运行时
-- 为客户开发网站，或构建可复用的 WordPress 区块或主题
-
-
 
 ## 功能特性
 
@@ -90,6 +81,7 @@ Makelier 内置 AI Agent，可读取组件和页面索引，在你的 Site 中�
 - 每个 Site 独立构建，并支持配置图片优化
 - 导出 WordPress Block Plugin，可用于客户项目或商业分发
 - 导出 WordPress 主题，并支持各页面的自定义面板
+- 导出 Shopify 主题，原生适配可视化编辑器与独立站上线
 - 导出 React 应用，方便在 React 项目中复用组件
 - 输出独立 HTML，可部署到 CDN、Nginx 或任何静态托管平台
 
@@ -112,13 +104,15 @@ Makelier 内置 AI Agent，可读取组件和页面索引，在你的 Site 中�
 - [11. 跨 Site 资源复用](./docs/zh-CN/cross-site-reuse.md)
 - [12. 在 React 项目中使用组件](./docs/zh-CN/react-integration.md)
 - [13. 在 WordPress 中使用 Block](./docs/zh-CN/wp-integration.md)
-- [14. Makelier 配置](./docs/zh-CN/sys-configuration.md)
-- [15. 浏览器与设备兼容性](#15-浏览器与设备兼容性)
-- [16. 参与贡献](#16-参与贡献)
-- [17. 插件](#17-插件)
-- [18. 开发环境](#18-开发环境)
-- [19. 支持与感谢](#19-支持与感谢)
-- [20. 许可证](#20-许可证)
+- [14. 应用于 WordPress 主题](./docs/zh-CN/wp-theme.md)
+- [15. 应用于 Shopify 主题](./docs/zh-CN/shopify-theme.md)
+- [16. Makelier 配置](./docs/zh-CN/sys-configuration.md)
+- [17. 浏览器与设备兼容性](#17-浏览器与设备兼容性)
+- [18. 参与贡献](#18-参与贡献)
+- [19. 插件](#19-插件)
+- [20. 开发环境](#20-开发环境)
+- [21. 支持与感谢](#21-支持与感谢)
+- [22. 许可证](#22-许可证)
 
 ## 1. 快速开始
 
@@ -222,13 +216,15 @@ Makelier/
 ## [11. 跨 Site 资源复用](./docs/zh-CN/cross-site-reuse.md)
 ## [12. 在 React 项目中使用组件](./docs/zh-CN/react-integration.md)
 ## [13. 在 WordPress 中使用 Block](./docs/zh-CN/wp-integration.md)
-## [14. Makelier 配置](./docs/zh-CN/sys-configuration.md)
+## [14. 应用于 WordPress 主题](./docs/zh-CN/wp-theme.md)
+## [15. 应用于 Shopify 主题](./docs/zh-CN/shopify-theme.md)
+## [16. Makelier 配置](./docs/zh-CN/sys-configuration.md)
 
 
 
-## 15. 浏览器与设备兼容性
+## 17. 浏览器与设备兼容性
 
-### 15.1 桌面端浏览器
+### 17.1 桌面端浏览器
 
 | 浏览器 | 最低版本 |
 | ----- | ----- |
@@ -238,7 +234,7 @@ Makelier/
 | **Mozilla Firefox** | **v117+** |
 | **Internet Explorer** | ❌ **Not supported** |
 
-### 15.2 移动操作系统与设备
+### 17.2 移动操作系统与设备
 
 | 操作系统/设备 | 浏览器 | 最低 OS 版本 |
 | ----- | ----- | ----- |
@@ -246,7 +242,7 @@ Makelier/
 | **Android phones / tablets** | **Chrome for Android** | **Android 10+** |
 
 
-## 16. 参与贡献
+## 18. 参与贡献
 
 **分享你的创作**
 
@@ -264,12 +260,12 @@ Makelier/
 - [ ] 所有依赖均声明在对应 Site 的 `package.json` 中。
 - [ ] 不提交生成文件（`dist/`、`index.json` 文件、`tsconfig.json`）。
 
-## 17. 插件
+## 19. 插件
 
 把一个文件夹放进 `plugins/`，即可添加你自己的 `mkl` 命令（例如自定义导出器）。详见 [插件手册](./docs/zh-CN/plugins.md)。
 
 
-## 18. 开发环境
+## 20. 开发环境
 
 - [Tailwind CSS](https://tailwindcss.com/) **4.x.x+**
 - [Vite](https://vite.dev/) **8.x.x+**
@@ -277,7 +273,7 @@ Makelier/
 - [Preact](https://preactjs.com/) **11.x.x+** （不包含在最终产物或浏览器运行时中。）
 
 
-## 19. 支持与感谢
+## 21. 支持与感谢
 
 Makelier 是一个开源项目，致力于将纯静态创意交互网站的开发流程工程化，让网站模板的创建、定制、复用、分享与交付变得更加简单高效，让静态网站开发回归创作本身。
 
@@ -289,7 +285,7 @@ Makelier 是一个开源项目，致力于将纯静态创意交互网站的开�
 
 **感谢你对 Makelier 的关注与支持！**
 
-## 20. 许可证
+## 22. 许可证
 
 Licensed under the [MIT](https://opensource.org/licenses/MIT).
 

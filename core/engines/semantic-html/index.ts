@@ -24,7 +24,8 @@ pages/<name>/index.tsx ──SSR──▶ HTML
 
 Targets
     targets/wp/        WordPress block theme   (wp:query, wp:post-title, ...)
-    targets/shopify/   (planned) same engine, its own slots.ts + routes.json
+    targets/shopify/   Shopify theme (Liquid); slots/ = shared vocabulary,
+                       slots-specific/ = Shopify only, plus routes.json
 
 */
 
@@ -33,6 +34,7 @@ export { parseSlot } from './parse-slot.ts';
 export { loadRoutes, matchRoute } from './routes.ts';
 export { SlotError, printSlotError, printSlotWarning } from './errors.ts';
 export { wpTarget } from './targets/wp/index.ts';
+export { shopifyTarget } from './targets/shopify/index.ts';
 
 export type {
     CompileOptions,

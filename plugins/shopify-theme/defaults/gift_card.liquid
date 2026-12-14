@@ -1,0 +1,37 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ 'Gift card' }} &ndash; {{ shop.name }}</title>
+  {{ content_for_header }}
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; color: #1f2933; background: #f7f7f8; }
+    main { max-width: 32rem; margin: 3rem auto; padding: 2rem; text-align: center; background: #fff; border-radius: .75rem; }
+    .code { font: 600 1.5rem/1.2 ui-monospace, monospace; letter-spacing: .08em; padding: 1rem; background: #f0f1f3; border-radius: .5rem; }
+    .muted { color: #6b7280; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>{{ shop.name }}</h1>
+    <p class="muted">Gift card</p>
+
+    {%- if gift_card.enabled == false or gift_card.expired -%}
+      <p>This gift card is no longer valid.</p>
+    {%- else -%}
+      <p>{{ gift_card.initial_value | money }}</p>
+      {%- if gift_card.balance != gift_card.initial_value -%}
+        <p class="muted">Balance: {{ gift_card.balance | money }}</p>
+      {%- endif -%}
+      <p class="code">{{ gift_card.code | format_code }}</p>
+      {%- if gift_card.expires_on -%}
+        <p class="muted">Expires {{ gift_card.expires_on | date: '%B %-d, %Y' }}</p>
+      {%- endif -%}
+    {%- endif -%}
+
+    <p><a href="{{ shop.url }}">Visit the store</a></p>
+  </main>
+</body>
+</html>

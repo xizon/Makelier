@@ -1,0 +1,18 @@
+<main class="mkl-container mkl-blog">
+  <h1 data-slot="title">Blog</h1>
+
+  <ul class="mkl-grid" data-slot="posts per:9">
+    <li class="mkl-card" data-slot="post">
+      <a data-slot="permalink"><img class="mkl-card__image" data-slot="image width:800" alt="" src="cover.jpg"></a>
+      <h2 class="mkl-card__title"><a data-slot="permalink"><span data-slot="title">Article title</span></a></h2>
+      <p class="mkl-muted"><time data-slot="date">January 1, 2026</time></p>
+      <p data-slot="excerpt length:30">Article excerpt</p>
+    </li>
+  </ul>
+
+  <nav class="mkl-pagination" data-slot="pagination">
+    <a href="#">1</a>
+  </nav>
+
+  <p class="mkl-empty" data-slot="no-results">No articles yet.</p>
+</main>

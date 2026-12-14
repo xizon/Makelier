@@ -1,462 +1,191 @@
-# \[Additional Notes\] Semantic slots: export pages as WordPress templates
+# \[Additional Notes\] Semantic slots: the slot reference
 
-Makelier can compile the server-rendered HTML of `pages/`, marked with `data-slot`, into the **templates/** and **parts/** of a WordPress block theme: single posts, archives, search, 404, header and footer.
+Makelier compiles the SSR-rendered HTML of `pages/` into the templates of a CMS theme, following `data-slot`. A page marked with slots becomes a dynamic template (an article, a product, a cart ...); the markup, classes and design stay yours.
 
-- The compiler lives in `core/engines/semantic-html/` and is not WordPress-only. The WordPress slot functions are in `targets/wp/`; a Shopify export adds `targets/shopify/` (its own `slots.ts` and `routes.json`).
-- The command is unchanged: `npm run mkl -- export:wp-theme <site>`.
-- Pages without `data-slot` behave exactly as before (Customizer pages).
+This page lists **every slot**: the ones both targets have, the WordPress ones and the Shopify ones. The route tables and copy-ready page examples are on one page for each target.
 
-## 1. Page folder → WordPress template (route table)
+| Target | Command | Route table and page examples | Export guide |
+|---|---|---|---|
+| WordPress block theme | `npm run mkl -- export:wp-theme <site>` | [WordPress slots](slots-wp.md) | [WordPress theme](wp-theme.md) |
+| Shopify theme (Online Store 2.0) | `npm run mkl -- export:shopify-theme <site>` | [Shopify slots](slots-shopify.md) | [Shopify theme](shopify-theme.md) |
 
-Default table: `core/engines/semantic-html/targets/wp/routes.json`.
+The compiler is in `core/engines/semantic-html/` and is not tied to one CMS; each target has its own slots (`targets/wp/`, `targets/shopify/`) and route table. Pages without `data-slot` are exported as before.
 
-### Common templates
+## 1. Which slots exist where
 
-| Folder | Output | Used for |
-|---|---|---|
-| `default` | `templates/index.html` | Final fallback of every template; can serve as a posts-list home page |
-| `front-page` | `templates/front-page.html` | The site home page, highest priority. Without `data-slot` it stays an editable static front page |
-| `blog` | `templates/home.html` | Posts home (the Posts page in Settings > Reading) |
-| `page` | `templates/page.html` | Generic template of every page |
-| `page-{slug}` | `templates/page-{slug}.html` | Template of one particular page, e.g. `page-about` |
-| `single` | `templates/single.html` | A single post |
-| `archive` | `templates/archive.html` | Post archive; also used for category, tag, author and date when they have no template |
-| `category` | `templates/category.html` | Category archive |
-| `tag` | `templates/tag.html` | Tag archive |
-| `author` | `templates/author.html` | Author archive |
-| `search` | `templates/search.html` | Search results |
-| `404` | `templates/404.html` | Page not found |
-| `parts-{slug}` | `parts/{slug}.html` | Shared parts, e.g. `parts-header`, `parts-footer`; templates include header and footer automatically |
-
-### Rarely needed templates
-
-Most sites do not need these. Without them WordPress falls back to the common templates above.
-
-| Folder | Output | Used for |
-|---|---|---|
-| `single-{slug}` | `templates/single-{slug}.html` | A single item of a custom post type (e.g. `product`) |
-| `archive-{slug}` | `templates/archive-{slug}.html` | Archive of a custom post type |
-| `category-{slug}` / `tag-{slug}` / `author-{slug}` | same name `.html` | One particular category / tag / author |
-| `singular` | `templates/singular.html` | Shared fallback of posts and pages; unused while `single` / `page` exist |
-| `taxonomy` / `taxonomy-{slug}` | same name `.html` | Archive of a custom taxonomy (e.g. "Product category") |
-| `date` | `templates/date.html` | Year / month / day archives; falls back to `archive` |
-| `attachment` | `templates/attachment.html` | The page of a media file. There are no attachment-specific slots yet; use `title`, `content`, `image` |
-| `privacy-policy` | `templates/privacy-policy.html` | The page chosen in Settings > Privacy; wins over `page` |
-
-For the full hierarchy see the WordPress documentation: [Template Hierarchy](https://developer.wordpress.org/themes/basics/template-hierarchy/).
-
-Fixed names win; then `{slug}` keys, longest prefix first.
-
-**No match:** the old rule applies: `pages/terms/` → `templates/page-terms.html`.
-
-### Customizer or compiler?
-
-The route only decides the **file name**. The content decides how the page is made:
-
-| Page | Result |
+| | Slots |
 |---|---|
-| Target is `page-*` / `front-page`, **no** `data-slot` | As before: a WordPress page edited in the Customizer |
-| Target is `page-*` / `front-page`, **with** `data-slot` | Compiled to a template (slots are dynamic, not editable in the Customizer) |
-| Anything else (`single`, `archive`, `404`, `parts-*`, `default`, ...) | Always compiled; parts without slots are kept as they are |
-
-### Custom map: `wp-theme-map.config.json`
-
-In the Site root, next to `site.json`. It is **merged** over the defaults: the same key replaces the default, `null` removes it.
-
-```json
-{
-  "static-{slug}": { "template": "templates/page-{slug}.html" },
-  "tag": null,
-  "$autoParts": true
-}
-```
-
-- `{slug}` only in keys ending in `-{slug}`; `template` must be `templates/*.html` or `parts/*.html`.
-- `$` keys are settings: `$autoParts` (add header/footer parts, default `true`), `$enabled: false` (engine off), `$slotAttribute` (attribute name, default `data-slot`).
-- Two folders that map to the same file are an error.
+| **Both** (same name, same meaning) | `posts` `post` `pagination` `no-results` `title` `permalink` `image` `excerpt` `content` `date` `author` `terms` `site-title` `nav` `search-form` `part` |
+| **WordPress only** | `archive` `single` `page` `archive-title` `term-description` `author-name` `author-bio` `avatar` `comments-count` `comments-link` `prev-post` `next-post` `prev-post-title` `next-post-title` `comments` `comment` `comments-title` `comment-content` `comment-reply` `comment-edit` `comment-form` `site-tagline` `site-logo` |
+| **Shopify only** | products, cart, customers and store slots, see 3.3 |
 
 ## 2. Writing slots
 
-See the examples in section 5. Rules:
+```html
+<main>
+  <section class="list" data-slot="posts per:12">
+    <article class="card" data-slot="post">
+      <a data-slot="permalink"><img data-slot="image" alt="" src="..."></a>
+      <h3 data-slot="title">Title</h3>
+      <div data-slot="excerpt">Excerpt</div>
+    </article>
+  </section>
+  <nav data-slot="pagination"><a href="#">1</a></nav>
+</main>
+```
 
-1. Elements without slots are kept (as Custom HTML blocks).
-2. An element that contains slots keeps its tag and classes (`div/section/article/main/header/footer/aside` become Group blocks; `ul/nav/form` ... are written as raw tags around the blocks).
-3. An element with `data-slot` is replaced by its block; the sample content inside is dropped.
-4. In loops (`posts`, `comments`) only the **first** `post` / `comment` is the template.
-5. Templates get `header` and `footer` template parts automatically, unless the page uses `data-slot="part name:..."`.
+Rules (both targets):
 
-Syntax: `data-slot="name key:value flag"`; quote values with spaces (`more:"Read more"`).
+1. An element without `data-slot` is output as written (WordPress: a Custom HTML block; Shopify: the markup itself).
+2. An element that has slots inside keeps its tag, class and attributes.
+3. An element with `data-slot` is replaced by what the slot prints; the static content inside (sample text, images, links) is dropped. A few slots read their own text as a label (`add-to-cart`, `remove`, `customer-link`, and `permalink` without content).
+4. Loops (`posts`, `comments`, `products`, `cart-items` ...) use only the **first** repeated item (`post`, `comment`, `product`, `cart-item` ...) as the template; the others are ignored.
+5. Header and footer: WordPress adds the `header` and `footer` template parts to each template; in Shopify they are section groups of the layout. Either way you write them as `parts-header` and `parts-footer`.
+6. Editor marks such as `data-block-id` are removed.
 
-Unknown slots or arguments, invalid values and misplaced slots stop the export with a **red** error that lists every problem (with "Did you mean ...?"). Arguments the target can not honour (e.g. `comments per` on WordPress) only give a **yellow** warning.
+### Syntax
 
-## 3. WordPress slots
+`data-slot="name key:value flag"`. Quote a value with spaces: `more:"Read more"`. Only the first `:` splits, so `format:H:i` and `ratio:16/9` work.
 
-| Slot | Arguments | Block |
-|---|---|---|
-| `archive` `single` `page` | – | keeps the element (main region marker) |
-| `part` | `name` | `template-part` |
-| `posts` | `id` `per` `orderBy` `sortOrder` `offset` `type` `sticky` `inherit` `layout`(list / grid-N) `page`(none/numbers/prev-next/both) | `query` + `post-template` |
-| `post` | – | the repeated item of `posts` (required) |
-| `pagination` | `for` `type`(numbers/prev-next/both) `arrow` | `query-pagination` (`comments-pagination` inside `comments`) |
-| `no-results` | – | `query-no-results` |
-| `archive-title` `term-description` | `type` `prefix` | `query-title`, `term-description` |
-| `title` | `link` | `post-title` (level from `h1`–`h6`) |
-| `permalink` | – | links a wrapped `title` / `image`; otherwise `read-more` |
-| `excerpt` `content` | `length` `more` | `post-excerpt`, `post-content` |
-| `image` | `ratio` `size` `fit` `link` | `post-featured-image` |
-| `date` | `format` `type` `link` | `post-date` (`comment-date` in comments) |
-| `author` | `avatar` `size` `bio` `byline` `link` | `post-author` (`comment-author-name` in comments) |
-| `author-name` `author-bio` `avatar` | `link` `size` | matching blocks |
-| `terms` | `taxonomy` `separator` `prefix` `suffix` | `post-terms` |
-| `comments-count` `comments-link` | – | matching blocks |
-| `prev-post` `next-post` | text inside = label; child `prev-post-title` / `next-post-title` shows the title | `post-navigation-link` |
-| `comments` `comment` `comments-title` | `page`; `per` `order` `asc` `desc` are Settings > Discussion (warning) | `comments`, `comment-template`, `comments-title` |
-| `comment-content` `comment-reply` `comment-edit` | only in a comment | matching blocks |
-| `comment-form` | – | default WordPress form; moved out of the comment item (warning) |
-| `site-title` `site-tagline` `site-logo` `nav` `search-form` | see `slots.ts` | matching blocks |
+### Errors
+
+An unknown slot, an unknown argument, an invalid value or a slot in the wrong place stops the export with a **red error** that lists every problem and says "Did you mean ...". An argument the target cannot honour but that is harmless (WordPress `comments per`) gives a **yellow warning**.
+
+A slot or argument of the *other* target is an unknown one too:
+
+| Writing | Result |
+|---|---|
+| `price` (Shopify slot) in a WordPress export | `Unknown slot "price" ... for target "wp"` |
+| `comments` (WordPress slot) in a Shopify export | `Unknown slot "comments" ... for target "shopify"` |
+| `image ratio:16/9` in a Shopify export | `Slot "image" has no argument "ratio". Allowed: width, lazy` |
+| `date format:Y-m-d` in a Shopify export | `Use one of: long, short, numeric` |
+
+So **a Site is exported to one kind of CMS**. If one Site has to serve both, use only the shared slots and the arguments both accept (3.1), and keep the pages that only one target understands out of the other's folder set.
+
+## 3. Slot reference
+
+### 3.1 Shared slots
+
+The same name and meaning in WordPress and Shopify. The arguments differ, because the two systems offer different things; the one column that is empty means the target takes no argument.
+
+| Slot | Shows | WordPress | Shopify |
+|---|---|---|---|
+| `posts` | A list of posts (WordPress) or articles (Shopify) | `id` `per` `orderBy` `sortOrder` `offset` `type` `sticky` `inherit` `layout` `page` → `query` + `post-template` | `id` `per` (1–50) `blog:<handle>` `page` → `blog.articles` on a blog template, `search.results` on search; `blog:x` makes a fixed list of `blogs['x'].articles` (no pagination) |
+| `post` | The repeated item of `posts` (required) | – | – |
+| `pagination` | Page links of the list | `for` `type` (numbers / prev-next / both) `arrow` (none / arrow / chevron) | `for` `type` (numbers / prev-next / both) |
+| `no-results` | A message when the list is empty | – | – (also the empty cart and the account without orders) |
+| `title` | The title of the post, page, product, article ... | `link` | `link` |
+| `permalink` | Links what is inside to the item; without content it is a "read more" | – | – |
+| `image` | The featured image | `ratio` `size` `fit` `link` | `width` `lazy` |
+| `excerpt` | A short text | `length` `more` | `length` `more` |
+| `content` | The full text | – | – |
+| `date` | The date | `format` (PHP, `Y-m-d`) `type` (published / modified) `link` | `format` (`long` `short` `numeric`) |
+| `author` | The author | `avatar` `size` `bio` `byline` `link` | – |
+| `terms` | Categories and tags | `taxonomy` `separator` `prefix` `suffix` `type` | `separator` (the tags of an article) |
+| `site-title` | The name of the site or store | `link` | `link` |
+| `nav` | A menu | `overlay` (never / mobile / always) | `menu:<handle>` (default `main-menu`) |
+| `search-form` | The search form | `label` `button` `placeholder` | – (the first `<input>` you write is kept and named `q`) |
+| `part` | A reusable piece | `name:<part>` → a template part | `name:<snippet>` → a snippet (`pages/snippets-<name>/`) |
+
+Details that only apply to WordPress:
 
 **`inherit`:** defaults to `true` on archive-like templates (the main query follows the category / search) and `false` elsewhere. With `inherit:true`, `per` is applied to the main query by the theme (`pre_get_posts`).
 
 **Pagination and `posts`:** put a separate `data-slot="pagination"` anywhere (it binds to its enclosing loop, else the closest previous `posts`, or `for:<id>`); the compiler wraps the sibling range of both in one query block, so the layout of the `posts` element is untouched. Or use `posts page:numbers` as a shorthand. If both exist, the standalone pagination wins (warning).
 
+Details that only apply to Shopify: the same applies to `pagination`: it must sit next to a paginated list (not `blog:x` / `collection:x`); the compiler puts `{% paginate %}` around both. `per` is 1–50.
+
+### 3.2 WordPress only
+
+| Slot | Arguments | Block |
+|---|---|---|
+| `archive` `single` `page` | – | keeps the element (main region marker) |
+| `archive-title` | `type` `prefix` | `query-title` |
+| `term-description` | – | `term-description` |
+| `author-name` `author-bio` `avatar` | `link` `size` | `post-author-name`, `post-author-biography`, `avatar` |
+| `comments-count` `comments-link` | – | `post-comments-count`, `post-comments-link` |
+| `prev-post` `next-post` | text inside = label; child `prev-post-title` / `next-post-title` shows the title | `post-navigation-link` |
+| `comments` `comment` `comments-title` | `page`; `per` `order` `asc` `desc` are Settings > Discussion (warning) | `comments`, `comment-template`, `comments-title` |
+| `comment-content` `comment-reply` `comment-edit` | only in a comment | matching blocks |
+| `comment-form` | – | default WordPress form; moved out of the comment item (warning) |
+| `site-tagline` `site-logo` | `width` `link` (logo) | `site-tagline`, `site-logo` |
+
+### 3.3 Shopify only
+
+**Product page**
+
+| Slot | Arguments | Liquid |
+|---|---|---|
+| `price` | `from` (list: "From" when the price varies) | price of the selected variant on a product page, `product.price` in a list, `line.final_price` in the cart |
+| `compare-price` | – | the price before the discount; shown when on sale |
+| `badge` | `type: sale / sold-out` | text inside is the label |
+| `vendor` `sku` | – | `product.vendor`, the SKU of the selected variant |
+| `availability` | `in` `out` (`-` is a space: `Sold-out`) | stock text of the selected variant |
+| `gallery` | `width` | every image of the product |
+| `product-form` | its class, id, `data-*` are kept | the element becomes Shopify's `{% form 'product' %}`; the other product slots go inside |
+| `variant-picker` | `price` (show the price in each option) | a `<select name="id">` with all variants; a small script updates price, availability and the address |
+| `quantity` | – | quantity to add (product), or `updates[]` of a cart line |
+| `add-to-cart` | `soldout` (text when sold out) | submit button; disabled when sold out; text inside is the label |
+| `buy-buttons` | – | dynamic checkout buttons (inside `product-form`) |
+
+**Lists**
+
+| Slot | Arguments | Liquid |
+|---|---|---|
+| `products` + `product` | `per` (1–50) `id` `page` `collection:<handle>` | `collection.products` (paginated) on a collection template; `collection:x` is a fixed list of `collections['x'].products` |
+| `collections` + `collection` | `per` `id` `page` | `collections` of the list-collections template (paginated) |
+| `filters` | `apply` (button text) | storefront filters of a collection or search (Search & Discovery app), as a form; nothing when none are set |
+| `sort-by` | – | a `select` of `sort_options`; the active filters are kept |
+| `product-count` | – | `collection.products_count`, `search.results_count` |
+
+**Cart**
+
+| Slot | Arguments | Liquid |
+|---|---|---|
+| `cart-form` | – | the cart's `<form>`; shown only when the cart has items |
+| `cart-items` + `cart-item` | – | `cart.items` (all lines) |
+| `variant-title` | – | "Large / Blue"; nothing for a product without options |
+| `line-total` `remove` | – | price × quantity of the line, the remove link |
+| `cart-note` `cart-total` | – | the order note field, `cart.total_price` |
+| `update-cart` `checkout-button` | – | the two submit buttons (`name="update"`, `name="checkout"`) |
+
+**Customer account** (classic customer accounts)
+
+| Slot | Arguments | Liquid |
+|---|---|---|
+| `customer-form` | `type` (login, register, recover, reset, activate, guest, storefront) | Shopify's form (`customer_login`, `create_customer`, ..., `storefront_password` for the password page) |
+| `customer-field` | `name` (email, password, new-password, password-confirmation, first-name, last-name, recover-email, storefront-password) | an `<input>` with the name Shopify expects |
+| `form-errors` `form-success` | – | the errors of the form; a message after it was accepted |
+| `customer-link` | `type` (login, register, account, addresses) | a link to the page of the account |
+| `logout-link` `customer-email` | – | the log-out link, the email of the customer |
+| `orders` + `order` | `per` `id` `page` | `customer.orders` (paginated) |
+| `order-items` + `order-item` | – | `order.line_items` |
+| `order-total` `order-subtotal` `order-shipping` `order-status` | – | amounts and status of an order |
+| `order-address` | `type` (shipping / billing) | the formatted address |
+
+Inside a list or an order, `title`, `permalink`, `image` and `date` read the item (order number, cart line product ...).
+
+**Site**
+
+| Slot | Arguments | Liquid |
+|---|---|---|
+| `logo` | `width` | the logo of the theme settings (the export adds the setting), else the shop name |
+| `cart-link` `cart-count` | `hideEmpty` | link to the cart; number of items |
+| `account-link` | `account` (text for customers; `-` is a space) | "Log in" (the text you write) for visitors, "Account" for customers |
+| `store-link` | `type` (home, products, collections, cart, search) | a link built from the store's routes, so a language prefix is kept |
+| `localization` | `type` (country / language / both) | the country and language selector (only when the store has more than one) |
+| `search-suggest` | `limit` | product suggestions while typing (Predictive Search API), inside the search form |
+| `password-message` | – | the message of the password page |
+
 ## 4. Notes
 
-- **shadcn/ui and similar libraries** also output `data-slot`. Unknown slots are errors, so set `$slotAttribute` (e.g. `data-mkl-slot`) in the map file for such sites.
-- `post-template` prints its own `ul > li`; a `ul`/`ol` that only wraps the item is merged into it.
-- A template page's CSS/JS (and those of every `parts-*`) are loaded when that template is used.
+- **Conflicts with shadcn/ui and similar:** these libraries also write `data-slot="card"` and so on. An unknown slot is an error, so on such pages set `$slotAttribute` in the map file of the target (`wp-theme-map.config.json`, `shopify-theme-map.config.json`) to another attribute name, for example `data-mkl-slot`.
+- A slot used on a template that cannot give it is an error with the list of what is allowed.
 
-## 5. Examples (copy and paste)
+## 5. Add a slot or a target
 
-Standard markup for the pages WordPress sites use most. Each example is one `pages/<folder>/`: copy it, then change the classes and add your own styles.
+1. Write one function. A slot both targets have keeps the **same name and meaning** and goes next to the others in the target: `targets/wp/slots.ts` (`wpSlots`), or `targets/shopify/slots/` (the vocabulary shared with other targets). A slot only one target needs goes to `targets/shopify/slots-specific/`. Declare the arguments in `spec.args`, they are type-checked.
+2. Add it to the tables above and, if it belongs to a page, to the examples of the target.
+3. Add a test: `tests/semantic-html/compile-wp.test.ts`, `compile-shopify.test.ts` or `compile-shopify-store.test.ts`.
 
-How to use them:
-
-- The examples are plain HTML with generic semantic classes (`site-header`, `post-card`, ...). **They do not use Tailwind.** Keep the classes and write the CSS in `style.css`, or replace them with your own.
-- Inside `index.tsx`, write `className` instead of `class` and close every tag (`<img ... />`).
-- Sample text, images and links inside a `data-slot` element are dropped at export; they only give the static preview its layout. One `post` / `comment` is enough, extra ones are ignored.
-- Put the header and footer in `parts-header` and `parts-footer`; every template includes them automatically, so the examples below do not repeat them.
-- The menu items inside `nav` are placeholders. The real menu is managed in WordPress under Appearance > Menus.
-- If an argument value contains spaces or quotes, wrap the attribute in single quotes: `data-slot='terms separator:", "'`.
-- Every slot and argument comes from the list in section 3. A typo stops the export with a red error and a "Did you mean ..." hint.
-
-Overview:
-
-| Example | Folder | Main slots |
-|---|---|---|
-| 5.1 Header | `parts-header` | `site-logo` `site-title` `nav` `search-form` |
-| 5.2 Footer | `parts-footer` | `site-title` `site-tagline` `nav` |
-| 5.3 Posts home | `blog` (also usable as `default`) | `posts` `post` `pagination` |
-| 5.4 Single post | `single` | `title` `terms` `author` `content` `prev-post` `comments` |
-| 5.5 Page | `page` | `title` `image` `content` |
-| 5.6 Archive | `archive` | `archive-title` `term-description` `posts` |
-| 5.7 Search results | `search` | `search-form` `archive-title` `no-results` |
-| 5.8 404 | `404` | `search-form` (the rest is static) |
-| 5.9 Author | `author` | `author-name` `avatar` `author-bio` `posts` |
-| 5.10 Home with latest posts | `front-page` | `posts per:3` |
-
-### 5.1 Header `parts-header`
-
-```html
-<header class="site-header">
-  <div class="site-header__inner">
-    <div class="site-header__brand">
-      <div data-slot="site-logo width:48"></div>
-      <p class="site-header__title" data-slot="site-title">My Site</p>
-    </div>
-
-    <nav class="site-header__nav" data-slot="nav overlay:mobile">
-      <ul>
-        <li><a href="#">Home</a></li>
-        <li><a href="#">Blog</a></li>
-        <li><a href="#">About</a></li>
-      </ul>
-    </nav>
-
-    <div class="site-header__search" data-slot='search-form placeholder:"Search posts…"'>
-      <input type="search" placeholder="Search posts…">
-    </div>
-  </div>
-</header>
-```
-
-### 5.2 Footer `parts-footer`
-
-```html
-<footer class="site-footer">
-  <div class="site-footer__inner">
-    <div class="site-footer__about">
-      <p class="site-footer__title" data-slot="site-title">My Site</p>
-      <p class="site-footer__tagline" data-slot="site-tagline">Site tagline</p>
-    </div>
-
-    <nav class="site-footer__nav" data-slot="nav overlay:never">
-      <ul>
-        <li><a href="#">Privacy Policy</a></li>
-        <li><a href="#">Contact</a></li>
-      </ul>
-    </nav>
-
-    <p class="site-footer__copy">© 2026 My Site</p>
-  </div>
-</footer>
-```
-
-### 5.3 Posts home `blog`
-
-The Posts page from Settings > Reading. The same markup also works in `default`, the final fallback template.
-
-```html
-<main class="blog" data-slot="archive">
-  <header class="blog__header">
-    <h1>Blog</h1>
-    <p>Latest posts</p>
-  </header>
-
-  <section class="post-grid" data-slot="posts per:9 layout:grid-3">
-    <article class="post-card" data-slot="post">
-      <a class="post-card__media" data-slot="permalink">
-        <img data-slot="image ratio:16/9 fit:cover" alt="" src="cover.jpg">
-      </a>
-      <div class="post-card__body">
-        <div class="post-card__meta">
-          <span class="post-card__date" data-slot="date format:Y-m-d">2026-01-01</span>
-          <span class="post-card__terms" data-slot='terms taxonomy:category separator:", "'>Category</span>
-        </div>
-        <a data-slot="permalink"><h2 class="post-card__title" data-slot="title">Post title</h2></a>
-        <div class="post-card__excerpt" data-slot="excerpt length:30">Post excerpt</div>
-        <a class="post-card__more" data-slot="permalink">Read more</a>
-      </div>
-    </article>
-  </section>
-
-  <nav class="pagination" data-slot="pagination type:numbers">
-    <ul><li>1</li><li>2</li></ul>
-  </nav>
-</main>
-```
-
-### 5.4 Single post `single`
-
-```html
-<main class="single" data-slot="single">
-  <article class="article">
-    <header class="article__header">
-      <div class="article__terms" data-slot='terms taxonomy:category separator:" / "'>Category</div>
-      <h1 class="article__title" data-slot="title">Post title</h1>
-      <div class="article__meta">
-        <span class="article__author" data-slot="author avatar:true size:32">Author</span>
-        <span class="article__date" data-slot="date format:Y-m-d">2026-01-01</span>
-        <span class="article__comments" data-slot="comments-count">0</span>
-      </div>
-    </header>
-
-    <div class="article__cover" data-slot="image ratio:16/9 fit:cover">
-      <img alt="" src="cover.jpg">
-    </div>
-
-    <div class="article__content" data-slot="content">
-      <p>Post content</p>
-    </div>
-
-    <footer class="article__footer">
-      <div class="article__tags" data-slot='terms taxonomy:tag prefix:"Tags: " separator:", "'>Tags</div>
-    </footer>
-  </article>
-
-  <nav class="post-nav">
-    <div class="post-nav__prev" data-slot="prev-post">Previous <span data-slot="prev-post-title">Previous title</span></div>
-    <div class="post-nav__next" data-slot="next-post">Next <span data-slot="next-post-title">Next title</span></div>
-  </nav>
-
-  <section class="comments" data-slot="comments">
-    <h2 class="comments__title" data-slot="comments-title">Comments</h2>
-
-    <ol class="comment-list">
-      <li class="comment" data-slot="comment">
-        <div class="comment__author" data-slot="author avatar:true size:40">Commenter</div>
-        <span class="comment__date" data-slot="date format:Y-m-d">2026-01-01</span>
-        <div class="comment__content" data-slot="comment-content">Comment text</div>
-        <a class="comment__reply" data-slot="comment-reply">Reply</a>
-        <a class="comment__edit" data-slot="comment-edit">Edit</a>
-      </li>
-    </ol>
-
-    <div class="comments__pagination" data-slot="pagination type:prev-next"></div>
-  </section>
-
-  <div class="comment-form" data-slot="comment-form"></div>
-</main>
-```
-
-Notes: `comment-form` goes after `comments`, outside the comment item. The text inside `prev-post` / `next-post` is the link label; add `prev-post-title` / `next-post-title` inside to show the post title.
-
-### 5.5 Page `page`
-
-The generic template of every page. To give one page its own layout, copy this to `page-{slug}` (for example `page-about`).
-
-```html
-<main class="page" data-slot="page">
-  <article class="page-article">
-    <header class="page-article__header">
-      <h1 class="page-article__title" data-slot="title">Page title</h1>
-    </header>
-
-    <div class="page-article__cover" data-slot="image ratio:21/9 fit:cover">
-      <img alt="" src="cover.jpg">
-    </div>
-
-    <div class="page-article__content" data-slot="content">
-      <p>Page content</p>
-    </div>
-  </article>
-</main>
-```
-
-### 5.6 Archive `archive`
-
-Used for category, tag and date archives that have no template of their own, so the title and description adapt through slots.
-
-```html
-<main class="archive" data-slot="archive">
-  <header class="archive__header">
-    <h1 class="archive__title" data-slot="archive-title">Category: News</h1>
-    <div class="archive__description" data-slot="term-description">Category description</div>
-  </header>
-
-  <section class="post-list" data-slot="posts per:10 layout:list">
-    <article class="post-row" data-slot="post">
-      <a class="post-row__media" data-slot="permalink">
-        <img data-slot="image ratio:4/3 fit:cover" alt="" src="cover.jpg">
-      </a>
-      <div class="post-row__body">
-        <a data-slot="permalink"><h2 class="post-row__title" data-slot="title">Post title</h2></a>
-        <span class="post-row__date" data-slot="date format:Y-m-d">2026-01-01</span>
-        <div class="post-row__excerpt" data-slot="excerpt length:40">Excerpt</div>
-      </div>
-    </article>
-  </section>
-
-  <nav class="pagination" data-slot="pagination type:both arrow:chevron">
-    <ul><li>1</li></ul>
-  </nav>
-</main>
-```
-
-For a separate layout for categories or tags, copy it to `category`, `tag` (or a specific `category-{slug}`) and edit.
-
-### 5.7 Search results `search`
-
-```html
-<main class="search" data-slot="archive">
-  <header class="search__header">
-    <h1 class="search__title" data-slot='archive-title type:search prefix:"Search results for: "'>Search results for: keyword</h1>
-    <div class="search__form" data-slot='search-form placeholder:"Try another keyword"'>
-      <input type="search">
-    </div>
-  </header>
-
-  <section class="post-list" data-slot="posts per:10 layout:list">
-    <article class="post-row" data-slot="post">
-      <a data-slot="permalink"><h2 class="post-row__title" data-slot="title">Post title</h2></a>
-      <div class="post-row__excerpt" data-slot="excerpt length:40">Excerpt</div>
-    </article>
-  </section>
-
-  <div class="search__empty" data-slot="no-results">
-    <p>Nothing found. Try another keyword.</p>
-  </div>
-
-  <nav class="pagination" data-slot="pagination type:numbers">
-    <ul><li>1</li></ul>
-  </nav>
-</main>
-```
-
-`no-results` maps to the `query-no-results` block and only shows when the search finds nothing. By rule 3 the sample text inside is dropped; adjust the "nothing found" wording in the Site Editor after export.
-
-### 5.8 404 `404`
-
-```html
-<main class="not-found">
-  <div class="not-found__inner">
-    <p class="not-found__code">404</p>
-    <h1 class="not-found__title">Page not found</h1>
-    <p class="not-found__text">The page may have been moved or deleted.</p>
-
-    <div class="not-found__search" data-slot='search-form placeholder:"Search the site"'>
-      <input type="search">
-    </div>
-
-    <a class="not-found__home" href="/">Back to home</a>
-  </div>
-</main>
-```
-
-Apart from the search box this page is static and kept as it is (wrapped in Custom HTML blocks). Link home with `/`.
-
-### 5.9 Author `author`
-
-```html
-<main class="author" data-slot="archive">
-  <header class="author__header">
-    <div class="author__avatar" data-slot="avatar size:96"></div>
-    <h1 class="author__name" data-slot="author-name">Author name</h1>
-    <div class="author__bio" data-slot="author-bio">Author bio</div>
-  </header>
-
-  <section class="post-grid" data-slot="posts per:9 layout:grid-3">
-    <article class="post-card" data-slot="post">
-      <a data-slot="permalink"><img data-slot="image ratio:16/9 fit:cover" alt="" src="cover.jpg"></a>
-      <a data-slot="permalink"><h2 class="post-card__title" data-slot="title">Post title</h2></a>
-      <span class="post-card__date" data-slot="date format:Y-m-d">2026-01-01</span>
-    </article>
-  </section>
-
-  <nav class="pagination" data-slot="pagination type:numbers">
-    <ul><li>1</li></ul>
-  </nav>
-</main>
-```
-
-### 5.10 Home with latest posts `front-page`
-
-For a home page that is mostly static with one "latest posts" block. As soon as the page contains `data-slot` it is compiled to a template and is no longer editable in the Customizer (see "Customizer or compiler?" in section 1).
-
-```html
-<main class="home">
-  <section class="home-hero">
-    <h1>Welcome to My Site</h1>
-    <p>One sentence about your site.</p>
-    <a class="home-hero__cta" href="/blog/">Read the blog</a>
-  </section>
-
-  <section class="home-latest">
-    <h2 class="home-latest__title">Latest posts</h2>
-
-    <div class="post-grid" data-slot="posts per:3 layout:grid-3 inherit:false">
-      <article class="post-card" data-slot="post">
-        <a data-slot="permalink"><img data-slot="image ratio:16/9 fit:cover" alt="" src="cover.jpg"></a>
-        <a data-slot="permalink"><h3 class="post-card__title" data-slot="title">Post title</h3></a>
-        <span class="post-card__date" data-slot="date format:Y-m-d">2026-01-01</span>
-      </article>
-    </div>
-  </section>
-</main>
-```
-
-`posts` on home-like templates defaults to `inherit:true` (the main query is used and `per` is applied to it through `pre_get_posts`). To show a fixed "latest 3" block on the home page, write `inherit:false` explicitly, as above.
-
-### Common mistakes
-
-| Markup | Problem | Fix |
-|---|---|---|
-| `posts` without a `post` inside | `post` is the required loop item | Put one `data-slot="post"` inside |
-| `comment-form` inside `comment` | It is moved out, with a warning | Put it inside `comments` but outside the item, or after it |
-| `comment-content` outside a comment | Wrong position | Only inside `comment` |
-| `comments per:10` | Controlled by Settings > Discussion; warning | Remove it and set it in the admin |
-| `terms type:text` | WordPress always outputs links; warning | Remove `type` |
-| An invented `data-slot="card"` | Unknown slot; the export stops | Use only the slots in section 3 |
-
-## 6. Add a slot or a target
-
-Add one function to `core/engines/semantic-html/targets/wp/slots.ts` (register it in `wpSlots`, declare arguments in `spec.args`), add a row here, and a test in `tests/semantic-html/compile-wp.test.ts`. For another target copy `targets/wp/` to `targets/<id>/` and replace `slots.ts`, `routes.json` and the hooks in `index.ts`.
+A new target (another CMS): copy `targets/shopify/` as `targets/<id>/`, replace `routes.json`, the slots and the hooks in `index.ts` (`wrapStatic` / `structural` / `wrapLoop` / `partReference`), and export it from `core/engines/semantic-html/index.ts`. An exporter plugin in `plugins/` collects the pages and writes the files.

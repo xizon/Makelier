@@ -1,0 +1,92 @@
+/*
+ * Base style of the default templates Makelier adds to a Shopify theme when
+ * the Site has no page for them. It only styles the "mkl-" classes: replace the
+ * markup with your own, or restyle it. Colors and sizes are CSS variables.
+ */
+:root {
+  --mkl-text: #1f2933;
+  --mkl-muted: #6b7280;
+  --mkl-line: #e5e7eb;
+  --mkl-bg: #ffffff;
+  --mkl-bg-soft: #f7f7f8;
+  --mkl-accent: #111827;
+  --mkl-accent-text: #ffffff;
+  --mkl-danger: #b42318;
+  --mkl-success: #067647;
+  --mkl-radius: 0.5rem;
+  --mkl-width: 72rem;
+}
+
+.mkl-container { max-width: var(--mkl-width); margin: 0 auto; padding: 2rem 1rem; color: var(--mkl-text); }
+.mkl-narrow { max-width: 28rem; }
+.mkl-center { text-align: center; }
+.mkl-muted { color: var(--mkl-muted); }
+.mkl-code { font-size: 4rem; font-weight: 700; margin: 0; }
+.mkl-section-title { margin: 2rem 0 1rem; }
+.mkl-hero { padding: 3rem 0; text-align: center; }
+.mkl-prose { line-height: 1.7; }
+.mkl-prose img { max-width: 100%; height: auto; }
+
+.mkl-header { border-bottom: 1px solid var(--mkl-line); background: var(--mkl-bg); color: var(--mkl-text); }
+.mkl-header__inner, .mkl-footer__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; max-width: var(--mkl-width); margin: 0 auto; padding: 1rem; }
+.mkl-header__brand { font-weight: 700; font-size: 1.25rem; color: inherit; text-decoration: none; }
+.mkl-header__nav { flex: 1; }
+.mkl-header__tools { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
+.mkl-header__link { color: inherit; text-decoration: none; }
+.mkl-header__search { position: relative; }
+.mkl-menu { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0; padding: 0; list-style: none; }
+.mkl-menu .mkl-menu { display: none; }
+.mkl-menu__item:hover > .mkl-menu { display: flex; flex-direction: column; position: absolute; padding: 0.75rem; background: var(--mkl-bg); border: 1px solid var(--mkl-line); border-radius: var(--mkl-radius); }
+.mkl-menu__link { color: inherit; text-decoration: none; }
+.mkl-menu__link:hover { text-decoration: underline; }
+.mkl-badge { display: inline-block; min-width: 1.25rem; padding: 0 0.4rem; border-radius: 999px; background: var(--mkl-accent); color: var(--mkl-accent-text); font-size: 0.75rem; line-height: 1.25rem; text-align: center; }
+.mkl-suggest { position: absolute; z-index: 10; left: 0; right: 0; top: 100%; background: var(--mkl-bg); border: 1px solid var(--mkl-line); border-radius: var(--mkl-radius); }
+.mkl-suggest ul { margin: 0; padding: 0.25rem; list-style: none; }
+.mkl-suggest a { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; color: inherit; text-decoration: none; }
+.mkl-footer { margin-top: 3rem; border-top: 1px solid var(--mkl-line); background: var(--mkl-bg-soft); color: var(--mkl-text); }
+.mkl-footer__title { font-weight: 700; margin: 0; }
+
+.mkl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1.5rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+.mkl-card { display: flex; flex-direction: column; gap: 0.5rem; }
+.mkl-card__link { color: inherit; text-decoration: none; }
+.mkl-card__image { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--mkl-radius); background: var(--mkl-bg-soft); }
+.mkl-card__title { margin: 0.5rem 0 0; font-size: 1rem; }
+.mkl-card__price { margin: 0; }
+.mkl-card__compare, .mkl-product__compare { color: var(--mkl-muted); }
+.mkl-pagination { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0; }
+.mkl-pagination a, .mkl-pagination span { padding: 0.25rem 0.75rem; border: 1px solid var(--mkl-line); border-radius: var(--mkl-radius); color: inherit; text-decoration: none; }
+.mkl-pagination [aria-current] { background: var(--mkl-accent); color: var(--mkl-accent-text); border-color: var(--mkl-accent); }
+.mkl-empty { padding: 2rem 0; color: var(--mkl-muted); }
+
+.mkl-collection__tools { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; align-items: flex-start; }
+.mkl-filters fieldset { margin: 0 0 1rem; padding: 0; border: 0; }
+.mkl-filters legend { font-weight: 600; margin-bottom: 0.25rem; }
+.mkl-filters label { display: block; }
+
+.mkl-product { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.mkl-product__media { display: grid; gap: 1rem; align-content: start; }
+.mkl-product__image { width: 100%; height: auto; border-radius: var(--mkl-radius); }
+.mkl-product__title { margin: 0 0 0.5rem; }
+.mkl-product__price { font-size: 1.25rem; }
+.mkl-product__form { display: grid; gap: 0.75rem; margin: 1.5rem 0; }
+
+.mkl-input, .mkl-select { width: 100%; box-sizing: border-box; padding: 0.6rem 0.75rem; border: 1px solid var(--mkl-line); border-radius: var(--mkl-radius); font: inherit; background: var(--mkl-bg); color: inherit; }
+.mkl-button { display: inline-block; padding: 0.7rem 1.25rem; border: 1px solid var(--mkl-accent); border-radius: var(--mkl-radius); background: var(--mkl-accent); color: var(--mkl-accent-text); font: inherit; text-decoration: none; cursor: pointer; }
+.mkl-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.mkl-button--secondary { background: transparent; color: var(--mkl-accent); }
+.mkl-form { display: grid; gap: 1rem; margin: 1rem 0 2rem; }
+.mkl-field { display: grid; gap: 0.25rem; }
+.mkl-field--inline { display: flex; align-items: center; gap: 0.5rem; }
+.mkl-error { color: var(--mkl-danger); }
+.mkl-success { color: var(--mkl-success); }
+.mkl-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: flex-end; }
+
+.mkl-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+.mkl-table th, .mkl-table td { padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--mkl-line); text-align: left; vertical-align: middle; }
+.mkl-cart__product { display: flex; align-items: center; gap: 1rem; }
+.mkl-cart__image { width: 5rem; height: auto; border-radius: var(--mkl-radius); }
+.mkl-cart__total { text-align: right; font-size: 1.25rem; }
+.mkl-account__header { display: flex; justify-content: space-between; align-items: baseline; }
+.mkl-totals { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 2rem; max-width: 20rem; margin-left: auto; }
+.mkl-totals dd { margin: 0; text-align: right; }
+.mkl-list { display: grid; gap: 1rem; margin: 1rem 0; padding: 0; list-style: none; }

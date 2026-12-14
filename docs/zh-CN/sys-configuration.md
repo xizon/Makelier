@@ -1,10 +1,10 @@
-# 14. Makelier 配置
+# 16. Makelier 配置
 
 [🏠 返回项目主文档](../../README.zh-CN.md#table-of-contents)
 
 Makelier 支持通过项目根目录下的 `makelier.config.ts` 进行项目级配置。
 
-## 14.1 构建选项
+## 16.1 构建选项
 
 | 选项 | 默认值 | 说明 |
 |---|---|---|
@@ -14,7 +14,7 @@ Makelier 支持通过项目根目录下的 `makelier.config.ts` 进行项目级�
 | `build.images.quality` | `80` | 设置图片压缩质量（1–100）。 |
 | `build.images.formats` | `['jpeg', 'png', 'webp', 'avif']` | 指定需要优化的图片格式。 |
 
-## 14.2 配置示例
+## 16.2 配置示例
 
 ```ts
 export default {

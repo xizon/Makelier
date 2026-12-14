@@ -1,0 +1,42 @@
+<main class="mkl-container mkl-cart">
+  <h1>Your cart</h1>
+
+  <div class="mkl-empty" data-slot="no-results">
+    <p>Your cart is empty.</p>
+    <a class="mkl-button" data-slot="store-link type:products">Continue shopping</a>
+  </div>
+
+  <form class="mkl-cart__form" data-slot="cart-form">
+    <table class="mkl-table">
+      <thead>
+        <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr>
+      </thead>
+      <tbody data-slot="cart-items">
+        <tr data-slot="cart-item">
+          <td class="mkl-cart__product">
+            <a data-slot="permalink"><img class="mkl-cart__image" data-slot="image width:160" alt="" src="product.jpg"></a>
+            <div>
+              <a data-slot="permalink"><span data-slot="title">Product title</span></a>
+              <small class="mkl-muted" data-slot="variant-title">Variant</small>
+            </div>
+          </td>
+          <td data-slot="price">$0.00</td>
+          <td><input class="mkl-input" data-slot="quantity"></td>
+          <td data-slot="line-total">$0.00</td>
+          <td><a data-slot="remove">Remove</a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label class="mkl-field">Order note
+      <textarea class="mkl-input" data-slot="cart-note"></textarea>
+    </label>
+
+    <p class="mkl-cart__total">Total <strong data-slot="cart-total">$0.00</strong></p>
+
+    <div class="mkl-actions">
+      <button class="mkl-button mkl-button--secondary" data-slot="update-cart">Update cart</button>
+      <button class="mkl-button" data-slot="checkout-button">Check out</button>
+    </div>
+  </form>
+</main>

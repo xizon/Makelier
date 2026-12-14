@@ -1,4 +1,4 @@
-# \[附加说明\] WordPress 主题
+# 14. WordPress 主题
 
 `npm run mkl -- export:wp-theme [site] [--no-build]` → `sites/<site>/dist-wp-theme/<slug>/`
 
@@ -33,4 +33,9 @@
 
 ## 模板与模板部件（data-slot）
 
-带 `data-slot` 的页面（文章页、归档页、404、页头页脚等）会被编译为 `templates/` 和 `parts/`，见 [语义化 Slot](./slots.md)。
+带 `data-slot` 的页面（文章页、归档页、404、页头页脚等）会被编译为 `templates/` 和 `parts/`；页面范例和路由表（哪个文件夹对应哪个模板）见 [WordPress Slot](./slots-wp.md)，
+全部 slot 和参数见 [Slot](./slots.md)。
+
+你没有写的页面会使用主题自带的默认模板（`templates/index.html`、`single`、`archive`、`page`、`search`、`404`，以及 `header` / `footer` 部件），所以主题始终是完整的。
+
+同一套引擎也可以导出 Shopify 主题：[Shopify 主题](./shopify-theme.md)。

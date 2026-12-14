@@ -1,0 +1,32 @@
+<main class="mkl-container">
+  <h1>Order <span data-slot="title">#1001</span></h1>
+  <p class="mkl-muted"><time data-slot="date">January 1, 2026</time> · <span data-slot="order-status">Paid · Fulfilled</span></p>
+
+  <table class="mkl-table">
+    <thead>
+      <tr><th>Product</th><th>Price</th><th>Quantity</th><th>Total</th></tr>
+    </thead>
+    <tbody data-slot="order-items">
+      <tr data-slot="order-item">
+        <td><span data-slot="title">Product title</span> <small class="mkl-muted" data-slot="variant-title">Variant</small></td>
+        <td data-slot="price">$0.00</td>
+        <td data-slot="quantity">1</td>
+        <td data-slot="line-total">$0.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <dl class="mkl-totals">
+    <dt>Subtotal</dt><dd data-slot="order-subtotal">$0.00</dd>
+    <dt>Shipping</dt><dd data-slot="order-shipping">$0.00</dd>
+    <dt>Total</dt><dd data-slot="order-total">$0.00</dd>
+  </dl>
+
+  <h2>Shipping address</h2>
+  <div data-slot="order-address">Address</div>
+
+  <h2>Billing address</h2>
+  <div data-slot="order-address type:billing">Address</div>
+
+  <p><a data-slot="customer-link type:account">Back to my account</a></p>
+</main>

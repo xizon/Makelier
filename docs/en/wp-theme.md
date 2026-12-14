@@ -1,4 +1,4 @@
-# \[Additional Notes\] WP theme
+# 14. WP theme
 
 
 `npm run mkl -- export:wp-theme [site] [--no-build]` → `sites/<site>/dist-wp-theme/<slug>/`
@@ -46,4 +46,10 @@ build), so they are readable and diff-friendly. Turn it off with `build.html.bea
 
 ## Templates and parts (data-slot)
 
-Pages with `data-slot` (single, archive, 404, header, footer, ...) are compiled to `templates/` and `parts/`; see [Semantic slots](./slots.md).
+Pages with `data-slot` (single, archive, 404, header, footer, ...) are compiled to `templates/` and `parts/`; the page examples and the route table (which folder becomes which template)
+are in [WordPress slots](./slots-wp.md), every slot with its arguments in [Slots](./slots.md).
+
+A page you do not write gets the default of the theme (`templates/index.html`, `single`, `archive`, `page`, `search`,
+`404` and the `header` / `footer` parts), so the theme is always complete.
+
+The same engine exports a Shopify theme: [Shopify theme](./shopify-theme.md).

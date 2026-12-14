@@ -1,0 +1,31 @@
+<main class="mkl-container">
+  <header class="mkl-account__header">
+    <h1>My account</h1>
+    <a data-slot="logout-link">Log out</a>
+  </header>
+
+  <p>Signed in as <span data-slot="customer-email">name@example.com</span></p>
+  <p><a data-slot="customer-link type:addresses">Manage addresses</a></p>
+
+  <h2>Orders</h2>
+
+  <p class="mkl-empty" data-slot="no-results">You have not placed any orders yet.</p>
+
+  <table class="mkl-table">
+    <thead>
+      <tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th></tr>
+    </thead>
+    <tbody data-slot="orders per:20">
+      <tr data-slot="order">
+        <td><a data-slot="permalink"><span data-slot="title">#1001</span></a></td>
+        <td data-slot="date">January 1, 2026</td>
+        <td data-slot="order-status">Paid · Fulfilled</td>
+        <td data-slot="order-total">$0.00</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <nav class="mkl-pagination" data-slot="pagination">
+    <a href="#">1</a>
+  </nav>
+</main>

@@ -1,8 +1,8 @@
 # WordPress theme slots (data-slot)
 
-Read this only when the user wants a **WordPress theme** (`export:wp-theme`) with dynamic templates: single post, archive, category, search, 404, header / footer parts. Full reference: `docs/en/slots.md`.
+Read this only when the user wants a **WordPress theme** (`export:wp-theme`) with dynamic templates: single post, archive, category, search, 404, header / footer parts. Routes and page examples: `docs/en/slots-wp.md`; every slot with its arguments: `docs/en/slots.md`.
 
-Copy-ready markup for every common WordPress page (header, footer, blog, single, page, archive, search, 404, author, front-page) is in `docs/en/slots.md`, section 5. Start from those examples instead of writing slot markup from memory.
+Copy-ready markup for every common WordPress page (header, footer, blog, single, page, archive, search, 404, author, front-page) is in `docs/en/slots-wp.md`, section 2. Start from those examples instead of writing slot markup from memory.
 
 ## Idea
 

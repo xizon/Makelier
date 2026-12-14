@@ -70,3 +70,13 @@ export function contains(ancestor: HtmlElement, node: HtmlElement): boolean {
 
     return false;
 }
+
+/** ` name="value"` for every attribute but `omit`, values escaped. */
+export function serializeAttributes(el: HtmlElement, omit: string[] = []): string {
+    return el.attrs
+        .filter((attr) => !omit.includes(attr.name))
+        .map((attr) => (attr.value === ''
+            ? ` ${attr.name}`
+            : ` ${attr.name}="${attr.value.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"`))
+        .join('');
+}

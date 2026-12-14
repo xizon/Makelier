@@ -8,7 +8,7 @@
 
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.4.15 alpha-green?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-v1.4.16 alpha-green?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License" />
   <img src="https://img.shields.io/badge/node-%3E%3D22.12.0-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -23,7 +23,7 @@
 </p>
 
 
-**Build maintainable, AI-iterable HTML websites with native web technologies. Export to WordPress blocks or themes with one click.**
+**Build maintainable, AI-iterable HTML websites with native web technologies, and export them to WordPress blocks/themes or Shopify themes in one click.**
 
 AI can generate a website in seconds. Keeping it maintainable is the real challenge. Makelier organizes HTML, CSS, and JavaScript into structured source files, so AI-generated sites can keep evolving without starting over.
 
@@ -34,7 +34,7 @@ AI can generate a website in seconds. Keeping it maintainable is the real challe
 
 - **Native and framework-free.** Write **Template** (TSX, HTML structure), **Controller** (TypeScript, interaction logic), and **Style** (Tailwind / native CSS). The build outputs standalone HTML pages and assets without a React or Vue runtime. TSX is used only at build time as template syntax.
 - **Built for AI-assisted iteration.** Each component has a clear structure (template, controller, style), helping the built-in AI Agent and external tools like Cursor, Codex, Antigravity, and Claude Code make focused changes and maintain existing code.
-- **Deliver beyond the website.** Export reusable components as WordPress Block Plugins or as a React app with one command.
+- **Deliver beyond the website.** Export pages and reusable components as WordPress block plugins/themes, Shopify themes, or a React app with a single command.
 - **Yours to keep.** All project files stay on your machine. Build clean, maintainable HTML pages and static assets for any hosting platform or integration into PHP, Java, Next.js, or WordPress.
 
 
@@ -66,14 +66,6 @@ Makelier includes a built-in AI Agent that reads your component and page indexes
 - **Data Transmission.** Cloud model requests send prompts and relevant project context to the configured provider. Local model requests are processed by your local inference service without sending them to a cloud model provider.
 
 
-## Who It's For
-
-**A good fit if you:**
-- build websites with AI and want code that's easy to customize, extend, and integrate into other systems
-- prefer native HTML/CSS/JS without a frontend framework runtime
-- build client websites or reusable WordPress blocks or theme
-
-
 ## Features
 
 **Development**
@@ -88,6 +80,7 @@ Makelier includes a built-in AI Agent that reads your component and page indexes
 - Independent builds per Site with configurable image optimization
 - Export WordPress Block Plugin for client projects or commercial distribution
 - Export WordPress themes with customizable panels for each page
+- Export Shopify themes ready for visual customization and storefront launch
 - React app export for component reuse in React projects
 - Standalone HTML output ready for CDNs, Nginx, or any static host
 
@@ -109,13 +102,15 @@ Makelier includes a built-in AI Agent that reads your component and page indexes
 - [11. Cross-Site Resource Reuse](./docs/en/cross-site-reuse.md)
 - [12. React Integration](./docs/en/react-integration.md)
 - [13. Using Blocks in WordPress](./docs/en/wp-integration.md)
-- [14. Makelier Configuration](./docs/en/sys-configuration.md)
-- [15. Browser & Device Support](#15-browser--device-support)
-- [16. Contributing](#16-contributing)
-- [17. Plugins](#17-plugins)
-- [18. Development Environment](#18-development-environment)
-- [19. Support & Acknowledgements](#19-support--acknowledgements)
-- [20. License](#20-license)
+- [14. Applying to WordPress Themes](./docs/en/wp-theme.md)
+- [15. Applying to Shopify Themes](./docs/en/shopify-theme.md)
+- [16. Makelier Configuration](./docs/en/sys-configuration.md)
+- [17. Browser & Device Support](#17-browser--device-support)
+- [18. Contributing](#18-contributing)
+- [19. Plugins](#19-plugins)
+- [20. Development Environment](#20-development-environment)
+- [21. Support & Acknowledgements](#21-support--acknowledgements)
+- [22. License](#22-license)
 
 
 ## 1. Quick Start
@@ -220,13 +215,15 @@ Makelier/
 ## [11. Cross-Site Resource Reuse](./docs/en/cross-site-reuse.md)
 ## [12. React Integration](./docs/en/react-integration.md)
 ## [13. Using Blocks in WordPress](./docs/en/wp-integration.md)
-## [14. Makelier Configuration](./docs/en/sys-configuration.md)
+## [14. Applying to WordPress Themes](./docs/en/wp-theme.md)
+## [15. Applying to Shopify Themes](./docs/en/shopify-theme.md)
+## [16. Makelier Configuration](./docs/en/sys-configuration.md)
 
 
 
-## 15. Browser & Device Support
+## 17. Browser & Device Support
 
-### 15.1 Desktop Browsers
+### 17.1 Desktop Browsers
 
 | Browser | Minimum version |
 | ----- | ----- |
@@ -236,7 +233,7 @@ Makelier/
 | **Mozilla Firefox** | **v117+** |
 | **Internet Explorer** | ❌ **Not supported** |
 
-### 15.2 Mobile OS & Devices
+### 17.2 Mobile OS & Devices
 
 | OS / Device | Browser / Engine | Minimum supported OS version |
 | ----- | ----- | ----- |
@@ -244,7 +241,7 @@ Makelier/
 | **Android phones / tablets** | **Chrome for Android** | **Android 10+** |
 
 
-## 16. Contributing
+## 18. Contributing
 
 **Share Your Creations**
 
@@ -262,12 +259,12 @@ We welcome Sites created and shared by the community! To contribute yours, submi
 - [ ] All dependencies are declared in the corresponding Site's `package.json`.
 - [ ] Generated files (`dist/`, `index.json` files, `tsconfig.json`) are excluded.
 
-## 17. Plugins
+## 19. Plugins
 
 Add your own `mkl` commands, such as a custom exporter, by dropping a folder into `plugins/`. See [Plugin Manual](./docs/en/plugins.md).
 
 
-## 18. Development Environment
+## 20. Development Environment
 
 - [Tailwind CSS](https://tailwindcss.com/) **4.x.x+**
 - [Vite](https://vite.dev/) **8.x.x+**
@@ -275,7 +272,7 @@ Add your own `mkl` commands, such as a custom exporter, by dropping a folder int
 - [Preact](https://preactjs.com/) **11.x.x+** (Not included in the generated output or browser runtime.)
 
 
-## 19. Support & Acknowledgements
+## 21. Support & Acknowledgements
 
 Makelier is an open-source project dedicated to bringing an engineering-driven approach to the development of purely static, creative, and interactive websites. It aims to make website template creation, customization, reuse, sharing, and delivery simpler and more efficient — bringing static website development back to the joy of creation.
 
@@ -286,6 +283,6 @@ If you find this project useful, your support will be a great motivation for us 
 Thank you!
 
 
-## 20. License
+## 22. License
 
 Licensed under the [MIT License](https://opensource.org/licenses/MIT).

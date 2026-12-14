@@ -27,7 +27,7 @@ For `wp-theme` / `both`, check the export command exists: `npm run mkl -- help` 
 For each component in the blueprint table of the chosen mode:
 1. `find-component` first. Reuse a matching one; otherwise
 2. `npm run create:component -- "<Name>" --site <site> [--prefix <p>]`, then edit the generated files per `create-component` (full three-layer form, `examples.md` required, a no-op `mount` is fine).
-3. Components with slots: build the markup from the matching example in `docs/en/slots.md` section 5 (see "Slot-ready components" in the blueprint). Use only slots and arguments listed in that document; never invent one.
+3. Components with slots: build the markup from the matching example in `docs/en/slots-wp.md` section 2 (see "Slot-ready components" in the blueprint). Use only slots and arguments listed in `docs/en/slots.md`; never invent one.
 
 Write placeholders as `[TO FILL: ...]`. Never invent facts.
 
@@ -50,4 +50,4 @@ Do pages and components in batches; do not build between every file.
 4. Do not start `dev` / `preview`, and do not install anything into a WordPress site.
 
 ## 7. Report
-State: mode, Site, components reused vs created, pages created, files changed, build / typecheck / export results (only what actually ran), placeholders still to fill, warnings. For WordPress, tell the user the theme folder is `sites/<site>/dist-wp-theme/<slug>/` and that they install it by putting the folder (zipped) in WordPress under Appearance > Themes > Add New > Upload Theme, or in `wp-content/themes/`. Offer next steps: edit styles, add a latest-posts block to the home page, add category / tag / author templates from `docs/en/slots.md` section 5.
+State: mode, Site, components reused vs created, pages created, files changed, build / typecheck / export results (only what actually ran), placeholders still to fill, warnings. For WordPress, tell the user the theme folder is `sites/<site>/dist-wp-theme/<slug>/` and that they install it by putting the folder (zipped) in WordPress under Appearance > Themes > Add New > Upload Theme, or in `wp-content/themes/`. Offer next steps: edit styles, add a latest-posts block to the home page, add category / tag / author templates from `docs/en/slots-wp.md` section 2.

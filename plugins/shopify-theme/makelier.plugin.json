@@ -1,0 +1,32 @@
+{
+  "$schema": "../plugin.schema.json",
+  "id": "shopify-theme",
+  "name": "Shopify Theme Exporter",
+  "version": "0.1.0",
+  "kind": "exporter",
+  "description": "Export a built Site as a Shopify Online Store 2.0 theme (Liquid sections and JSON templates).",
+  "entry": "./index.ts",
+  "cli": {
+    "entry": "./cli.ts",
+    "commands": [
+      {
+        "name": "export:shopify-theme",
+        "summary": "Export a Site as a Shopify theme",
+        "allowAll": false,
+        "options": [
+          {
+            "flags": "--no-build",
+            "description": "Reuse the existing dist/ instead of building first"
+          },
+          {
+            "flags": "--check",
+            "description": "Run Shopify theme check on the exported theme (needs @shopify/theme-check-node); fails on errors"
+          }
+        ]
+      }
+    ]
+  },
+  "compat": {
+    "makelier": ">=1.3.5"
+  }
+}

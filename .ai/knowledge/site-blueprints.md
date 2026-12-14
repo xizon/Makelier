@@ -1,6 +1,6 @@
 # Site blueprints (base demo site)
 
-The fixed component list, page list and tokens used by `.ai/skills/scaffold-site-demo/SKILL.md` to build a complete base site in one pass. Read it only for that skill. Slot syntax and the full slot list live in `docs/en/slots.md`; its section 5 holds the reference markup for every WordPress page named below (`5.x` in the tables).
+The fixed component list, page list and tokens used by `.ai/skills/scaffold-site-demo/SKILL.md` to build a complete base site in one pass. Read it only for that skill. Slot syntax and the full slot list live in `docs/en/slots.md`; `docs/en/slots-wp.md` section 2 holds the reference markup for every WordPress page named below (`2.x` in the tables).
 
 ## Modes
 
@@ -14,25 +14,25 @@ Default: `wp-theme` when the user says WordPress / theme / blog / CMS, otherwise
 
 ## Slot-ready components
 
-Components are shared by both modes. Where a component represents WordPress dynamic content, its `template.tsx` carries the `data-slot` attributes from `docs/en/slots.md` section 5. In `static` mode the attributes are harmless and the sample content is simply shown. Rules:
+Components are shared by both modes. Where a component represents WordPress dynamic content, its `template.tsx` carries the `data-slot` attributes from `docs/en/slots-wp.md` section 2. In `static` mode the attributes are harmless and the sample content is simply shown. Rules:
 
-- Take the markup structure from the matching `docs/en/slots.md` example, convert `class` to `className`, and swap the generic class names for the Site's own classes (Tailwind utilities first, namespaced custom classes second, per `style-rules.md`).
+- Take the markup structure from the matching `docs/en/slots-wp.md` example, convert `class` to `className`, and swap the generic class names for the Site's own classes (Tailwind utilities first, namespaced custom classes second, per `style-rules.md`).
 - Sample content comes from props with neutral defaults. Never invent facts (names, prices, addresses, statistics): use `[TO FILL: ...]` placeholders.
 - No browser code in templates. The demo needs no animation: leave each scaffolded `controller.ts` as the generated no-op `mount`, unless the user asked for motion.
 
 | Component | Props (all with defaults) | Slots inside | Used by |
 |---|---|---|---|
-| `site-header` | `brand`, `links[]{label,href}`, `searchPlaceholder` | `site-logo` `site-title` `nav` `search-form` (5.1) | all pages / `parts-header` |
-| `site-footer` | `brand`, `tagline`, `links[]`, `copyright` | `site-title` `site-tagline` `nav` (5.2) | all pages / `parts-footer` |
+| `site-header` | `brand`, `links[]{label,href}`, `searchPlaceholder` | `site-logo` `site-title` `nav` `search-form` (2.1) | all pages / `parts-header` |
+| `site-footer` | `brand`, `tagline`, `links[]`, `copyright` | `site-title` `site-tagline` `nav` (2.2) | all pages / `parts-footer` |
 | `hero-banner` | `title`, `subtitle`, `ctaLabel`, `ctaHref`, `image` | none | home, about, front-page, page-about |
 | `feature-grid` | `heading`, `items[]{title,text}` | none | home, about, services, front-page, page-about |
 | `cta-banner` | `title`, `text`, `buttonLabel`, `buttonHref` | none | home, about, contact, front-page, page-about |
 | `contact-info` | `heading`, `items[]{label,value}` | none | contact, page-contact |
-| `post-list` | `heading`, `perPage`, `layout` (`grid-3` / `list`), `sampleCount`, `showEmptyState` | `posts` `post` `permalink` `image` `date` `terms` `title` `excerpt` `pagination` `no-results` (5.3, 5.6, 5.7) | blog, archive, search, default |
-| `archive-heading` | `variant` (`archive` / `search`) | `archive-title` `term-description` `search-form` (5.6, 5.7) | archive, search |
-| `article-view` | none required | `terms` `title` `author` `date` `comments-count` `image` `content` `prev-post` `next-post` `comments` `comment` `comment-form` (5.4) | single, blog-post |
-| `page-article` | none required | `title` `image` `content` (5.5) | page |
-| `not-found` | `title`, `text` | `search-form` (5.8) | 404 |
+| `post-list` | `heading`, `perPage`, `layout` (`grid-3` / `list`), `sampleCount`, `showEmptyState` | `posts` `post` `permalink` `image` `date` `terms` `title` `excerpt` `pagination` `no-results` (2.3, 2.6, 2.7) | blog, archive, search, default |
+| `archive-heading` | `variant` (`archive` / `search`) | `archive-title` `term-description` `search-form` (2.6, 2.7) | archive, search |
+| `article-view` | none required | `terms` `title` `author` `date` `comments-count` `image` `content` `prev-post` `next-post` `comments` `comment` `comment-form` (2.4) | single, blog-post |
+| `page-article` | none required | `title` `image` `content` (2.5) | page |
+| `not-found` | `title`, `text` | `search-form` (2.8) | 404 |
 
 `post-list` renders `sampleCount` (default 3) sample cards, every one marked `data-slot="post"`; WordPress uses the first one.
 
@@ -52,13 +52,13 @@ Every page places `site-header` first and `site-footer` last. Link pages with `.
 
 ## WordPress pages (`wp-theme` / `both`)
 
-Folder names are the route table of `docs/en/slots.md` section 1 and must match exactly.
+Folder names are the route table of `docs/en/slots-wp.md` section 1 and must match exactly.
 
 | Page folder | Becomes | Components | Notes |
 |---|---|---|---|
 | `parts-header` | `parts/header.html` | `site-header` | Included in every template automatically |
 | `parts-footer` | `parts/footer.html` | `site-footer` | Same |
-| `front-page` | static front page | `hero-banner`, `feature-grid`, `cta-banner` | **No `data-slot`**, so it stays editable in the Customizer. Offer a variant with a latest-posts block only if asked (`post-list` with `inherit:false`, see 5.10); that variant is compiled to a template and is no longer Customizer-editable |
+| `front-page` | static front page | `hero-banner`, `feature-grid`, `cta-banner` | **No `data-slot`**, so it stays editable in the Customizer. Offer a variant with a latest-posts block only if asked (`post-list` with `inherit:false`, see 2.10); that variant is compiled to a template and is no longer Customizer-editable |
 | `page-about` | WordPress page | `hero-banner` (compact), `feature-grid`, `cta-banner` | No `data-slot`: Customizer page |
 | `page-contact` | WordPress page | `contact-info` | No `data-slot`: Customizer page |
 | `page` | `templates/page.html` | `page-article` | Generic template of all other pages |

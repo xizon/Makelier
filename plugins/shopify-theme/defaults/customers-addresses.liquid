@@ -1,0 +1,62 @@
+<main class="mkl-container mkl-narrow">
+  <h1>Addresses</h1>
+  <p><a href="{{ routes.account_url }}">Back to my account</a></p>
+
+  {%- if customer.addresses.size == 0 -%}
+    <p class="mkl-empty">You have no saved addresses.</p>
+  {%- else -%}
+    <ul class="mkl-list">
+      {%- for address in customer.addresses -%}
+        <li class="mkl-card">
+          {%- if address == customer.default_address -%}
+            <p class="mkl-badge">Default</p>
+          {%- endif -%}
+          {{ address | format_address }}
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <h2>Add a new address</h2>
+
+  {%- form 'customer_address', customer.new_address, class: 'mkl-form' -%}
+    {{ form.errors | default_errors }}
+    <label class="mkl-field">First name
+      <input class="mkl-input" type="text" name="address[first_name]" value="{{ form.first_name | escape }}" autocomplete="given-name">
+    </label>
+    <label class="mkl-field">Last name
+      <input class="mkl-input" type="text" name="address[last_name]" value="{{ form.last_name | escape }}" autocomplete="family-name">
+    </label>
+    <label class="mkl-field">Company
+      <input class="mkl-input" type="text" name="address[company]" value="{{ form.company | escape }}" autocomplete="organization">
+    </label>
+    <label class="mkl-field">Address
+      <input class="mkl-input" type="text" name="address[address1]" value="{{ form.address1 | escape }}" autocomplete="address-line1">
+    </label>
+    <label class="mkl-field">Apartment, suite, etc.
+      <input class="mkl-input" type="text" name="address[address2]" value="{{ form.address2 | escape }}" autocomplete="address-line2">
+    </label>
+    <label class="mkl-field">City
+      <input class="mkl-input" type="text" name="address[city]" value="{{ form.city | escape }}" autocomplete="address-level2">
+    </label>
+    <label class="mkl-field">Country
+      <select class="mkl-select" name="address[country]" autocomplete="country-name">
+        {{ all_country_option_tags }}
+      </select>
+    </label>
+    <label class="mkl-field">Province / state
+      <input class="mkl-input" type="text" name="address[province]" value="{{ form.province | escape }}" autocomplete="address-level1">
+    </label>
+    <label class="mkl-field">Postal code
+      <input class="mkl-input" type="text" name="address[zip]" value="{{ form.zip | escape }}" autocomplete="postal-code">
+    </label>
+    <label class="mkl-field">Phone
+      <input class="mkl-input" type="tel" name="address[phone]" value="{{ form.phone | escape }}" autocomplete="tel">
+    </label>
+    <label class="mkl-field mkl-field--inline">
+      <input type="checkbox" name="address[default]" value="1">
+      Set as default address
+    </label>
+    <button class="mkl-button" type="submit">Add address</button>
+  {%- endform -%}
+</main>
