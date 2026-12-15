@@ -1,0 +1,287 @@
+{
+    "title": "Shopify Theme Documentation",
+    "sections": [
+        {
+            "id": "introduction",
+            "title": "Introduction",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "Thank you for choosing {{document.title}}. This theme was created with Makelier and is a Shopify Online Store 2.0 theme: every page is a template made of sections that you can edit in the theme editor."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "{{site.description}}"
+                },
+                {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Theme Information"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Theme: {{document.title}}",
+                        "Version: {{document.version}}",
+                        "Architecture: Online Store 2.0 (JSON templates and section groups)"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "requirements",
+            "title": "Requirements",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "Make sure you have the following before installing the theme."
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "A Shopify store (a free development store is enough for testing).",
+                        "Shopify CLI 3 (only to preview or push the theme from the command line). It needs a current LTS version of Node.js.",
+                        "Staff access with permission to manage themes."
+                    ]
+                },
+                {
+                    "type": "callout",
+                    "variant": "info",
+                    "title": "Products on the home page",
+                    "text": "The home page lists products of the All collection. A product shows up only when it is available to the Online Store sales channel."
+                }
+            ]
+        },
+        {
+            "id": "installation",
+            "title": "Installation & Upgrade",
+            "content": [
+                {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Using the Shopify admin"
+                },
+                {
+                    "type": "steps",
+                    "items": [
+                        {
+                            "title": "Zip the theme",
+                            "text": "Compress the contents of the theme folder (assets, config, layout, locales, sections, snippets, templates) into a ZIP file. The files must be at the root of the ZIP, not inside another folder."
+                        },
+                        {
+                            "title": "Open the Themes screen",
+                            "text": "In the Shopify admin, go to Online Store → Themes."
+                        },
+                        {
+                            "title": "Upload the theme",
+                            "text": "Click Add theme, then Upload zip file, and select the ZIP file."
+                        },
+                        {
+                            "title": "Preview and publish",
+                            "text": "Open Customize to check the theme. When you are happy with it, click Publish."
+                        }
+                    ]
+                },
+                {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Using Shopify CLI"
+                },
+                {
+                    "type": "steps",
+                    "items": [
+                        {
+                            "title": "Log in",
+                            "text": "Run shopify auth login and sign in to your account."
+                        },
+                        {
+                            "title": "Push the theme",
+                            "text": "From the theme folder, push it as a new unpublished theme. You can publish it later from Online Store → Themes."
+                        }
+                    ]
+                },
+                {
+                    "type": "code",
+                    "language": "bash",
+                    "text": "shopify auth login\ncd <theme-folder>\nshopify theme push --unpublished --store <your-store>.myshopify.com"
+                },
+                {
+                    "type": "callout",
+                    "variant": "warning",
+                    "title": "Updating the theme",
+                    "text": "Upload a new version as a separate theme and compare it before you publish it. Changes you made in the theme editor are stored in the theme, so copy them over if you want to keep them."
+                }
+            ]
+        },
+        {
+            "id": "preview",
+            "title": "Previewing the Theme",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "Shopify CLI serves the theme on your computer and reloads it when a file changes."
+                },
+                {
+                    "type": "code",
+                    "language": "bash",
+                    "text": "cd <theme-folder>\nshopify theme dev --store <your-store>.myshopify.com"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "The preview asks for the store password. Set one in Online Store → Preferences, under Password protection, and save it."
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Home page: http://127.0.0.1:9292",
+                        "Pages designed in Makelier: http://127.0.0.1:9292/pages/<slug>?view=<slug>"
+                    ]
+                },
+                {
+                    "type": "heading",
+                    "level": 3,
+                    "text": "Previewing a page designed in Makelier"
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Every page of the Site is a page template (templates/page.<slug>.json), not the home page. To see one, create an empty page in the store whose handle is the slug, then add ?view=<slug> to its address."
+                },
+                {
+                    "type": "steps",
+                    "items": [
+                        {
+                            "title": "Create the page",
+                            "text": "Go to Online Store → Pages and click Add page. Enter a title (for example Home); the handle is generated from it."
+                        },
+                        {
+                            "title": "Check the handle",
+                            "text": "The handle must be the slug of the page in the Site (home gives /pages/home). Edit the URL handle at the bottom of the page if it is different."
+                        },
+                        {
+                            "title": "Open it with ?view",
+                            "text": "Open http://127.0.0.1:9292/pages/<slug>?view=<slug>. The view parameter selects the template of the page, so its styles and scripts load as designed."
+                        },
+                        {
+                            "title": "Assign the template for the live store",
+                            "text": "On the page, choose the template under Theme template, then save. The page then uses the design without ?view."
+                        }
+                    ]
+                },
+                {
+                    "type": "callout",
+                    "variant": "info",
+                    "title": "Why not the home page?",
+                    "text": "The home page is a fixed template of the theme. Pages of the Site are never mapped to it, so they always load all their own styles and scripts."
+                }
+            ]
+        },
+        {
+            "id": "home-page",
+            "title": "The Home Page",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "The theme comes with a simple home page: the store name and the first eight products of the All collection. It is the section sections/main-index.liquid, used by templates/index.json."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Pages designed in Makelier are not the home page. They live at /pages/<slug>, so link to them from the header menu or from the home section (sections/main-index.liquid), or assign them to a page as its Theme template."
+                },
+                {
+                    "type": "links",
+                    "items": [
+                        {
+                            "label": "Shopify themes: JSON templates",
+                            "url": "https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "menu",
+            "title": "Setting up the Menu",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "The header and footer are section groups. A menu in them shows the navigation menu of the store with the handle used in the markup (main-menu by default)."
+                },
+                {
+                    "type": "steps",
+                    "items": [
+                        {
+                            "title": "Open Navigation",
+                            "text": "In the Shopify admin, go to Content → Menus."
+                        },
+                        {
+                            "title": "Edit the menu",
+                            "text": "Open the menu used by the theme (Main menu) and add pages, collections, products or links."
+                        },
+                        {
+                            "title": "Save",
+                            "text": "Click Save menu. The change is shown in the theme without editing any file."
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "customizing-pages",
+            "title": "Customizing Your Pages",
+            "content": "$content"
+        },
+        {
+            "id": "credits",
+            "title": "Credits",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "This theme may include demonstration images, fonts, icons, or other third-party resources."
+                },
+                {
+                    "type": "paragraph",
+                    "text": "Please check the license and attribution requirements of each resource before reusing it. Demo media may be provided for preview purposes only."
+                }
+            ]
+        },
+        {
+            "id": "support",
+            "title": "Support",
+            "content": [
+                {
+                    "type": "paragraph",
+                    "text": "Support is available for questions and issues related to the original theme and its standard usage."
+                },
+                {
+                    "type": "heading",
+                    "level": 4,
+                    "text": "What is Included"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Setup & usage: help with the documentation, installation and the standard features of the theme.",
+                        "Bug reports: investigation and fixes for reproducible issues in the original, unmodified theme.",
+                        "Basic customization: advice on simple text, image and styling changes within the existing structure."
+                    ]
+                },
+                {
+                    "type": "heading",
+                    "level": 4,
+                    "text": "What is Not Included"
+                },
+                {
+                    "type": "list",
+                    "items": [
+                        "Direct source-code modifications or custom development.",
+                        "Building new features, sections or apps.",
+                        "Issues caused by third-party apps, custom code or changes outside the original files."
+                    ]
+                },
+                {
+                    "type": "contact"
+                }
+            ]
+        }
+    ]
+}

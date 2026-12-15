@@ -34,7 +34,7 @@ export async function generateWordPressDocumentation(
 
     await generateDocumentation({
         projectRoot,
-        outputDir: path.join(themeDir, 'doc'),
+        outputDir: path.join(themeDir, '__doc__'),
         configPath,
         context: {
             site: {

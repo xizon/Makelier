@@ -25,12 +25,12 @@ export async function run(ctx: PluginRunContext): Promise<void> {
             await ctx.runBuild([item]);
         }
 
-        const { themeDir, alternates } = await exportShopifyTheme(loadSite(item.root), ctx.projectRoot);
+        const { themeDir, alternates, docDir } = await exportShopifyTheme(loadSite(item.root), ctx.projectRoot);
 
         if (ctx.flags.has('check') && !reportThemeCheck(await runThemeCheck(themeDir))) {
             process.exitCode = 1;
         }
 
-        console.log(formatNextSteps({ themeDir, projectRoot: ctx.projectRoot, alternates }));
+        console.log(formatNextSteps({ themeDir, projectRoot: ctx.projectRoot, alternates, docDir }));
     }
 }

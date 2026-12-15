@@ -12,7 +12,6 @@ The folder name in `pages/` decides what the page becomes.
 
 | `pages/` folder | Output | Shown for |
 |---|---|---|
-| `index` | `templates/index.json` | the home page |
 | `page`, `page-<name>` | `templates/page.json`, `templates/page.<name>.json` | pages (Online Store > Pages) |
 | `product`, `product-<name>` | `templates/product.json`, `templates/product.<name>.json` | products |
 | `collection`, `collection-<name>` | `templates/collection.json`, `templates/collection.<name>.json` | collections |
@@ -26,6 +25,8 @@ The folder name in `pages/` decides what the page becomes.
 | `snippets-<name>` | `snippets/<name>.liquid` | included with `data-slot="part name:<name>"` |
 
 Every template is a JSON file that points to a section, `sections/main-<name>.liquid`, with the markup of your page.
+
+> **The home page is not a folder of `pages/`.** `templates/index.json` and `sections/main-index.liquid` are always written, with the same fixed content (the store name and the first eight products of the `all` collection). Every page you design, including `pages/index` and `pages/home`, becomes a page template (`templates/page.<name>.json`) and is previewed with `/pages/<name>?view=<name>`. That way the page loads all of its own CSS and JS.
 
 ### A folder without a route
 
@@ -57,15 +58,15 @@ A theme needs more than the pages a developer designed: no home page, cart or lo
 | Added | Template |
 |---|---|
 | Header and footer | `parts-header`, `parts-footer` (header group and footer group) |
-| Store | `index`, `product`, `collection`, `list-collections`, `cart`, `search`, `404` |
+| Store | `product`, `collection`, `list-collections`, `cart`, `search`, `404` |
 | Content | `page`, `blog`, `article` |
 | Customer account | `customers-login`, `customers-register`, `customers-account`, `customers-order`, `customers-addresses`, `customers-reset-password`, `customers-activate-account` |
 | Other | `password` and `templates/gift_card.liquid` |
 
 - They are the markup of section 3, written with slots, so you can read and copy them. `customers-addresses` (a list of addresses and a form to add one) and `gift_card.liquid` are plain Liquid, because slots do not cover them.
-- A page of your Site with the same folder replaces the default: `pages/product` is used instead of the default product page, and so on. The default home page is not added when the Site has `pages/home` (that page is the home page, and also stays `page.home`).
+- A page of your Site with the same folder replaces the default: `pages/product` is used instead of the default product page, and so on.
 - Defaults load the CSS and JS that all your pages share, plus `assets/mkl-defaults.css`: a neutral base style for the `mkl-` classes, with CSS variables (`--mkl-accent`, `--mkl-text`, ...). Replace the markup, or restyle it. Your pages never load `mkl-defaults.css` unless the default header or footer is in use.
-- Not wanted? `"shopify": { "defaults": false }` in `site.json` adds only what the theme cannot work without (`index`, `page`).
+- Not wanted? `"shopify": { "defaults": false }` in `site.json` adds only what the theme cannot work without (the plain `page`; the fixed home page is always written).
 
 The README in the exported theme lists which templates were added.
 
@@ -83,7 +84,7 @@ Rules of thumb:
 |---|---|---|
 | 3.1 | Header | `parts-header` |
 | 3.2 | Footer | `parts-footer` |
-| 3.3 | Home page | `index` |
+| 3.3 | Home page (fixed) | none |
 | 3.4 | Product page | `product` |
 | 3.5 | Collection page | `collection` |
 | 3.6 | All collections | `list-collections` |
@@ -148,34 +149,9 @@ Rules of thumb:
 
 A section in the footer group, like the header. `nav menu:footer` reads the store menu with the handle `footer`.
 
-### 3.3 Home page `index`
+### 3.3 Home page (fixed)
 
-```html
-<main class="mkl-container mkl-home">
-  <section class="mkl-hero">
-    <h1 class="mkl-hero__title" data-slot="site-title">Shop</h1>
-  </section>
-
-  <section>
-    <h2 class="mkl-section-title">Featured products</h2>
-
-    <ul class="mkl-grid" data-slot="products collection:all per:8">
-      <li class="mkl-card" data-slot="product">
-        <a class="mkl-card__link" data-slot="permalink">
-          <img class="mkl-card__image" data-slot="image width:600" alt="" src="product.jpg">
-          <h3 class="mkl-card__title" data-slot="title">Product title</h3>
-        </a>
-        <p class="mkl-card__price">
-          <span data-slot="price from">$0.00</span>
-          <s class="mkl-card__compare" data-slot="compare-price">$0.00</s>
-        </p>
-      </li>
-    </ul>
-  </section>
-</main>
-```
-
-Lists the products of the `all` collection; use `collection:<handle>` for another one. `collection:` makes a fixed list: no pagination. When the Site has no `index` but a page called `home`, that page is the home page.
+There is no page folder for it: the export always writes `templates/index.json` (one section, `main-index`) and `sections/main-index.liquid`, a plain Liquid section with the store name and the first eight products of the `all` collection. The file is `plugins/shopify-theme/defaults/main-index.liquid`; to change the home page of a store, edit the section in the exported theme or in the theme editor.
 
 ### 3.4 Product page `product`
 

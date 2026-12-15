@@ -1,7 +1,16 @@
 # Changelog
 
 
-#### = 1.4.16-alpha (December 14, 2026) =
+#### = 1.5.15 (December 15, 2026) =
+
+* fix: Fixed issues with test paths and character replacement during document export.
+* feat: Export document optimization.
+* feat: export function upgrade.
+* core: Other auxiliary functions are modified.
+* core: Enhanced the agent's slot-preparation capability.
+
+
+#### = 1.4.16-alpha (December 11, 2026) =
 
 * shopify-theme: new exporter, `npm run mkl -- export:shopify-theme [site] [--no-build]`. Output goes to `sites/<site>/dist-shopify-theme/<slug>/`
 * core: the Semantic HTML engine has a second target.

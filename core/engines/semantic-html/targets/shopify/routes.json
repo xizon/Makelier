@@ -1,5 +1,4 @@
 {
-  "index":            { "template": "templates/index.json", "front": true },
   "page":             { "template": "templates/page.json" },
   "page-{slug}":      { "template": "templates/page.{slug}.json" },
   "product":          { "template": "templates/product.json" },

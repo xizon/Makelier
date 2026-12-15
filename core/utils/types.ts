@@ -1811,6 +1811,15 @@ export interface GenerateWordPressDocumentationOptions {
 }
 
 
+export interface GenerateShopifyDocumentationOptions {
+    projectRoot: string;
+    site: SiteContext;
+    info: { title: string; version: string };
+    themeDir: string;
+    pages: import('../doc/shopify/pages.ts').ShopifyDocPage[];
+}
+
+
 export interface GenerateHtmlEditorDocumentationOptions {
     projectRoot: string;
     site: SiteContext;

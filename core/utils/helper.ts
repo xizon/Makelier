@@ -86,6 +86,21 @@ export function readJson<T>(file: string): T | null {
     }
 }
 
+
+/**
+ * Escapes special regular expression characters in a string.
+ *
+ * Converts characters with special meaning in regular expressions into
+ * their escaped equivalents, allowing the string to be used safely
+ * as a literal pattern.
+ *
+ * @param value - The string to escape.
+ * @returns The escaped string, safe to use in a regular expression.
+ */
+export function escapeRegExp(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 /**
  * Find the first existing file from a list of candidate filenames.
  *

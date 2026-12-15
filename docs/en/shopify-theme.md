@@ -20,6 +20,7 @@ here to Liquid. This page is about the export itself: what you get, how to try i
 - `layout/theme.liquid` with the header and footer as section groups, `config/settings_schema.json`,
   `locales/en.default.json`, and a flat `assets/` (Shopify has no folders there).
 - `README.md` that lists the templates, the alternate templates and what was added.
+- A **documentation** of the theme (`<slug>-doc/index.html`, next to the theme folder): see [Documentation](#documentation).
 
 ## Default templates
 
@@ -31,9 +32,9 @@ and `gift_card.liquid`. They load the CSS and JS all your pages share, and `asse
 style for the `mkl-` classes.
 
 - A page of your Site with the same folder (`pages/product`, `pages/cart`, ...) replaces the default.
-- `pages/home` is the home page when there is no `pages/index`.
-- `"shopify": { "defaults": false }` in `site.json` adds only the home page and the plain page (`index`, `page`),
-  which a theme cannot work without: without `templates/index.json` the preview answers 404.
+- **The home page is fixed.** `templates/index.json` and `sections/main-index.liquid` (the store name and eight products of the `all` collection) are always written, and no page of the Site is mapped to them: `pages/index` and `pages/home` are page templates like the others, previewed with `/pages/<slug>?view=<slug>` (see [Open the other pages](#3-open-the-other-pages)).
+- `"shopify": { "defaults": false }` in `site.json` adds only the plain page (`page`), which a theme cannot work without.
+  The fixed home page is always written, so the preview never answers 404.
 - The README of the exported theme lists which templates were added.
 
 ### Theme name
@@ -107,18 +108,18 @@ theme and prints:
 [4] http://127.0.0.1:9292/gift_cards/[store_id]/preview                         gift card preview (not used)
 ```
 
-Open **[1]** and enter the store password when asked. The home page is there, and so is every standard page of a store (cart, search, 404, login ...): see [Default templates](#default-templates).
+Open **[1]** and enter the store password when asked. The home page (the fixed one, not a page of your Site) is there, and so is every standard page of a store (cart, search, 404, login ...): see [Default templates](#default-templates).
 
 ### 3. Open the other pages
 
-A page of the Site that has no template of its own (`pricing`, `privacy`, ...) is exported as an *alternate*
+Every page you designed in Makelier, `home` and `index` included, is shown this way. A page of the Site that has no template of its own (`home`, `pricing`, `privacy`, ...) is exported as an *alternate*
 template, `templates/page.<name>.json`. Shopify shows a page only when it exists in the admin, so:
 
 1. In the admin go to **Sales channels > Online Store > Pages > Add page**.
 2. Title it with the name of the template (`Pricing`): Shopify makes the handle from the title, so it becomes `pricing`.
    Another title also works if you set the handle to `pricing` in the page's search engine listing (Edit). Save.
 3. Open it locally with the template chosen in the address:
-   `http://127.0.0.1:9292/pages/pricing?view=pricing`
+   `http://127.0.0.1:9292/pages/pricing?view=pricing` (for `pages/home`: `http://127.0.0.1:9292/pages/home?view=home`)
 
 `?view=<name>` picks `page.<name>` for any page, so no further setting is needed to look at it. To make it permanent, choose
 **Theme template > page.pricing** in the page's editor; then `/pages/pricing` alone works.
@@ -163,7 +164,21 @@ shopify theme push --unpublished
 |---|---|
 | `theme_name is too long (max 25 characters)` | Fixed: the name is now truncated to 25 characters (see [Default Template](#默认模板)); just re-export. |
 | `http://127.0.0.1:9292` shows 404 | Fixed: the theme now always includes `templates/index.json`; just re-export. |
+| `http://127.0.0.1:9292` does not show my `home` page | By design: the home page is fixed. Create the page `home` in the admin and open `/pages/home?view=home`. |
 | `/pages/pricing?view=pricing` returns 404 | This page does not exist in the admin yet (see step 3). |
 | The page only shows plain headings and text | The URL is missing `?view=<name>`, and the page is assigned a different theme template. |
 | The menu is empty | There is no menu with this handle in the store. |
 
+## Documentation
+
+Like the WordPress export, the Shopify export writes the documentation of the theme, as a single HTML page with the same
+look: `sites/<site>/dist-shopify-theme/<slug>-doc/index.html` (Bootstrap and highlight.js are copied beside it, so it works offline).
+
+It sits **next to** the theme folder, not inside it, because Shopify only accepts its own folders (`assets`, `config`,
+`layout`, `locales`, `sections`, `snippets`, `templates`) in a theme. Zip the theme folder for the store, and hand out the
+documentation folder with it.
+
+Sections: introduction, requirements, installation (admin upload and Shopify CLI), previewing (with `?view=`), the home
+page, the menu, **Customizing Your Pages** (for each page of the Site: its template, its preview address and the theme
+editor settings made from the props of its components), credits and support. The author, e-mail and website come from `author` in `site.json`.
+The text is in `core/doc/shopify/config.json`.

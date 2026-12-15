@@ -19,6 +19,7 @@ Online Store 2.0 主题，输出到 `sites/<site>/dist-shopify-theme/<slug>/`。
 - `layout/theme.liquid`（页头页脚是 section group）、`config/settings_schema.json`、`locales/en.default.json`，以及扁平的
   `assets/`（Shopify 的 assets 里不能有文件夹）。
 - `README.md`：列出模板、备用模板，以及补了哪些默认模板。
+- 主题**文档**（和主题文件夹并列的 `<slug>-doc/index.html`）：见 [文档](#文档)。
 
 ## 默认模板
 
@@ -28,9 +29,9 @@ Online Store 2.0 主题，输出到 `sites/<site>/dist-shopify-theme/<slug>/`。
 再加上 `assets/mkl-defaults.css`：给 `mkl-` 开头的 class 用的中性基础样式。
 
 - Site 里有同名文件夹的页面（`pages/product`、`pages/cart` ……）就会替换默认模板。
-- 没有 `pages/index` 时，`pages/home` 就是首页。
-- 在 `site.json` 里写 `"shopify": { "defaults": false }`，只会补上主题离不开的首页和普通页面（`index`、`page`）：没有
-  `templates/index.json` 的话，预览会返回 404。
+- **首页是固定的。** 导出时一定会写入 `templates/index.json` 和 `sections/main-index.liquid`（店铺名和 `all` 集合的 8 个商品），Site 里的任何页面都不会映射到它们：`pages/index` 和 `pages/home` 和其他页面一样是页面模板，用 `/pages/<slug>?view=<slug>` 预览（见 [打开其他页面](#3-打开其他页面)）。
+- 在 `site.json` 里写 `"shopify": { "defaults": false }`，只会补上主题离不开的普通页面（`page`）。
+  固定首页始终会写入，所以预览不会返回 404。
 - 导出主题里的 README 会列出补了哪些模板。
 
 ### 主题名
@@ -99,17 +100,17 @@ shopify theme dev --store theme-test-xxxxxxxx.myshopify.com
 [4] http://127.0.0.1:9292/gift_cards/[store_id]/preview                         礼品卡预览（用不到）
 ```
 
-打开 **[1]**，按提示输入店铺密码，就能看到首页，以及店铺所有标准页面（购物车、搜索、404、登录 ……）：见 [默认模板](#默认模板)。
+打开 **[1]**，按提示输入店铺密码，就能看到首页（固定首页，不是 Site 里的页面），以及店铺所有标准页面（购物车、搜索、404、登录 ……）：见 [默认模板](#默认模板)。
 
 ### 3. 打开其他页面
 
-Site 里没有对应 Shopify 模板的页面（`pricing`、`privacy` 等）会导出为*备用模板* `templates/page.<名字>.json`。
+你在 Makelier 里设计的每个页面（包括 `home` 和 `index`）都用这种方式查看。Site 里没有对应 Shopify 模板的页面（`home`、`pricing`、`privacy` 等）会导出为*备用模板* `templates/page.<名字>.json`。
 Shopify 只会显示后台里存在的页面，所以：
 
 1. 在后台进入 **Sales channels > Online Store > Pages > Add page**。
 2. 标题写成模板的名字（如 `Pricing`）：Shopify 会用标题生成 handle，也就是 `pricing`。标题不同的话，也可以在页面的搜索引擎列表（Edit）里把 handle 改成 `pricing`。保存。
 3. 本地访问时在地址里指定模板：
-   `http://127.0.0.1:9292/pages/pricing?view=pricing`
+   `http://127.0.0.1:9292/pages/pricing?view=pricing`（`pages/home` 则是 `http://127.0.0.1:9292/pages/home?view=home`）
 
 `?view=<名字>` 会让任何页面使用 `page.<名字>` 模板，所以只是查看的话不需要再设置别的。想永久生效，在这个页面的编辑页里把
 **Theme template** 选成 `page.pricing`，之后直接访问 `/pages/pricing` 就可以。
@@ -153,6 +154,19 @@ shopify theme push --unpublished
 |---|---|
 | `theme_name is too long (max 25 characters)` | 已修复：名字会截断到 25 个字符（见 [默认模板](#默认模板)），重新导出即可。 |
 | `http://127.0.0.1:9292` 显示 404 | 已修复：主题里现在一定有 `templates/index.json`，重新导出即可。 |
+| `http://127.0.0.1:9292` 没有显示我的 `home` 页面 | 这是设计如此：首页是固定的。在后台创建 `home` 页面，然后打开 `/pages/home?view=home`。 |
 | `/pages/pricing?view=pricing` 返回 404 | 后台里还没有这个页面（见第 3 步）。 |
 | 页面只显示普通的标题和文字 | 地址里没有 `?view=<名字>`，而且这个页面选的是别的主题模板。 |
 | 菜单是空的 | 店铺里没有这个 handle 的菜单。 |
+
+## 文档
+
+和 WordPress 导出一样，Shopify 导出会生成主题文档：一个样式相同的单页 HTML，位置是
+`sites/<site>/dist-shopify-theme/<slug>-doc/index.html`（Bootstrap 和 highlight.js 会一起复制过去，离线也能打开）。
+
+文档放在主题文件夹**旁边**，不在里面，因为 Shopify 主题里只允许它自己的文件夹（`assets`、`config`、`layout`、`locales`、
+`sections`、`snippets`、`templates`）。把主题文件夹打成 zip 上传到店铺，文档文件夹单独随主题一起交付。
+
+内容：简介、环境要求、安装（后台上传和 Shopify CLI）、预览（含 `?view=`）、首页、菜单、**自定义页面**（Site 的每个页面：
+模板文件、预览地址，以及由组件 props 生成的主题编辑器设置）、致谢和支持。作者、邮箱和网站来自 `site.json` 的 `author`。
+文案在 `core/doc/shopify/config.json`。

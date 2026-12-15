@@ -110,38 +110,50 @@ describe('default templates', () => {
         expect(read('assets/mkl-defaults.css')).toContain('.mkl-grid');
     });
 
-    it('uses the page called "home" as the home page, so the preview does not answer 404', () => {
-        const { json, written, read, exists } = theme([['home', '<h1>Welcome</h1>'], ['pricing', '<h1>Pricing</h1>']]);
+    it('never maps a page of the Site to the home page: the page called \"home\" is a page template', () => {
+        const { json, read, exists } = theme([['home', '<h1>Welcome</h1>'], ['pricing', '<h1>Pricing</h1>']]);
 
+        // Fixed home template, not the section of pages/home.
         expect(json('templates/index.json')).toEqual({
-            sections: { main: { type: 'main-page-home', settings: {} } },
+            sections: { main: { type: 'main-index', settings: {} } },
             order: ['main'],
         });
 
-        // Same section as page.home, which stays available; no second home page is added.
+        // pages/home is previewed with /pages/home?view=home, like every other page.
         expect(json('templates/page.home.json').sections.main.type).toBe('main-page-home');
-        expect(exists('sections/main-index.liquid')).toBe(false);
-        expect(written.generated).toContain('templates/index.json');
-        expect(read('README.md')).toContain('Default templates added because no page of the Site maps to them');
+        expect(read('sections/main-page-home.liquid')).toContain('<h1>Welcome</h1>');
+        expect(exists('sections/main-index.liquid')).toBe(true);
+        expect(read('sections/main-index.liquid')).not.toContain('Welcome');
     });
 
-    it('adds a home page when the Site has neither "index" nor "home"', () => {
-        const { json, read } = theme([['pricing', '<h1>Pricing</h1>']]);
+    it('always writes the same home page, whatever the Site has', () => {
+        const { json, read, written } = theme([['pricing', '<h1>Pricing</h1>']]);
 
+        expect(json('templates/index.json')).toEqual({
+            sections: { main: { type: 'main-index', settings: {} } },
+            order: ['main'],
+        });
+
+        const home = read('sections/main-index.liquid');
+
+        expect(home).toContain(`{%- for product in collections['all'].products limit: 8 -%}`);
+        expect(home).toContain('{{ shop.name | escape }}');
+        expect(home).toContain('"name": "Home"');
+        expect(written.generated[0]).toBe('templates/index.json');
+    });
+
+    it('treats pages/index as a page template, not as the home page', () => {
+        const { json, read, written } = theme([['index', '<h1>Mine</h1>']]);
+
+        expect(json('templates/page.index.json').sections.main.type).toBe('main-page-index');
+        expect(read('sections/main-page-index.liquid')).toContain('<h1>Mine</h1>');
         expect(json('templates/index.json').sections.main.type).toBe('main-index');
-        expect(read('sections/main-index.liquid')).toContain(`{%- for product in collections['all'].products limit: 8 -%}`);
-        expect(read('sections/main-index.liquid')).toContain('{{ shop.name | escape }}');
-    });
-
-    it('keeps the index page of the Site when there is one', () => {
-        const { read, written } = theme([['index', '<h1>Mine</h1>'], ['home', '<h1>Other</h1>']]);
-
-        expect(read('sections/main-index.liquid')).toContain('<h1>Mine</h1>');
-        expect(written.generated).not.toContain('templates/index.json');
+        expect(read('sections/main-index.liquid')).not.toContain('Mine');
+        expect(written.alternates).toContainEqual({ template: 'templates/page.index.json', family: 'page', suffix: 'index' });
     });
 
     it('keeps the templates the Site has: no default is added for them', () => {
-        const own = theme([['index', '<h1>Home</h1>'], ['page', '<h1 data-slot="title"></h1>'], ['product', '<h1 data-slot="title"></h1>']]);
+        const own = theme([['pricing', '<h1>Pricing</h1>'], ['page', '<h1 data-slot="title"></h1>'], ['product', '<h1 data-slot="title"></h1>']]);
 
         expect(own.written.generated).not.toContain('templates/page.json');
         expect(own.written.generated).not.toContain('templates/product.json');
@@ -149,7 +161,7 @@ describe('default templates', () => {
         expect(own.read('sections/main-product.liquid')).not.toContain('mkl-product');
     });
 
-    it('with defaults off, adds only the home page and the plain page', () => {
+    it('with defaults off, adds only the plain page and the fixed home page', () => {
         const { written, exists } = theme([['pricing', '<h1>Pricing</h1>']], 'Acme Store', false);
 
         expect(written.generated).toEqual(['templates/index.json', 'templates/page.json']);
@@ -158,7 +170,7 @@ describe('default templates', () => {
     });
 
     it('lists the alternate templates with their ?view= name', () => {
-        const { written, read } = theme([['index', '<h1>x</h1>'], ['pricing', '<h1>Pricing</h1>'], ['product-gift', '<h1 data-slot="title"></h1>']]);
+        const { written, read } = theme([['pricing', '<h1>Pricing</h1>'], ['product-gift', '<h1 data-slot="title"></h1>']]);
 
         expect(written.alternates).toEqual([
             { template: 'templates/page.pricing.json', family: 'page', suffix: 'pricing' },

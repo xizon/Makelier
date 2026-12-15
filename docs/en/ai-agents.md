@@ -96,6 +96,16 @@ Notes:
 - One Site can target both; components are created once and the pages are generated per target.
 - If you only want one page or one component, say so and the Agent follows the flow in [4.2](#42-steps).
 
+
+## 4.5 When creating static pages, consider theme support for WordPress or Shopify
+
+Your natural-language query might look something like this:
+
+> make a [xxx] website that can export WordPress.
+
+> make a [xxx] component that can export to Shopify.
+
+
 ---
 
 

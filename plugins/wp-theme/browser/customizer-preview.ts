@@ -39,6 +39,14 @@ import {
     waitForRuntime,
 } from '../../../core/block-editor/browser/runtime-bridge.ts';
 
+
+
+import {
+    escapeRegExp
+} from '../../../core/utils/helper.ts';
+
+
+
 interface SettingInfo {
     id: string;
 
@@ -99,9 +107,7 @@ function stable(value: unknown): string {
     });
 }
 
-function escapeRegExp(value: string): string {
-    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
+
 
 /**
  * Give a value coming from a Customizer control the shape the Template

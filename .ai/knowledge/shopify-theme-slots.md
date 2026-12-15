@@ -6,7 +6,7 @@ Read this only when the user wants a **Shopify theme** (`export:shopify-theme`).
 
 | `pages/` folder | Output |
 |---|---|
-| `index`, `page`, `product`, `collection`, `list-collections`, `cart`, `blog`, `article`, `search`, `404`, `password` | `templates/<name>.json` + `sections/main-<name>.liquid` |
+| `page`, `product`, `collection`, `list-collections`, `cart`, `blog`, `article`, `search`, `404`, `password` | `templates/<name>.json` + `sections/main-<name>.liquid` |
 | `page-<x>`, `product-<x>`, `collection-<x>`, `blog-<x>`, `article-<x>` | alternate template `<type>.<x>` |
 | `customers-login`, `customers-register`, `customers-account`, `customers-order`, `customers-addresses`, `customers-reset-password`, `customers-activate-account` | `templates/customers/<name>.json` + section |
 | `parts-header`, `parts-announcement`, `parts-footer` | sections in `header-group` / `footer-group` (not wrapped by templates) |
@@ -17,7 +17,7 @@ Folder names may only contain letters, digits, `-` and `_`.
 
 ## Default templates: do not write every page
 
-The export adds a default for every standard template the Site has no page for (header, footer, home, product, collection, list-collections, cart, page, blog, article, search, 404, password, the customer account pages, `gift_card.liquid`), so the theme is always complete. Only create the pages the design needs. Start from the example of the page in `docs/en/slots-shopify.md` section 3 (they are the defaults). A page with the same folder replaces the default. `"shopify": { "defaults": false }` in `site.json` turns the set off (only `index` and `page` remain).
+The export adds a default for every standard template the Site has no page for (header, footer, home, product, collection, list-collections, cart, page, blog, article, search, 404, password, the customer account pages, `gift_card.liquid`), so the theme is always complete. Only create the pages the design needs. Start from the example of the page in `docs/en/slots-shopify.md` section 3 (they are the defaults). A page with the same folder replaces the default. `"shopify": { "defaults": false }` in `site.json` turns the set off (only `page` remains; the home page is always written).
 
 ## Slots you may use
 
@@ -62,7 +62,7 @@ shopify theme dev --store <store>.myshopify.com
 
 - The preview asks for the store password: Admin > Online Store > Preferences > Password protection.
 - A page of the Site with no Shopify template (`pricing`) is an alternate template `page.pricing`: create a page with that handle in the admin (Sales channels > Online Store > Pages), then open `/pages/pricing?view=pricing`.
-- The home page is `pages/index`, else `pages/home`, else a minimal default; the theme name is cut to 25 characters.
+- The home page is fixed (`templates/index.json` → `sections/main-index.liquid`); no folder of `pages/` maps to it, `pages/index` and `pages/home` are page templates previewed with `/pages/<slug>?view=<slug>`; the theme name is cut to 25 characters.
 - Also needed in the store: menu (`main-menu`), blog and articles, products and collections, logo, classic customer accounts for the account pages. Suggest `--check` (Shopify theme check) after the export.
 
 Keep the slot list here in sync with `core/engines/semantic-html/targets/shopify/slots/` and `slots-specific/`.

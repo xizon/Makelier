@@ -143,7 +143,7 @@ describe('page plan', () => {
         const table = loadRoutes(root, shopifyTarget).table;
 
         expect(planShopifyPage('product', table).route.template).toBe('templates/product.json');
-        expect(planShopifyPage('index', table).route.front).toBe(true);
+        expect(planShopifyPage('index', table).route.template).toBe('templates/page.index.json');
 
         const about = planShopifyPage('about', table);
 

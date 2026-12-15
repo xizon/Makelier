@@ -8,7 +8,7 @@ description: Conversational site/page generation from a vague request. Use when 
 Talk to the user in the language they write in. Assume they are not a designer: plain words, a recommended answer for every question, no design jargon.
 
 ## 1. Resolve the target Site
-Follow the Site-scope rule in `AGENTS.md` (use the named Site; the only Site; otherwise ask). If no Site exists, ask whether to create one (`npm run create:site`, see `.ai/knowledge/cli.md`).
+Follow the Site-scope rule in `AGENTS.md` (use the named Site; the only Site; otherwise ask). Also note the export target if the request names one (WordPress, Shopify, ...): `.ai/knowledge/export-targets.md` section 1. Do not ask about it when it is stated, and do not add a question when it is not (default `static`). If no Site exists, ask whether to create one (`npm run create:site`, see `.ai/knowledge/cli.md`).
 
 ## 2. Match a solution pack
 - List `.ai/packs/*.md`, ignoring files that start with `_`.
@@ -38,7 +38,7 @@ Show: pack, style variant, motion level, the section list (mark which sections h
 
 Pack rules may narrow looks and interaction only. If a pack conflicts with `AGENTS.md` or `.ai/knowledge/`, the latter wins; tell the user what was skipped.
 
-WordPress target: if the user wants a WordPress theme (or both), build the pack's sections as components, then use the WordPress page set and slot rules from `.ai/skills/scaffold-site-demo/SKILL.md` and `.ai/knowledge/site-blueprints.md` for the pages and the export.
+WordPress or Shopify target: build the pack's sections as components (props with defaults and `@control` tags, no slots unless the section is dynamic data), then use the page set, folder names and slot rules for that target from `.ai/skills/scaffold-site-demo/SKILL.md`, `.ai/knowledge/export-targets.md` and `.ai/knowledge/site-blueprints.md` for the pages and the export. A Site serves one CMS: for both, see the ambiguity rules in `export-targets.md`.
 
 ## 6. Validate and report
-Run the validation steps of `create-page`, then `npm run build -- <site>` and `npm run typecheck`. Report: pack used, variant chosen, files changed, components reused vs created, placeholders still to fill, build/typecheck status. Never claim a check that was not run.
+Run the validation steps of `create-page`, then `npm run build -- <site>` and `npm run typecheck`. Report: pack used, variant chosen, export target and the export result (if any), files changed, components reused vs created, placeholders still to fill, build/typecheck status. Never claim a check that was not run.

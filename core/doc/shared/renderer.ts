@@ -7,10 +7,11 @@ import type {
     DocDynamicComponent,
 } from '../../utils/types.ts';
 
-import { ADMIN_PATHS } from '../../utils/const.ts';
+import { ADMIN_PATHS, HIGHLIGHT_STR } from '../../utils/const.ts';
 import { 
     escapeHtml, 
-    humanizeLabel 
+    humanizeLabel,
+    escapeRegExp
 } from '../../utils/helper.ts';
 
 function interpolate(
@@ -51,30 +52,41 @@ function renderAdminPath(value: string): string {
         .join(' → ');
 }
 
+
+
+/** Longest first, so "Appearance → Editor → Styles" wins over "Appearance → Editor". */
+const INLINE_PATTERN = new RegExp(
+    `(${[...ADMIN_PATHS, ...HIGHLIGHT_STR]
+        .filter(Boolean)
+        .sort((a, b) => b.length - a.length)
+        .map(escapeRegExp)
+        .join('|')})`,
+    'g',
+);
+
+function renderHighlight(value: string): string {
+    return `<code>${escapeHtml(value)}</code>`;
+}
+
 function renderInline(
     value: unknown,
     context: DocContext,
 ): string {
     const text = interpolate(value, context);
 
-    const paths = [...ADMIN_PATHS].sort(
-        (a, b) => b.length - a.length,
-    );
-
-    const pattern = new RegExp(
-        `(${paths.map((path) =>
-            path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'),
-        ).join('|')})`,
-        'g',
-    );
-
     return text
-        .split(pattern)
-        .map((part) =>
-            ADMIN_PATHS.includes(part)
-                ? renderAdminPath(part)
-                : escapeHtml(part),
-        )
+        .split(INLINE_PATTERN)
+        .map((part) => {
+            if (ADMIN_PATHS.includes(part)) {
+                return renderAdminPath(part);
+            }
+
+            if (HIGHLIGHT_STR.includes(part)) {
+                return renderHighlight(part);
+            }
+
+            return escapeHtml(part);
+        })
         .join('');
 }
 

@@ -52,13 +52,15 @@ Follow all component implementation, styling, and documentation requirements def
 
    **Documentation is a required part of component creation.** Do not consider the component complete until `examples.md` has been written and verified against the actual implementation.
 
-5. Dependencies:
+5. Export target: if the request names WordPress, Shopify or another export, read `.ai/knowledge/export-targets.md` (sections 1 and 3) before editing. Editable copy goes in props with defaults and `@control` tags; add `data-slot` only for dynamic CMS data and only with markup from the docs examples; mark such a component's target in `manifest.json` and `examples.md`. When the user wants the export itself, verify with the command of that section (`export:wp-blocks` for a component alone; Shopify exports a component as part of a page).
+
+6. Dependencies:
 
    - Reuse dependencies already available in the target Site whenever possible.
    - Add dependencies to the Site's `package.json` only when required (`site-rules.md`).
    - Keep `manifest.json`, the Site's `package.json`, and `examples.md` consistent with the actual dependencies.
 
-6. Using the component in a page: see `create-page`.
+7. Using the component in a page: see `create-page`.
 
 ## Modify
 

@@ -22,7 +22,8 @@ describe('shopify routes', () => {
     it('maps pages to templates, sections and snippets', () => {
         const match = (name: string) => matchRoute(name, shopifyTarget.routes)!;
 
-        expect(match('index')).toMatchObject({ template: 'templates/index.json', kind: 'template', front: true });
+        // The home page is fixed (templates/index.json): no folder of pages/ maps to it.
+        expect(match('index')).toBeNull();
         expect(match('product')).toMatchObject({ template: 'templates/product.json', name: 'product' });
         expect(match('page-about')).toMatchObject({ template: 'templates/page.about.json', name: 'page.about' });
         expect(match('parts-header')).toMatchObject({ template: 'sections/header.liquid', kind: 'section', name: 'header' });
@@ -121,7 +122,7 @@ describe('shopify loops', () => {
     });
 
     it('lists the latest articles of a blog on any template, without pagination', () => {
-        const { markup } = compile('index',
+        const { markup } = compile('page-about',
             '<div data-slot="posts blog:news per:3"><article data-slot="post"><h3 data-slot="title"></h3></article></div>');
 
         expect(markup).toContain(`{%- for article in blogs['news'].articles limit: 3 -%}`);
@@ -129,7 +130,7 @@ describe('shopify loops', () => {
     });
 
     it('needs a blog on templates that have no article list', () => {
-        expect(() => compile('index', '<div data-slot="posts"><article data-slot="post"></article></div>'))
+        expect(() => compile('page-about', '<div data-slot="posts"><article data-slot="post"></article></div>'))
             .toThrow(/blog:<handle>/);
     });
 

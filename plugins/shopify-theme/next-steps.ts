@@ -30,6 +30,7 @@ export function formatNextSteps(options: {
     themeDir: string;
     projectRoot: string;
     alternates: AlternateTemplate[];
+    docDir?: string;
 }): string {
     const relative = path.relative(options.projectRoot, options.themeDir) || '.';
     const pages = options.alternates.filter((item) => item.family === 'page');
@@ -45,7 +46,7 @@ export function formatNextSteps(options: {
         '  The preview asks for the store password: Shopify admin > Online Store > Preferences >',
         '  Password protection > Password (set one and save).',
         '',
-        `  Home page:  http://127.0.0.1:${PORT}`,
+        `  Home page:  http://127.0.0.1:${PORT}   (fixed template; the pages of the Site are opened with /pages/<slug>?view=<slug>)`,
     ];
 
     if (options.alternates.length > 0) {
@@ -59,6 +60,10 @@ export function formatNextSteps(options: {
 
     if (pages.length === 0 && options.alternates.length === 0) {
         lines.push('', '  Other pages need a page, product or collection in the store admin first.');
+    }
+
+    if (options.docDir) {
+        lines.push('', `  Documentation: ${path.relative(options.projectRoot, options.docDir) || '.'}/index.html`);
     }
 
     return lines.join('\n');

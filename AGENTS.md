@@ -12,6 +12,7 @@ All detailed development rules live in `.ai/`. Read them on demand through the r
 - Registration and mounting are automatic: a component's `index.ts` is only `export { Template as default } from './template';`. The server renders the component, injects `data-component` and the mount script, and uses `controller.ts`'s `mount` if the file exists (otherwise a no-op). Never write `registerComponent`, runtime imports, `data-component` or mount scripts by hand.
 - No framework, no hydration. Never access browser APIs in `template.tsx` or `index.tsx` (both are server-rendered); all browser code lives in a component's `controller.ts`.
 - Style isolation: Full rules live in `.ai/knowledge/style-rules.md` (single source of truth). Read `prefix(...)` from `src/styles/tailwind.css` (do not add a prefix if unconfigured); default to Tailwind utilities (inline `style={{ ... }}` only as allowed there); namespace custom classes by component or page (`prefix:` is reserved for Tailwind utilities; custom classes and IDs use `prefix-`, e.g. `mkl-pricing-cards`, or unprefixed custom classes without mixing styles in one Site; when a Site prefix is configured, every project-owned ID must use `prefix-` and all references must be updated together; any legacy colon-style custom name must be escaped as `\:` in CSS and `\\:` in JS selector strings); never use CSS Modules or modify third-party library classes.
+- Export target: when the request names a CMS or export (WordPress, Shopify, block, theme, 商城, 独立站, ...), in any language, read `.ai/knowledge/export-targets.md` first. It tells you which exporter applies, how page and component rules change, and how to verify. Never ask what the user already said; never start `shopify theme dev`.
 - Dependencies and reuse: Reuse existing components and dependencies first. Do not install dependencies casually or introduce abstractions for a single component. Configure external dependencies only through the target Site's `package.json` `build.externals`; see `site-rules.md`.
 
 ## Site scope
@@ -26,7 +27,7 @@ All detailed development rules live in `.ai/`. Read them on demand through the r
 - Do not read or modify `core/`, `vite.config.ts`, `runtime/`, the root `package.json`, or the root `tsconfig.json`, unless the user explicitly asks you to change the build system.
 - Do not change the existing architecture, registration mechanism, or public APIs on your own initiative.
 - Do not crawl the whole project or any `src/components/` directory. To choose a component, read only `sites/<site>/component-index.json`.
-- Do not start `dev` / `preview` (long-running processes that occupy port 3000) unless the user asks.
+- Do not start `dev` / `preview` (long-running processes that occupy port 3000) unless the user asks. Never run `shopify auth login` or `shopify theme dev`: they need the user's store and login; give the user the commands.
 - Do not read the body of every file in `.ai/packs/`. Read frontmatter only, then the one matched pack.
 
 
@@ -42,9 +43,11 @@ All detailed development rules live in `.ai/`. Read them on demand through the r
 | Fix an animation problem | The component's `controller.ts` | `.ai/knowledge/component-rules.md` (cleanup rules) |
 | Build / create / validate commands | `.ai/knowledge/cli.md` | — |
 | Change the build system | Only after explicit user authorization, inspect the build files | `core/`, `vite.config.ts`, `runtime/` |
+| The request names an export target ("build a site / component that exports to WordPress / Shopify", "做一个 xxx 网站 / 组件，支持 WordPress / Shopify 导出") | `.ai/knowledge/export-targets.md` | then the row for the task (site, page, component); the WordPress or Shopify row below for the target |
 | WordPress theme templates (single / archive / 404 / header / footer, `data-slot`) | `.ai/knowledge/wp-theme-slots.md` | `docs/en/slots.md` (slot list), the Site's `wp-theme-map.config.json` if present |
-| Create a whole base/demo site in one pass ("create a WordPress site", "build a static website", "starter site") | `.ai/skills/scaffold-site-demo/SKILL.md` | `.ai/knowledge/site-blueprints.md`; for WordPress also `.ai/knowledge/wp-theme-slots.md` and `docs/en/slots.md` (section 5 examples) |
-| Vague request to make a site/page ("make a company site for X", "build me a portfolio") | `.ai/skills/wizard-generate-site/SKILL.md` | the matched `.ai/packs/<name>.md` (frontmatter first, body only for the match) |
+| Shopify theme templates (`product` / `collection` / `cart` / `parts-header`, `data-slot`, `?view=` preview) | `.ai/knowledge/shopify-theme-slots.md` | `docs/en/slots.md` (slot list), `docs/en/slots-shopify.md` (routes, section 3 examples), the Site's `shopify-theme-map.config.json` if present |
+| Create a whole base/demo site in one pass ("create a WordPress site", "build a Shopify store theme", "build a static website", "starter site") | `.ai/skills/scaffold-site-demo/SKILL.md` | `.ai/knowledge/export-targets.md`, `.ai/knowledge/site-blueprints.md`; for WordPress also `.ai/knowledge/wp-theme-slots.md` and `docs/en/slots-wp.md` (section 2 examples); for Shopify also `.ai/knowledge/shopify-theme-slots.md` and `docs/en/slots-shopify.md` (section 3 examples) |
+| Vague request to make a site/page ("make a company site for X", "build me a portfolio"; it may also name WordPress or Shopify) | `.ai/skills/wizard-generate-site/SKILL.md` | the matched `.ai/packs/<name>.md` (frontmatter first, body only for the match) |
 
 
 Project-level constraints: `.ai/knowledge/architecture.md`.

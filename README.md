@@ -8,7 +8,7 @@
 
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.4.16 alpha-green?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-v1.5.15-green?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License" />
   <img src="https://img.shields.io/badge/node-%3E%3D22.12.0-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -157,6 +157,7 @@ All sites are located in `sites/`, with each subdirectory representing an indepe
 | Export React App | `npm run mkl -- export:react my-site` # Export a specific Site <br>`npm run mkl -- export:react all` # Export all Sites <blockquote>Output directory: `dist-react/`</blockquote> |
 | Export WordPress Blocks | `npm run mkl -- export:wp-blocks my-site` <blockquote>Output directory: `dist-wp-blocks/`</blockquote> |
 | Export WordPress Theme | `npm run mkl -- export:wp-theme my-site` <blockquote>Output directory: `dist-wp-theme/`</blockquote> |
+| Export Shopify Theme | `npm run mkl -- export:shopify-theme my-site` <blockquote>Output directory: `dist-shopify-theme/` </blockquote> |
 | Export HTML Editor | `npm run mkl -- export:html-ed my-site` <blockquote>Output directory: `dist/html-editor/`</blockquote> |
 
 

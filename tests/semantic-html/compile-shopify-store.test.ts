@@ -88,20 +88,20 @@ describe('collection', () => {
     });
 
     it('shows products of another collection on any page, in a fixed list', () => {
-        const markup = out('index', '<div data-slot="products collection:frontpage per:4"><article data-slot="product"><h3 data-slot="title"></h3></article></div>');
+        const markup = out('page-about', '<div data-slot="products collection:frontpage per:4"><article data-slot="product"><h3 data-slot="title"></h3></article></div>');
 
         expect(markup).toContain(`{%- for product in collections['frontpage'].products limit: 4 -%}`);
         expect(markup).not.toContain('paginate');
     });
 
     it('does not paginate a fixed list', () => {
-        expect(() => out('index',
+        expect(() => out('page-about',
             '<div data-slot="products collection:x"><article data-slot="product"></article></div><nav data-slot="pagination"></nav>'))
             .toThrow(/fixed list/);
     });
 
     it('needs a collection to list products', () => {
-        expect(() => out('index', '<div data-slot="products"><article data-slot="product"></article></div>'))
+        expect(() => out('page-about', '<div data-slot="products"><article data-slot="product"></article></div>'))
             .toThrow(/collection:<handle>/);
     });
 

@@ -50,7 +50,7 @@ export async function generateHtmlEditorDocumentation(
         outputDir: path.join(
             site.paths.dist,
             'html-editor',
-            'doc',
+            '__doc__',
         ),
         configPath,
         context: {

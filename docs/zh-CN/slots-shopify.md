@@ -12,7 +12,6 @@ Site 的页面如何变成 Shopify 主题的模板、section 和 snippet：路�
 
 | `pages/` 文件夹 | 输出 | 用于 |
 |---|---|---|
-| `index` | `templates/index.json` | 首页 |
 | `page`、`page-<名字>` | `templates/page.json`、`templates/page.<名字>.json` | 页面（Online Store > Pages） |
 | `product`、`product-<名字>` | `templates/product.json`、`templates/product.<名字>.json` | 商品 |
 | `collection`、`collection-<名字>` | `templates/collection.json`、`templates/collection.<名字>.json` | 集合 |
@@ -26,6 +25,8 @@ Site 的页面如何变成 Shopify 主题的模板、section 和 snippet：路�
 | `snippets-<名字>` | `snippets/<名字>.liquid` | 用 `data-slot="part name:<名字>"` 引用 |
 
 每个模板都是一个 JSON 文件，指向 `sections/main-<名字>.liquid` 这个 section，里面是你页面的标记。
+
+> **首页不是 `pages/` 里的某个文件夹。** 导出时一定会写入 `templates/index.json` 和 `sections/main-index.liquid`，内容固定（店铺名和 `all` 集合的前 8 个商品）。你设计的每个页面，包括 `pages/index` 和 `pages/home`，都是页面模板（`templates/page.<名字>.json`），用 `/pages/<名字>?view=<名字>` 预览。这样页面才能完整加载自己的 CSS 和 JS。
 
 ### 没有路由的文件夹
 
@@ -57,15 +58,15 @@ Site 的页面如何变成 Shopify 主题的模板、section 和 snippet：路�
 | 补上的内容 | 模板 |
 |---|---|
 | 页头和页脚 | `parts-header`、`parts-footer`（header group 和 footer group） |
-| 店铺 | `index`、`product`、`collection`、`list-collections`、`cart`、`search`、`404` |
+| 店铺 | `product`、`collection`、`list-collections`、`cart`、`search`、`404` |
 | 内容 | `page`、`blog`、`article` |
 | 客户账户 | `customers-login`、`customers-register`、`customers-account`、`customers-order`、`customers-addresses`、`customers-reset-password`、`customers-activate-account` |
 | 其他 | `password` 和 `templates/gift_card.liquid` |
 
 - 它们就是第 3 节的标记，用 slot 写成，可以直接阅读和复制。`customers-addresses`（地址列表和新增地址表单）和 `gift_card.liquid` 是纯 Liquid，因为 slot 覆盖不了。
-- Site 里有同名文件夹的页面就会替换默认模板：有 `pages/product` 就用它，不用默认商品页，其他同理。Site 里有 `pages/home` 时不再补默认首页（那个页面就是首页，同时仍然是 `page.home`）。
+- Site 里有同名文件夹的页面就会替换默认模板：有 `pages/product` 就用它，不用默认商品页，其他同理。
 - 默认页会加载你所有页面共有的 CSS 和 JS，再加上 `assets/mkl-defaults.css`：给 `mkl-` 开头的 class 用的中性基础样式，用 CSS 变量控制（`--mkl-accent`、`--mkl-text` 等）。可以替换标记，也可以改样式。没有用到默认页眉页脚时，你自己的页面不会加载 `mkl-defaults.css`。
-- 不想要？在 `site.json` 里写 `"shopify": { "defaults": false }`，只会补上主题离不开的 `index` 和 `page`。
+- 不想要？在 `site.json` 里写 `"shopify": { "defaults": false }`，只会补上主题离不开的普通页面 `page`（固定首页始终会写入）。
 
 导出主题里的 README 会列出补了哪些模板。
 
@@ -83,7 +84,7 @@ Site 的页面如何变成 Shopify 主题的模板、section 和 snippet：路�
 |---|---|---|
 | 3.1 | 页头 | `parts-header` |
 | 3.2 | 页脚 | `parts-footer` |
-| 3.3 | 首页 | `index` |
+| 3.3 | 首页（固定） | 无 |
 | 3.4 | 商品页 | `product` |
 | 3.5 | 集合页 | `collection` |
 | 3.6 | 全部集合页 | `list-collections` |
@@ -148,34 +149,9 @@ Site 的页面如何变成 Shopify 主题的模板、section 和 snippet：路�
 
 和页头一样，放在 footer group 里。`nav menu:footer` 读取店铺里 handle 为 `footer` 的菜单。
 
-### 3.3 首页 `index`
+### 3.3 首页（固定）
 
-```html
-<main class="mkl-container mkl-home">
-  <section class="mkl-hero">
-    <h1 class="mkl-hero__title" data-slot="site-title">Shop</h1>
-  </section>
-
-  <section>
-    <h2 class="mkl-section-title">Featured products</h2>
-
-    <ul class="mkl-grid" data-slot="products collection:all per:8">
-      <li class="mkl-card" data-slot="product">
-        <a class="mkl-card__link" data-slot="permalink">
-          <img class="mkl-card__image" data-slot="image width:600" alt="" src="product.jpg">
-          <h3 class="mkl-card__title" data-slot="title">Product title</h3>
-        </a>
-        <p class="mkl-card__price">
-          <span data-slot="price from">$0.00</span>
-          <s class="mkl-card__compare" data-slot="compare-price">$0.00</s>
-        </p>
-      </li>
-    </ul>
-  </section>
-</main>
-```
-
-列出 `all` 集合的商品；换成别的集合用 `collection:<handle>`。写了 `collection:` 就是固定列表，不能加分页。Site 里没有 `index` 但有名为 `home` 的页面时，就用那个页面做首页。
+首页没有对应的页面文件夹：导出时一定会写入 `templates/index.json`（只有一个 section：`main-index`）和 `sections/main-index.liquid`。后者是纯 Liquid，内容是店铺名和 `all` 集合的前 8 个商品，源文件是 `plugins/shopify-theme/defaults/main-index.liquid`。想改某个店铺的首页，直接改导出主题里的这个 section，或在主题编辑器里调整。
 
 ### 3.4 商品页 `product`
 

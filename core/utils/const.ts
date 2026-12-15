@@ -193,4 +193,30 @@ export const ADMIN_PATHS = [
     'Media → Add New',
     'Tools → Export',
     'Tools → Import',
+    'Online Store → Themes',
+    'Online Store → Pages',
+    'Online Store → Preferences',
+    'Content → Menus',
+];
+
+
+/** Strings that the documentation shows as inline code, e.g. file names, commands. */
+export const HIGHLIGHT_STR: string[] = [
+    // WordPress
+    //----------
+    'wp-content/themes/',
+
+
+
+    // Shopify
+    //----------
+    'shopify theme dev',
+    '?view=<slug>',
+    'templates/index.json',
+    'sections/main-index.liquid',
+    'http://127.0.0.1:9292/pages/home?view=home',
+    'http://127.0.0.1:9292/pages/<slug>?view=<slug>',
+    '/pages/<slug>',
+    '?view',
+    'http://127.0.0.1:9292',
 ];

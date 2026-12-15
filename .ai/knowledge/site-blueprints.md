@@ -8,11 +8,14 @@ The fixed component list, page list and tokens used by `.ai/skills/scaffold-site
 |---|---|---|
 | `static` | A plain multi-page HTML site (`dist/`) | the **Static pages** table |
 | `wp-theme` | A WordPress block theme (`export:wp-theme`) | the **WordPress pages** table |
-| `both` | One Site serving both | all components once, both page sets |
+| `shopify-theme` | A Shopify Online Store 2.0 theme (`export:shopify-theme`) | the **Shopify pages** table |
+| `both` | One Site serving static and WordPress | all components once, both page sets |
 
-Default: `wp-theme` when the user says WordPress / theme / blog / CMS, otherwise `static`.
+Default: `wp-theme` when the user says WordPress / theme / blog / CMS, `shopify-theme` when the user says Shopify / store / shop / 商城 / 独立站, otherwise `static`. See `.ai/knowledge/export-targets.md`. A Site never serves WordPress and Shopify at once (the slots differ): use one Site per CMS.
 
 ## Slot-ready components
+
+The table below is the **WordPress** variant. For `shopify-theme` use the Shopify table after it: same component names, but the slots come from `docs/en/slots-shopify.md` section 3 and a WordPress slot is an error in a Shopify export.
 
 Components are shared by both modes. Where a component represents WordPress dynamic content, its `template.tsx` carries the `data-slot` attributes from `docs/en/slots-wp.md` section 2. In `static` mode the attributes are harmless and the sample content is simply shown. Rules:
 
@@ -35,6 +38,18 @@ Components are shared by both modes. Where a component represents WordPress dyna
 | `not-found` | `title`, `text` | `search-form` (2.8) | 404 |
 
 `post-list` renders `sampleCount` (default 3) sample cards, every one marked `data-slot="post"`; WordPress uses the first one.
+
+### Shopify variant (`shopify-theme`)
+
+Components without slots (`hero-banner`, `feature-grid`, `cta-banner`, `contact-info`) are the same. Their `string`, `textarea`, `html`, `image` and `color` props become theme editor settings, so keep the editable copy in such props.
+
+| Component | Props (all with defaults) | Slots inside | Used by |
+|---|---|---|---|
+| `site-header` | `brand`, `links[]{label,href}`, `searchPlaceholder` | `logo` `nav` `search-form` `account-link` `cart-link` `cart-count` (3.1) | `parts-header` |
+| `site-footer` | `brand`, `tagline`, `links[]`, `copyright` | `site-title` `nav menu:footer` (3.2) | `parts-footer` |
+| `product-grid` | `heading`, `collection` (handle, default `all`), `perPage` (default 4), `sampleCount` | `products` (`collection:<handle> per:<n>`) `product` `permalink` `image` `title` `price` `compare-price` (card markup of 3.5) | `home` |
+
+`products` outside a `collection` template needs `collection:<handle>` (a fixed list, no pagination): build the attribute from the props, for example ``data-slot={`products collection:${collection} per:${perPage}`}``. `product-grid` renders `sampleCount` sample cards, each marked `data-slot="product"`; Shopify uses the first one.
 
 ## Static pages (`static` / `both`)
 
@@ -75,6 +90,20 @@ Header / footer placement:
 - For the slot-free Customizer pages (`front-page`, `page-*`), place nothing extra at first. After the first export, open the generated `dist-wp-theme/<slug>/` files and check the header and footer appear exactly once on those pages. If not, fix the placement and say so in the report. Do not assume.
 - Only the slots listed in `docs/en/slots.md` may be used. Do not add `$slotAttribute` or a `wp-theme-map.config.json` unless a real conflict or a custom route is needed.
 
+## Shopify pages (`shopify-theme`)
+
+Folder names are the route table of `docs/en/slots-shopify.md` section 1 and must match exactly. The export adds a default for every other standard template, so build only these.
+
+| Page folder | Becomes | Components | Notes |
+|---|---|---|---|
+| `parts-header` | `sections/header.liquid` (header group) | `site-header` | In the layout of every template: do **not** place it in the pages |
+| `parts-footer` | `sections/footer.liquid` (footer group) | `site-footer` | Same |
+| `home` | `templates/page.home.json` | `hero-banner`, `feature-grid`, `product-grid` (`collection` `all`, `perPage` 4), `cta-banner` | A page template. The store home is a fixed default template: never create `pages/index`. Preview: `/pages/home?view=home` |
+| `about` | `templates/page.about.json` | `hero-banner` (compact), `feature-grid`, `cta-banner` | Preview: `/pages/about?view=about` |
+| `contact` | `templates/page.contact.json` | `contact-info`, `cta-banner` | Preview: `/pages/contact?view=contact` |
+
+Only when the user wants a designed commerce page: `product`, `collection`, `cart`, `blog`, `article`, `search`, `404`, ... Start from the example in `docs/en/slots-shopify.md` section 3 (it is the default), restyle it, keep the slots. Never write `data-slot` on a `home` / `about` / `contact` page except the `products` list above.
+
 ## Default tokens
 
 Used when no solution pack was matched. Write them into the Site's `src/styles/tailwind.css` following `style-rules.md` (read the prefix first). A matched pack's tokens replace these.
@@ -100,3 +129,4 @@ Responsive: single column below 768px; post grids go 3 → 2 → 1 columns; the 
 - All components of the chosen mode exist, each with `examples.md`, and every page in the matching table exists.
 - Quick checks (`cli.md`), `npm run build -- <site>` and `npm run typecheck` ran and passed.
 - `wp-theme` / `both`: `npm run mkl -- export:wp-theme <site>` ran with no red errors, and `dist-wp-theme/<slug>/templates/` contains the templates of the table above.
+- `shopify-theme`: `npm run mkl -- export:shopify-theme <site> --check` ran with no red errors, and `dist-shopify-theme/<slug>/templates/` contains `page.home.json`, `page.about.json`, `page.contact.json` besides the fixed `index.json` and the defaults.

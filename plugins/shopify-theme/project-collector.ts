@@ -82,19 +82,18 @@ function commonAssets(real: ShopifyPageSource[]): { css: string[]; js: string[] 
 /**
  * The templates a Shopify theme needs and the Site does not have, from `defaults/`.
  *
- * `all: false` only adds what the theme cannot work without (home page, plain page).
- * The home page is skipped when the Site has `pages/home`: the exporter reuses that.
+ * `all: false` only adds what the theme cannot work without (the plain page).
+ * The home page is not here: the exporter always writes the fixed `templates/index.json`.
  */
 export function createDefaultPages(real: ShopifyPageSource[], table: RouteTable, all: boolean): ShopifyPageSource[] {
     const taken = new Set(real.map((item) => item.plan.route.template));
-    const hasHome = real.some((item) => item.plan.route.name === 'page.home');
     const common = commonAssets(real);
     const added: ShopifyPageSource[] = [];
 
     for (const entry of DEFAULT_PAGES) {
         const route = matchRoute(entry.name, table);
 
-        if (!route || taken.has(route.template) || (!all && !ESSENTIAL.includes(entry.name)) || (entry.name === 'index' && hasHome)) {
+        if (!route || taken.has(route.template) || (!all && !ESSENTIAL.includes(entry.name))) {
             continue;
         }
 

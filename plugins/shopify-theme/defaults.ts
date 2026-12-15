@@ -23,7 +23,6 @@ export interface DefaultPage {
 export const DEFAULT_PAGES: DefaultPage[] = [
     { name: 'parts-header' },
     { name: 'parts-footer' },
-    { name: 'index' },
     { name: 'product' },
     { name: 'collection' },
     { name: 'list-collections' },
@@ -43,8 +42,11 @@ export const DEFAULT_PAGES: DefaultPage[] = [
     { name: 'customers-activate-account' },
 ];
 
-/** Needed for the theme to work at all, even with `"shopify": { "defaults": false }`. */
-export const ESSENTIAL = ['index', 'page'];
+/**
+ * Needed for the theme to work at all, even with `"shopify": { "defaults": false }`.
+ * (The home page is not a default page: it is always written, see `readHome`.)
+ */
+export const ESSENTIAL = ['page'];
 
 const read = (file: string): string => fs.readFileSync(fileURLToPath(new URL(`./defaults/${file}`, import.meta.url)), 'utf8');
 
@@ -53,3 +55,16 @@ export const readDefaultsCss = (): string => read('defaults.css');
 
 /** `templates/gift_card.liquid`: a whole page (it does not use the layout). */
 export const readGiftCard = (): string => read('gift_card.liquid');
+
+/**
+ * `sections/main-index.liquid`: the home page of the store. Fixed: the pages of the Site never
+ * become `templates/index.json`; they are page templates, previewed with `/pages/<slug>?view=<slug>`.
+ * Includes its own `{% schema %}`.
+ */
+export const readHome = (): string => read('main-index.liquid');
+
+/** `templates/index.json`: the home template, one section. */
+export const HOME_TEMPLATE = {
+    sections: { main: { type: 'main-index', settings: {} } },
+    order: ['main'],
+};

@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v1.4.16 alpha-green?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/version-v1.5.15-green?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="License" />
   <img src="https://img.shields.io/badge/node-%3E%3D22.12.0-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node.js" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
@@ -157,6 +157,7 @@ npm run dev     # http://localhost:3000
 | 导出 React 应用 | `npm run mkl -- export:react my-site` # 指定 Site <br>`npm run mkl -- export:react all` # 所有 Site<blockquote>导出目录： `dist-react/` </blockquote>|
 | 导出 WordPress 插件 | `npm run mkl -- export:wp-blocks my-site` <blockquote>导出目录： `dist-wp-blocks/` </blockquote>|
 | 导出 WordPress 主题 | `npm run mkl -- export:wp-theme my-site` <blockquote>导出目录： `dist-wp-theme/` </blockquote> |
+| 导出 Shopify 主题 | `npm run mkl -- export:shopify-theme my-site` <blockquote>导出目录： `dist-shopify-theme/` </blockquote> |
 | 导出 HTML 自定义面板 | `npm run mkl -- export:html-ed my-site`<blockquote>导出目录： `dist/html-editor/` </blockquote> |
 
 

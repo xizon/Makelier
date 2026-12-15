@@ -9,11 +9,13 @@ import {
     getExternalLibraries,
 } from '../../core/block-editor/external-libs.ts';
 
+import { generateShopifyDocumentation } from '../../core/doc/shopify/generator.ts';
+import type { ShopifyDocPage } from '../../core/doc/shopify/pages.ts';
 import type { SiteContext } from '../../core/utils/types.ts';
 
 import { writeAssets } from './assets.ts';
 import { generateLayout, generatePasswordLayout } from './layout.ts';
-import { readDefaultsCss, readGiftCard } from './defaults.ts';
+import { HOME_TEMPLATE, readDefaultsCss, readGiftCard, readHome } from './defaults.ts';
 import { RUNTIME_SCRIPTS } from './runtime-scripts.ts';
 import { templateParts } from './page-plan.ts';
 import type { SchemaSetting } from './settings.ts';
@@ -128,10 +130,11 @@ function generateReadme(
         '',
         '## Templates',
         '',
+        '- `templates/index.json`  ←  fixed home page (`sections/main-index.liquid`), not a page of the Site',
         ...templates.map((item) => `- \`${item.plan.route.template}\`  ←  pages/${item.page.slug}`),
         '',
         generated.length > 0
-            ? `Default templates added because no page of the Site maps to them (style: assets/mkl-defaults.css): ${generated.join(', ')}.`
+            ? `Templates added by the export: ${generated.join(', ')}. The home page is always this fixed template; the others only when no page of the Site maps to them (style: assets/mkl-defaults.css).`
             : '',
         '',
         ...(alternates.length > 0
@@ -178,22 +181,22 @@ export interface WrittenTheme {
 }
 
 /**
- * The home page of a Site that has `pages/home` but no `pages/index`: the same section, so the
- * preview does not answer 404 and the page stays available as `page.home` too.
- * (Without both, `defaults/index.html` was added by the collector.)
+ * The home page of the store: always the same small template, never a page of the Site.
+ *
+ * Every page designed in Makelier is a page template (`templates/page.<slug>.json`), previewed with
+ * `/pages/<slug>?view=<slug>`. Mapping one of them to `templates/index.json` made the preview of `/`
+ * load only part of its CSS and JS, so the home page stays out of the Site on purpose.
  */
-function writeHomeFromPage(themeDir: string, project: ShopifyProject): string[] {
-    const hasIndex = project.pages.some((item) => item.plan.route.template === 'templates/index.json');
-    const home = project.pages.find((item) => item.plan.route.name === 'page.home');
-
-    if (hasIndex || !home) {
-        return [];
+function writeHome(themeDir: string, project: ShopifyProject, warn: (message: string) => void): string[] {
+    for (const item of project.pages) {
+        if (item.plan.route.template === 'templates/index.json') {
+            warn(`pages/${item.page.slug} maps to templates/index.json; the home page is fixed, so it is replaced. `
+                + 'Use another route for it (it becomes a page template by default).');
+        }
     }
 
-    write(path.join(themeDir, 'templates/index.json'), json({
-        sections: { main: { type: sectionNameOf(home.plan.route.name), settings: {} } },
-        order: ['main'],
-    }));
+    write(path.join(themeDir, 'sections', 'main-index.liquid'), readHome());
+    write(path.join(themeDir, 'templates', 'index.json'), json(HOME_TEMPLATE));
 
     return ['templates/index.json'];
 }
@@ -278,8 +281,8 @@ export function writeTheme(options: {
     }
 
     const generated = [
+        ...writeHome(themeDir, project, warn),
         ...project.pages.filter((item) => item.isDefault).map((item) => item.plan.route.template),
-        ...writeHomeFromPage(themeDir, project),
     ];
 
     // The default templates have their own base style, and gift_card.liquid is a whole page.
@@ -384,10 +387,23 @@ function copyExternals(siteRoot: string, themeDir: string, project: ShopifyProje
  *
  * Output: <site>/dist-shopify-theme/<slug>/
  */
+/** The pages of the theme the documentation describes: the templates made from the Site's pages. */
+export function docPagesOf(project: ShopifyProject): ShopifyDocPage[] {
+    return project.pages
+        .filter((item) => item.plan.route.kind === 'template' && !item.isDefault)
+        .map((item) => ({
+            slug: item.page.slug,
+            template: item.plan.route.template,
+            routeName: item.plan.route.name,
+            title: titleOf(item),
+            settings: item.settings,
+        }));
+}
+
 export async function exportShopifyTheme(
     site: SiteContext,
     projectRoot: string,
-): Promise<{ info: ShopifyThemeInfo; themeDir: string } & WrittenTheme> {
+): Promise<{ info: ShopifyThemeInfo; themeDir: string; docDir: string } & WrittenTheme> {
     const info = resolveShopifyThemeInfo(site);
     const themeDir = path.join(site.root, 'dist-shopify-theme', info.slug);
 
@@ -395,5 +411,16 @@ export async function exportShopifyTheme(
 
     const written = writeTheme({ site, info, themeDir, project });
 
-    return { info, themeDir, ...written };
+    // Documentation, like the WordPress export (next to the theme: Shopify only takes its own folders).
+    const docDir = await generateShopifyDocumentation({
+        projectRoot,
+        site,
+        info,
+        themeDir,
+        pages: docPagesOf(project),
+    });
+
+    console.log(`[Makelier] Generated Shopify theme documentation to: ${docDir}`);
+
+    return { info, themeDir, docDir, ...written };
 }

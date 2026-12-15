@@ -10,6 +10,7 @@ Read first: `.ai/knowledge/style-rules.md`, `.ai/knowledge/page-rules.md`, `site
 ## Create
 1. Resolve the target Site; read `src/styles/tailwind.css` to check its prefix configuration.
 2. Pick components from `component-index.json` (`find-component`). Create missing ones first (`create-component`).
+3. Export target: if the request names WordPress, Shopify or another export, read `.ai/knowledge/export-targets.md` (sections 2, 4 and 5) first: the page folder name, where the header and footer go, and the slots allowed depend on it (`wp-theme-slots.md` or `shopify-theme-slots.md`). The folder name must come out exactly right.
 3. Scaffold:
    `npm run create:page -- "My Page" --site <site> [--prefix <prefix>]`
 4. Edit `index.tsx`: keep the standard structure (global styles, page style, components, default export). Do not import a runtime or write any mount code: components are registered and mounted automatically. Add component imports and place them in the JSX in order. **Everything lives in this one file.**

@@ -24,6 +24,17 @@ vi.mock('../../../core/discovery/pages.ts', () => ({
     })),
 }));
 
+// The documentation copies Bootstrap from the project; it has its own test (tests/doc/shopify).
+const docs = vi.hoisted(() => ({ generate: vi.fn() }));
+
+vi.mock('../../../core/doc/shopify/generator.ts', () => ({
+    generateShopifyDocumentation: async (options: { themeDir: string }) => {
+        docs.generate(options);
+
+        return `${options.themeDir}-doc`;
+    },
+}));
+
 vi.mock('../../../core/block-editor/block-discovery.ts', () => ({
     discoverBlockDefinitions: () => [],
 }));
@@ -92,7 +103,8 @@ describe('collectShopifyProject', () => {
         const by = (slug: string) => pages.find((item) => item.page.slug === slug)!;
 
         expect(by('parts-header').plan.route.template).toBe('sections/header.liquid');
-        expect(by('index').plan.route).toMatchObject({ template: 'templates/index.json', front: true });
+        // pages/index is a page like the others, never the home page of the store.
+        expect(by('index').plan.route).toMatchObject({ template: 'templates/page.index.json', front: false });
         expect(by('about').plan.route.template).toBe('templates/page.about.json');
         expect(by('blog').plan.route.template).toBe('templates/blog.json');
 
@@ -155,12 +167,19 @@ describe('exportShopifyTheme', () => {
             { slug: 'product', body: '<h1 data-slot="title"></h1>', css, js },
         ];
 
-        const { info, themeDir } = await exportShopifyTheme(site, root);
+        const { info, themeDir, docDir } = await exportShopifyTheme(site, root);
+        const read = (file: string) => fs.readFileSync(path.join(themeDir, file), 'utf8');
+
+        expect(docDir).toBe(`${themeDir}-doc`);
+        expect(docs.generate).toHaveBeenCalledWith(expect.objectContaining({
+            themeDir,
+            info: expect.objectContaining({ title: 'My Shop', version: '2.1.0' }),
+            pages: [expect.objectContaining({ slug: 'product', template: 'templates/product.json' })],
+        }));
+        expect(JSON.parse(read('templates/index.json')).sections.main.type).toBe('main-index');
 
         expect(info).toMatchObject({ title: 'My Shop', slug: 'shop', version: '2.1.0' });
         expect(themeDir).toBe(path.join(root, 'dist-shopify-theme', 'shop'));
-
-        const read = (file: string) => fs.readFileSync(path.join(themeDir, file), 'utf8');
 
         expect(JSON.parse(read('templates/product.json')).sections.main.type).toBe('main-product');
         expect(JSON.parse(read('config/settings_schema.json'))[0]).toMatchObject({ theme_name: 'My Shop', theme_version: '2.1.0' });
